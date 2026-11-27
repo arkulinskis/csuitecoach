@@ -21,7 +21,12 @@ class Study(StudyTemplate):
         else:
             n["back"].setAttribute("href", "#module/" + self.scope)
             n["back"].innerHTML = '<i class="ic ic-back"></i>Back to the module'
-        d = state.call("get_study", self.scope, cs.today())
+        d = anvil.server.call("get_study", self.scope, cs.today())
+        if cs.locked(d, "Full programs"):
+            return
+        if isinstance(d, dict) and d.get("ok") is False:
+            state.toast(d.get("error") or "That didn't work.", "error")
+            return
         if not d:
             return
         cs.set_text(n["title"], d["title"])

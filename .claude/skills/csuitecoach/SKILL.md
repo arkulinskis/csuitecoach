@@ -164,6 +164,10 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   to server tests. Deploy, then the Schema Mismatch step. Personal data -> the legal kit (below).
 - **New server function:** in a server module + tests in tools/testing/test_server.py (happy path, bad input,
   someone not allowed; public ones in `PUBLIC`).
+- **New paid feature ($34 lifetime):** server function returns `K.locked(track_id)` when `not K.full_access(me)`
+  (or `module_open` / `challenge_open` / `case_open`); the page checks `if cs.locked(r, "Feature"): return` right after the
+  call (or `if not lifetime.gate("Feature"): return` in a click handler). Add it to lifetime_config.py `PAID`. Gate off
+  (no `stripe_secret_key`) = everything free, unchanged.
 - **Demo content:** DemoData.py (`is_demo=True`, `DEMO_TABLES`, children first).
 - **Restyle:** tokens at the top of app.css (light and dark blocks), fonts in head_html, the spinner in theme.css
   (`python -I APP_MAKER/tools/loaders.py apply csuitecoach <preset>`), `LEGAL_THEME` in startup.py.

@@ -65,6 +65,8 @@ class Cases(CasesTemplate):
     # ---- one case file
     def _one(self, case_id):
         r = anvil.server.call("get_case", case_id)
+        if cs.locked(r, "The whole Casebook"):
+            return
         if not r.get("ok"):
             self.hero.set(photo="ph-podium", title="Case not found", crumbs=[["#cases", "The Casebook"], [None, "Not found"]])
             self.missing_part.visible = True

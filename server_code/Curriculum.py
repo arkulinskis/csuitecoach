@@ -16,6 +16,7 @@ import anvil.server
 from anvil.tables import app_tables
 
 from . import common as C
+from . import Lifetime
 from . import content_core, content_roles_a, content_roles_b, content_mandates
 from .content_cases import CASES, CASE_BY_ID
 
@@ -201,6 +202,37 @@ def call_for(day):
     return CALL_ROTATION[(week_start(day).toordinal() // 7) % len(CALL_ROTATION)]
 
 
+# ------------------------------------------------------------------------------------------- $34 lifetime access
+# Free: the first module of every program (briefing, drills, challenge), this week's Boardroom Call and the Casebook
+# cases those first modules study. Lifetime: every other module, the final examinations and certificates, the whole
+# Casebook. While the gate is off (no App Secret stripe_secret_key) Lifetime.unlocked is True for everyone.
+# Team plans are separate: being in a team does not unlock anything here.
+def full_access(user):
+    return Lifetime.unlocked(user)
+
+
+def module_open(module_id, user):
+    m = MODULES.get(module_id)
+    return m is None or m["n"] == 1 or full_access(user)
+
+
+def challenge_open(challenge_id, user, day):
+    ch = CHALLENGES.get(challenge_id)
+    if ch is None or not ch.get("module"):
+        return True   # unknown ids and capstones are handled by the callers
+    return MODULES[ch["module"]]["n"] == 1 or challenge_id == call_for(day) or full_access(user)
+
+
+def case_open(case_id, user):
+    free = set(c for m in MODULES.values() if m["n"] == 1 for c in m["cases"])
+    return case_id in free or full_access(user)
+
+
+def locked(track_id=None):
+    """The reply for a part that needs lifetime access: the page shows the offer (cs.locked)."""
+    return dict(C.fail(Lifetime.LOCKED_MESSAGE), locked=True, track_id=track_id)
+
+
 def teaser(text, limit=190):
     """The first sentence or two of a situation, cut at a word."""
     out = ""
@@ -274,6 +306,8 @@ def reveal_challenge(challenge_id, client_day=None):
         return C.fail("That challenge doesn't exist.")
     if C.me() is None and not guest_may_open(challenge_id, _day(client_day)):
         return C.fail("Enrol free to take this challenge.")
+    if C.me() is not None and not challenge_open(challenge_id, C.me(), _day(client_day)):
+        return locked(MODULES[ch["module"]]["track"])
     return C.ok(**challenge_reveal(ch))
 
 
@@ -313,6 +347,8 @@ def get_module(module_id):
     if m is None:
         return C.fail("That module doesn't exist.")
     me = C.me()
+    if not module_open(module_id, me):
+        return locked(m["track"])
     out = module_full(m)
     if me is not None:
         out["status"] = module_status(module_id, user_states(me), user_progress(me))
@@ -333,6 +369,8 @@ def get_case(case_id):
     c = CASE_BY_ID.get(case_id)
     if c is None:
         return C.fail("That case isn't in the Casebook.")
+    if not case_open(case_id, C.me()):
+        return locked()
     mods = [{"id": m["id"], "title": m["title"], "track": TRACK_BY_ID[m["track"]]["title"]} for m in MODULES.values() if case_id in m["cases"]]
     ids = [x["id"] for x in CASES]
     i = ids.index(case_id)

@@ -77,6 +77,23 @@ Institute is the app's own authority: the certificates say so honestly. Built on
 - **Feedback inbox**, **Users** (make admin, disable), **Demo data**: six fictional executives with progress and
   certificates (sample records), on the Honour Roll; remove or reload.
 
+## Lifetime access ($34)
+
+One payment unlocks the paid part for good. It is **off until the App Secret `stripe_secret_key` is set**: until then
+everything is free and no prices or locks show. Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+
+- **Free**: the first module of every program (briefing, drills, challenge), this week's Boardroom Call, and the
+  Casebook cases those first modules study.
+- **Lifetime**: every other module (briefing, drills, challenge), the final examinations and certificates, the whole
+  Casebook. Certificates already earned stay valid and public.
+- **Team plan is separate**: teams, invites and the manager view work as before; being in a team does not unlock
+  lifetime content (one line in `Curriculum.full_access` if that should change).
+- Code: `server_code/Lifetime.py` + `client_code/lifetime.py` (shared, do not edit here), wording in
+  `server_code/lifetime_config.py`. Rules in `Curriculum.full_access / module_open / challenge_open / case_open`, checked in
+  `get_module`, `reveal_challenge`, `get_case`, `Learning.get_study / rate_item / mark_read / get_challenge /
+  submit_challenge`, `Exams.get_exam / lock_exam_answer / submit_exam`; locked replies carry `locked=True` and the page
+  shows the offer (`cs.locked`). Buy: Profile, "Lifetime access". Admin, Overview, "Lifetime sales ($34)".
+
 ## Setting it up in Anvil (once)
 
 1. In the Anvil editor: **Create app → Clone from GitHub**, and paste `https://github.com/arkulinskis/csuitecoach`.

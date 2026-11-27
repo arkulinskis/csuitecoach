@@ -40,6 +40,8 @@ class Challenge(ChallengeTemplate):
     def _load(self):
         fn = "get_challenge" if self.member else "get_challenge_preview"
         r = anvil.server.call(fn, self.id, cs.today())
+        if cs.locked(r, "Rubric challenges"):
+            return
         if not r.get("ok"):
             self.hero.set(title="Challenge not found", crumbs=[["#tracks", "Programs"], [None, "Not found"]])
             self.body.visible, self.locked_part.visible, self.missing_part.visible = False, False, True

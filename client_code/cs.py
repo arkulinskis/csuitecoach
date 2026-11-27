@@ -10,6 +10,7 @@ progress ring, confetti), dates in the browser's language, photos, and small tex
     cs.set_text(node, text)   textContent on an anvil:dom-node
     cs.title(text)            the browser tab title: "<text> · C-Suite Coach"
     cs.copy(text, done)       copy to the clipboard (toast), or show it in a box to copy by hand
+    cs.locked(reply, feature) True when the server said "lifetime access" ($34): shows the offer, goes to the program
 """
 import json
 
@@ -17,6 +18,20 @@ from anvil.js import window
 
 APP_NAME = "C-Suite Coach"
 INSTITUTE = "C-Suite Coach Institute"
+
+
+def locked(reply, feature):
+    """A server reply with locked=True (Curriculum.locked): this part needs lifetime access. Shows the offer, then goes
+    back to the program (or the Casebook). Never True while the gate is off (no Stripe key)."""
+    if not (isinstance(reply, dict) and reply.get("locked")):
+        return False
+    from . import lifetime, router
+    lifetime.offer(feature)
+    if reply.get("track_id"):
+        router.go("tracks", reply["track_id"])
+    else:
+        router.go("cases")
+    return True
 
 
 def today():

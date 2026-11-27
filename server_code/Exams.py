@@ -70,6 +70,8 @@ def get_exam(track_id):
            "pass_scenario": K.PASS_CHALLENGE, "items_count": K.EXAM_ITEMS, "retake_minutes": RETAKE_MINUTES}
     if st["certified"]:
         return C.ok(state="certified", **out)
+    if not K.full_access(me):   # $34 lifetime: final examinations and certificates
+        return K.locked(track_id)
     if not st["exam_ready"]:
         missing = [{"id": mid, "title": K.MODULES[mid]["title"]} for mid in t["modules"]
                    if not K.module_status(mid, states, prog)["complete"]]
@@ -103,6 +105,8 @@ def lock_exam_answer(exam_id, answer):
         return C.fail("That examination isn't yours.")
     if ex["finished"]:
         return C.fail("This examination was already submitted.")
+    if not K.full_access(me):
+        return K.locked(ex["track"])
     t = K.TRACK_BY_ID[ex["track"]]
     detail = dict(ex["detail"] or {})
     if not detail.get("answer"):
@@ -126,6 +130,8 @@ def submit_exam(exam_id, ratings, answer, points, honour, client_day=None):
         return C.fail("This examination was already submitted.")
     if not honour:
         return C.fail("Please confirm the honour code before submitting.")
+    if not K.full_access(me):
+        return K.locked(ex["track"])
     track_id = ex["track"]
     t = K.TRACK_BY_ID[track_id]
     pick = (ex["detail"] or {}).get("items") or []

@@ -20,6 +20,8 @@ class Module(ModuleTemplate):
 
     def _load(self):
         r = anvil.server.call("get_module", self.id)
+        if cs.locked(r, "Full programs"):
+            return
         if not r.get("ok"):
             self.hero.set(title="Module not found", crumbs=[["#tracks", "Programs"], [None, "Not found"]])
             self.body.visible, self.missing_part.visible = False, True

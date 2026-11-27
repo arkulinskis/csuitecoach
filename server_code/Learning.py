@@ -166,6 +166,8 @@ def get_study(scope, client_day=None):
         ids = ids[:REVIEW_SIZE]
         title, sub = "Daily review", "Everything due today, across your programs."
     elif scope in K.MODULES:
+        if not K.module_open(scope, me):
+            return K.locked(K.MODULES[scope]["track"])
         all_ids = K.module_items(scope)
 
         def order(i):
@@ -200,6 +202,8 @@ def rate_item(item_id, knew, client_day=None):
     me = C.require_user()
     if item_id not in K.ITEMS:
         return C.fail("Unknown card.")
+    if not K.module_open(K.ITEMS[item_id]["module"], me):
+        return K.locked()
     day = today(client_day)
     knew = bool(knew)
     r = app_tables.card_state.get(user=me, item=item_id)
@@ -226,6 +230,8 @@ def mark_read(module_id, client_day=None):
     me = C.require_user()
     if module_id not in K.MODULES:
         return C.fail("Unknown module.")
+    if not K.module_open(module_id, me):
+        return K.locked(K.MODULES[module_id]["track"])
     day = today(client_day)
     p = _progress_row(me, module_id)
     first = not p["read_at"]
@@ -252,6 +258,8 @@ def get_challenge(challenge_id, client_day=None):
         return C.fail("That challenge doesn't exist.")
     m = K.MODULES[ch["module"]]
     day = today(client_day)
+    if not K.challenge_open(challenge_id, me, day):
+        return K.locked(m["track"])
     rows = sorted(app_tables.attempts.search(user=me, challenge=challenge_id), key=lambda r: r["created"], reverse=True)
     return C.ok(challenge=K.challenge_public(ch), module=K.module_ref(m),
                 attempts=[_attempt(r) for r in rows[:10]], best=max([int(r["score"] or 0) for r in rows] or [0]),
@@ -275,6 +283,8 @@ def submit_challenge(challenge_id, answer, points, client_day=None):
     answer = C.text(answer, 6000, multiline=True)
     if len(answer) < 40:
         return C.fail("Write your decision first: at least a few sentences (40 characters).")
+    if not K.challenge_open(challenge_id, me, today(client_day)):
+        return K.locked(K.MODULES[ch["module"]]["track"])
     if C.rate_limited("challenge", 40, 3600):
         return C.fail("That's a lot of attempts in one hour. Take a break and come back.")
     day = today(client_day)

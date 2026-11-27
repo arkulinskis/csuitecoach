@@ -22,6 +22,8 @@ class Exam(ExamTemplate):
         self._show()
         self.dom_nodes["honour"].addEventListener("change", anvil.js.report_exceptions(self._honour))
         r = anvil.server.call("get_exam", self.track)
+        if cs.locked(r, "Final exams and the certificate"):
+            return
         if not r.get("ok"):
             self.hero.set(photo="ph-signing", title="Examination not found", crumbs=[["#tracks", "Programs"], [None, "Not found"]])
             self._show("missing_part")
