@@ -146,22 +146,29 @@ assert len(T.credentials.search()) == n_creds, "reloading replaces the demo inst
 assert call("get_credential", M["DemoData"].FELLOW_CODE)["title"] == "Fellowship of the Institute"
 
 # ---------------------------------------------------------------------------------- curriculum (public)
-assert len(K.TRACKS) == 9 and len(K.MODULES) == 34
+assert len(K.TRACKS) == 11 and len(K.MODULES) == 43
 for mid, m in K.MODULES.items():
-    assert len(m["cards"]) >= 5 and len(m["advice"]) >= 3 and len(m["challenge"]["rubric"]) >= 4, mid
+    assert len(m["cards"]) >= 6 and len(m["advice"]) >= 4 and len(m["challenge"]["rubric"]) >= 4, mid
+    ex = m["example"]  # every module has a worked example (2026-11-28)
+    assert ex and ex["title"] and ex["setup"] and len(ex["steps"]) >= 4 and ex["result"], mid
     assert all(c in M["content_cases"].CASE_BY_ID for c in m["cases"]), mid
     assert m["photo"] and m["challenge"]["photo"], mid
 for t in K.TRACKS:
     assert len(t["capstone"]["rubric"]) >= 4 and t["photo"]
-assert len(set(K.CHALLENGES)) == 34 + 9
+assert len(set(K.CHALLENGES)) == 43 + 11
+assert len(K.ITEMS) >= 480 and len(M["content_cases"].CASES) == 47
 as_user(None)
 cat = call("get_catalog")
-assert len(cat["tracks"]) == 9 and "status" not in cat["tracks"][0] and cat["totals"]["items"] == len(K.ITEMS)
+assert len(cat["tracks"]) == 11 and "status" not in cat["tracks"][0] and cat["totals"]["items"] == len(K.ITEMS)
 tr = ok(call("get_track", "cfo"))["track"]
 assert tr["code"] == "CFO" and len(tr["modules"]) == 3 and "status" not in tr
 bad(call("get_track", "nope"))
 mod = ok(call("get_module", "core-decide"))["module"]
 assert mod["briefing"] and mod["sources"] and mod["next"]["id"] == "core-direction" and "status" not in mod
+assert mod["example"]["steps"] and mod["cards"] == 8 and mod["advice"] == 4
+assert ok(call("get_track", "finance"))["track"]["code"] == "FIN" and ok(call("get_track", "execution"))["track"]["code"] == "EXE"
+assert ok(call("get_module", "fin-cash"))["module"]["example"]["title"]
+assert ok(call("get_case", "carillion"))["case"]["modules"]
 bad(call("get_module", "nope"))
 cs = call("get_cases")["cases"]
 assert len(cs) >= 20 and any(c["modules"] for c in cs)
@@ -179,7 +186,7 @@ assert nf["found"] is False
 as_user(ana)
 today = dt.date.today().isoformat()
 d = call("get_dashboard", today)
-assert d["due"] == 0 and d["next"]["id"] == "core-decide" and d["me"]["rank"]["rank"] == "Analyst" and len(d["tracks"]) == 9
+assert d["due"] == 0 and d["next"]["id"] == "core-decide" and d["me"]["rank"]["rank"] == "Analyst" and len(d["tracks"]) == 11
 assert len(d["honour"]) >= 1 and d["case"]["id"]
 st = ok(call("get_study", "core-decide", today))
 assert len(st["items"]) == len(K.module_items("core-decide")) and all(i["box"] is None for i in st["items"])

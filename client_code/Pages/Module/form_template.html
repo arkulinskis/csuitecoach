@@ -7,6 +7,16 @@
           <article>
             <h2 class="md-h">The briefing</h2>
             <anvil-component type="RepeatingPanel" name="brief_panel" prop:item_template="C_Suite_Coach.Items.Para" prop:role='["md-brief"]'></anvil-component>
+            <section class="md-sec" anvil:name="example_sec">
+              <h2>Worked example</h2>
+              <div class="ui-card md-ex">
+                <h3 anvil:dom-node="ex_title"></h3>
+                <p class="md-ex-setup" anvil:dom-node="ex_setup"></p>
+                <anvil-component type="RepeatingPanel" name="ex_panel" prop:item_template="C_Suite_Coach.Items.ExampleStep" prop:role='["md-exsteps"]'></anvil-component>
+                <p class="md-ex-result"><b>The result: </b><span anvil:dom-node="ex_result"></span></p>
+              </div>
+              <p class="small muted md-note">Worked examples use fictional companies and round numbers to show the method.</p>
+            </section>
             <section class="md-sec">
               <h2>Sound advice, and traps</h2>
               <div class="cs-dd">
