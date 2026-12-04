@@ -73,8 +73,9 @@ class Ninety(NinetyTemplate):
             return
         self.error_box.visible, self.weeks_panel.visible = False, True
         mine = self._is_mine()
-        done = set(self.mine["done"]) if mine else set()
-        now = self.mine["week"] if mine else 0
+        saved = self.mine or {}
+        done = set(saved["done"]) if mine else set()
+        now = saved["week"] if mine else 0
         weeks = []
         for w in r["weeks"]:
             steps = [dict(s, tickable=mine, done=s["id"] in done, host=self) for s in w["steps"]]

@@ -5,7 +5,7 @@
                                                accessibility (a11y.js: axe-core WCAG 2.2 AA on every page + keyboard checks)
     python -I tools/ui_test.py --shots DIR     also screenshots of every page (desktop + phone, light + dark) into DIR
     python -I tools/ui_test.py --stop          stop the local server afterwards
-    python -I tools/ui_test.py --only a11y.js  one script (flow.js, phone.js, admin.js, a11y.js or design.js)
+    python -I tools/ui_test.py --only a11y.js  one script (flow.js, phone.js, admin.js, a11y.js, design.js or launch.js)
                                                design.js = the rendered design check (APP_MAKER/design), desktop + phone:
                                                eyebrows, gradient text, invisible content, sideways scroll fail; tiny text,
                                                long lines, small touch targets, transition: all are warnings to fix
@@ -128,7 +128,7 @@ def main():
     failed = False
     only = args[args.index("--only") + 1] if "--only" in args else None  # e.g. --only a11y.js
     for script, window in (("flow.js", "1280,1000"), ("exam.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000"), ("lifetime.js", "1280,1000"), ("team.js", "1280,1000"), ("a11y.js", "1280,1000"),
-                           ("design.js", "1280,1000"), ("design.js", "390,844")):
+                           ("design.js", "1280,1000"), ("design.js", "390,844"), ("launch.js", "1280,1000")):
         if only and script != only:
             continue
         text = drive(script, window, out / (script.replace(".js", "") + ("-phone" if window.startswith("390") else "")))

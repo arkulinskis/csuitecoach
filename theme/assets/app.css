@@ -773,6 +773,13 @@ a.tr-mod:hover { border-color: var(--c-accent); }
 .ui .md-sec > h2 { font-size: 1.8rem; display: flex; gap: 12px; align-items: center; margin: 0 0 14px; }
 .md-sec > h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--c-accent), transparent); }
 .anvil-role-md-cases > div { display: grid; gap: 12px; }
+.ui .md-ex h3 { font-size: 1.35rem; margin: 0 0 8px; }
+.md-ex-setup { margin: 0 0 14px; color: var(--c-muted); max-width: 68ch; }
+.anvil-role-md-exsteps > div { display: grid; gap: 10px; }
+.md-exstep { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; }
+.md-exstep .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--c-accent-soft); color: var(--c-accent-ink); font: 600 .9rem/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.md-exstep p { margin: 2px 0 0; max-width: 68ch; }
+.md-ex-result { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--c-line); max-width: 68ch; }
 .md-note { margin-top: 10px; }
 .md-steps { position: sticky; top: calc(var(--header-h) + 16px); display: grid; gap: 12px; }
 .md-steps.md-guest { display: block; }

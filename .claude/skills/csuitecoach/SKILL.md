@@ -9,7 +9,7 @@ description: Context, workflow and recipes for C-Suite Coach (folder csuitecoach
 calls what, so changes don't need a re-read of the code. Regenerate it after every change
 (`python -I APP_MAKER\standard\app_map.py csuitecoach`) and commit it with the change.
 
-**What it is:** an executive-education and certification app for current and aspiring C-suite leaders. Visitors browse 9 programs (7 role paths + Board Mandates + Hiring Judgment, 34 modules), module briefings and a Casebook of 40 real cases; members drill recall cards and 'advice calls' on Leitner spaced repetition (the CAF Guide method: reveal, rate yourself), write answers to boardroom challenges scored against a rubric, sit final examinations and earn certificates with public verification codes. The 'C-Suite Coach Institute' is the app's own authority, and the app says honestly that its certificates are not accredited.
+**What it is:** an executive-education and certification app for current and aspiring C-suite leaders. Visitors browse 11 programs (7 role paths + Board Mandates + Hiring Judgment + Finance for Non-Finance Executives + Strategy Execution and Influence; 43 modules, 483 drill items, 54 challenges), module briefings with worked examples and a Casebook of 47 real cases; members drill recall cards and 'advice calls' on Leitner spaced repetition (the CAF Guide method: reveal, rate yourself), write answers to boardroom challenges scored against a rubric, sit final examinations and earn certificates with public verification codes. The 'C-Suite Coach Institute' is the app's own authority, and the app says honestly that its certificates are not accredited.
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\csuitecoach-forms\` = the git clone of **github.com/arkulinskis/csuitecoach**, branch `master`.
@@ -135,13 +135,31 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   go through `anvil.email` (service in anvil.yaml); never put the manager's email in them. Dashboard gets
   `team` from `Teams.team_for_dashboard`. Tests: server tests "team plan" block, tools/ui/team.js (whole journey).
 
+## Course expansion (2026-11-28): two programs, worked examples, more drills
+
+- **New programs:** `server_code/content_finance.py` (TRACK `finance`/FIN, order 10: fin-statements, fin-cash,
+  fin-unit, fin-invest; cases wework, carillion, moviepass, quibi; capstone `cap-fin`) and
+  `server_code/content_execution.py` (TRACK `execution`/EXE, order 11: exe-okrs, exe-boardpaper, exe-negotiate,
+  exe-change, exe-crisiscomms; cases bluebell, united3411, twittermusk; capstone `cap-exe`). Curriculum.py adds them
+  with `_add_track`; content_cases.py appends their CASES. 8 cards + 4 advice calls per module, like the specialist ones.
+- **Worked examples:** module field `example` = {title, setup, steps[], result}. New modules carry their own; the 34
+  older ones get theirs from `content_examples.py` (EXAMPLES by module id), merged in `_add_track`. `module_full`
+  returns it and Pages/Module shows a "Worked example" section (`Items/ExampleStep`, CSS `.md-ex*`). Examples use
+  fictional companies and round numbers; real facts stay in briefings and cases.
+- **Extra drills:** `content_practice.py` (EXTRA by module id) adds 1 card + 1 advice call to each of the 24 older
+  modules. They are appended AFTER a module's own items, so item ids (`module:cN`/`:aN`) and members' progress never
+  shift: never insert in the middle of a module's cards or advice lists.
+- Totals now: 11 programs, 43 modules, 483 drill items (was 327), 54 challenges, 47 cases. Server tests assert them;
+  tools/ui/launch.js (in ui_test.py) loads the new programs, modules and cases.
+- Sources: each new module and case lists its own; facts checked November 2026.
+
 ## Boardroom Call, second opinions, First 90 days (2026-11-20)
 
 - **No model answers before the answer (integrity rule):** `Curriculum.challenge_public` never has `model`/`rubric`
   (only `rubric_count`). Module challenges: the page calls `reveal_challenge` after the answer is written. Exams:
   `Exams.lock_exam_answer` saves the capstone answer in `exams.detail["answer"]` and only then returns model + rubric;
   `submit_exam` scores the saved answer (its `answer` argument is ignored). Server tests check get_exam has no model.
-- **Boardroom Call:** `Curriculum.CALL_ROTATION` (the 34 module challenge ids in program order), `call_for(day)` = by
+- **Boardroom Call:** `Curriculum.CALL_ROTATION` (every module challenge id in program order, 43 since 2026-11-28), `call_for(day)` = by
   Monday's ordinal // 7, so the same all week and the next one each Monday. `#call` is resolved in `router.show()`
   (get_boardroom_call, then replaceState to `#challenge/<id>`; there is no Call page). Visitors: `get_challenge_preview`
   (module 1 of any program, or this week's call; else allowed=False -> enrol card) and `reveal_challenge`; the score is

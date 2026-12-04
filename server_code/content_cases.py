@@ -293,4 +293,7 @@ CASES = [
 
 from .content_mandates import CASES as _SPECIALIST  # noqa: E402  (Board Mandates + Hiring Judgment cases)
 CASES += _SPECIALIST
+from .content_finance import CASES as _FINANCE  # noqa: E402  (Finance for Non-Finance Executives, 2026-11-28)
+from .content_execution import CASES as _EXECUTION  # noqa: E402  (Strategy Execution and Influence, 2026-11-28)
+CASES += _FINANCE + _EXECUTION
 CASE_BY_ID = {c["id"]: c for c in CASES}

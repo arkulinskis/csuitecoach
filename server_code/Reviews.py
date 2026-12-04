@@ -141,4 +141,5 @@ def submit_review(token, reviewer, points, comment=None):
             return C.fail("This link is no longer active.")
         clean, score = L.score_points(points, len(ch["rubric"]))
         r.update(reviewer=reviewer, points=clean, score=score, comment=comment, reviewed=C.now())
-    return C.ok(score=score, model=ch["model"], owner=_first_name(r["owner"]))
+    model = ch["model"] if ch is not None else ""
+    return C.ok(score=score, model=model, owner=_first_name(r["owner"]))

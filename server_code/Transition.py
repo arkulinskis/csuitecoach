@@ -34,7 +34,7 @@ def _link_label(link):
     if kind == "module" and ref in K.MODULES:
         return "Module: " + K.MODULES[ref]["title"]
     if kind == "cases" and ref in K.CASE_BY_ID:
-        return "Case: " + K.CASE_BY_ID[ref]["title"]
+        return "Case: " + str(K.CASE_BY_ID[ref]["title"])
     return "Read more"
 
 

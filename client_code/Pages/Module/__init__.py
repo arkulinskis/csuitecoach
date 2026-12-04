@@ -38,6 +38,13 @@ class Module(ModuleTemplate):
                       meta=[["clock", "%d min" % m["minutes"]], ["cards", "%d recall · %d advice calls" % (m["cards"], m["advice"])],
                             ["target", "Challenge: " + m["challenge"]["title"]]])
         self.brief_panel.items = m["briefing"]
+        ex = m.get("example")
+        self.example_sec.visible = bool(ex)
+        if ex:
+            cs.set_text(self.dom_nodes["ex_title"], ex["title"])
+            cs.set_text(self.dom_nodes["ex_setup"], ex["setup"])
+            cs.set_text(self.dom_nodes["ex_result"], ex["result"])
+            self.ex_panel.items = [{"n": i, "text": s} for i, s in enumerate(ex["steps"], 1)]
         self.do_panel.items = [{"text": x, "good": True} for x in m["do"]]
         self.dont_panel.items = [{"text": x, "good": False} for x in m["dont"]]
         self.cases_sec.visible = bool(m["cases"])

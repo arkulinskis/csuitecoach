@@ -1,7 +1,9 @@
 """The curriculum: programs (tracks) -> modules -> drill items (cards + advice calls) and challenges.
 
 Content lives in content_core.py, content_roles_a.py, content_roles_b.py, content_mandates.py (Board Mandates +
-Hiring Judgment, 2026-11-18) and the Casebook in content_cases.py.
+Hiring Judgment, 2026-11-18), content_finance.py + content_execution.py (two programs, 2026-11-28) and the Casebook
+in content_cases.py. Worked examples for the older modules come from content_examples.py and extra drill items from
+content_practice.py (appended after a module's own items, so existing item ids never change).
 This module assembles it into lookups and serves the public catalogue pages (no sign-in needed to browse).
 
 Ids: track "cfo"; module "cfo-risk"; drill item "cfo-risk:c3" (card) / "cfo-risk:a1" (advice call);
@@ -17,7 +19,9 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Lifetime
-from . import content_core, content_roles_a, content_roles_b, content_mandates
+from . import content_core, content_roles_a, content_roles_b, content_mandates, content_finance, content_execution
+from .content_examples import EXAMPLES
+from .content_practice import EXTRA
 from .content_cases import CASES, CASE_BY_ID
 
 PASS_CHALLENGE = 70        # % of the rubric to pass a module challenge or the exam scenario
@@ -43,7 +47,10 @@ def _add_track(track, modules, capstone):
     TRACK_BY_ID[t["id"]] = t
     CHALLENGES[t["capstone"]["id"]] = t["capstone"]
     for n, m in enumerate(modules, 1):
-        m: dict = dict(m, track=t["id"], n=n)
+        extra = EXTRA.get(m["id"], {})
+        m: dict = dict(m, track=t["id"], n=n, example=m.get("example") or EXAMPLES.get(m["id"]),
+                       cards=list(m["cards"]) + list(extra.get("cards", [])),
+                       advice=list(m["advice"]) + list(extra.get("advice", [])))
         MODULES[m["id"]] = m
         for i, (q, a, note) in enumerate(m["cards"], 1):
             ITEMS["%s:c%d" % (m["id"], i)] = {"id": "%s:c%d" % (m["id"], i), "kind": "card", "module": m["id"], "track": t["id"],
@@ -58,6 +65,8 @@ def _add_track(track, modules, capstone):
 _add_track(content_core.TRACK, content_core.MODULES, content_core.CAPSTONE)
 for _pack in content_roles_a.TRACKS + content_roles_b.TRACKS + content_mandates.TRACKS:
     _add_track(_pack["track"], _pack["modules"], _pack["capstone"])
+for _prog in (content_finance, content_execution):
+    _add_track(_prog.TRACK, _prog.MODULES, _prog.CAPSTONE)
 TRACKS.sort(key=lambda t: t["order"])
 
 
@@ -129,7 +138,8 @@ def module_full(m):
             "track": {"id": t["id"], "title": t["title"], "code": t["code"], "count": len(t["modules"])},
             "next": {"id": nxt, "title": MODULES[nxt]["title"]} if nxt else None,
             "items": len(module_items(m["id"])), "cards": len(m["cards"]), "advice": len(m["advice"]),
-            "challenge": {"id": m["challenge"]["id"], "title": m["challenge"]["title"]}}
+            "challenge": {"id": m["challenge"]["id"], "title": m["challenge"]["title"]},
+            "example": m.get("example")}
 
 
 # ------------------------------------------------------------------------------------------- progress
