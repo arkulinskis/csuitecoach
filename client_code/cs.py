@@ -45,7 +45,7 @@ def verify_url(code):
 
 
 def app_url(hash_part):
-    """This app's full address for a page ('#call' -> 'https://csuite-coach.anvil.app/#call'), for links people share."""
+    """This app's full address for a page ('#call' -> 'https://csuitecoach.yourupskill.com/#call'), for links people share."""
     return "%s%s%s" % (window.location.origin, window.location.pathname, hash_part)
 
 

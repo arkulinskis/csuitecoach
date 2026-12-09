@@ -687,9 +687,9 @@ metadata:
 name: C-Suite Coach
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=e5e86dae88"></script>
+    <script src="_/theme/legal-kit.js?v=2f4d262285"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/csuitecoach.json and run seo.py, not here) -->
-    <link rel="canonical" href="https://csuite-coach.anvil.app/">
+    <link rel="canonical" href="https://csuitecoach.yourupskill.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="keywords" content="executive education online, C-suite training, CEO training program, CFO course, leadership certification, business case studies, executive coaching app, aspiring executive, board decision making, m&amp;a, ai governance, activist investors, executive hiring, finance for non-finance managers, strategy execution, okrs, negotiation, crisis communication">
     <meta name="author" content="Arkvital">
@@ -698,16 +698,16 @@ native_deps:
     <meta property="og:title" content="C-Suite Coach Institute: executive training and certificates">
     <meta property="og:description" content="Executive training for the C-suite: real business cases, boardroom challenges and spaced-repetition drills. Earn C-Suite Coach Institute certificates.">
     <meta property="og:locale" content="en_CA">
-    <meta property="og:url" content="https://csuite-coach.anvil.app/">
-    <meta property="og:image" content="https://csuite-coach.anvil.app/_/theme/og-image.png">
+    <meta property="og:url" content="https://csuitecoach.yourupskill.com/">
+    <meta property="og:image" content="https://csuitecoach.yourupskill.com/_/theme/og-image.png">
     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="C-Suite Coach: Executive training for current and aspiring C-suite leaders">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="C-Suite Coach Institute: executive training and certificates">
     <meta name="twitter:description" content="Executive training for the C-suite: real business cases, boardroom challenges and spaced-repetition drills. Earn C-Suite Coach Institute certificates.">
-    <meta name="twitter:image" content="https://csuite-coach.anvil.app/_/theme/og-image.png">
-    <link rel="alternate" type="text/plain" title="C-Suite Coach for AI assistants" href="https://csuite-coach.anvil.app/llms.txt">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://csuite-coach.anvil.app/#app", "name": "C-Suite Coach", "url": "https://csuite-coach.anvil.app/", "description": "Executive training for the C-suite: real business cases, boardroom challenges and spaced-repetition drills. Earn C-Suite Coach Institute certificates.", "image": "https://csuite-coach.anvil.app/_/theme/og-image.png", "serviceType": "Executive training for current and aspiring C-suite leaders", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://csuite-coach.anvil.app/", "name": "Web browser", "availableLanguage": "en"}, "audience": {"@type": "Audience", "audienceType": "Current and aspiring CEOs, CFOs, COOs, CHROs, CTOs, CIOs, CISOs and CMOs"}}, {"@type": "WebSite", "@id": "https://csuite-coach.anvil.app/#site", "url": "https://csuite-coach.anvil.app/", "name": "C-Suite Coach", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
+    <meta name="twitter:image" content="https://csuitecoach.yourupskill.com/_/theme/og-image.png">
+    <link rel="alternate" type="text/plain" title="C-Suite Coach for AI assistants" href="https://csuitecoach.yourupskill.com/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://csuitecoach.yourupskill.com/#app", "name": "C-Suite Coach", "url": "https://csuitecoach.yourupskill.com/", "description": "Executive training for the C-suite: real business cases, boardroom challenges and spaced-repetition drills. Earn C-Suite Coach Institute certificates.", "image": "https://csuitecoach.yourupskill.com/_/theme/og-image.png", "serviceType": "Executive training for current and aspiring C-suite leaders", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://csuitecoach.yourupskill.com/", "name": "Web browser", "availableLanguage": "en"}, "audience": {"@type": "Audience", "audienceType": "Current and aspiring CEOs, CFOs, COOs, CHROs, CTOs, CIOs, CISOs and CMOs"}}, {"@type": "WebSite", "@id": "https://csuitecoach.yourupskill.com/#site", "url": "https://csuitecoach.yourupskill.com/", "name": "C-Suite Coach", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
     <noscript><div class="seo-noscript">
     <h1>C-Suite Coach Institute: executive training and certificates</h1>
     <p>Executive training for the C-suite: real business cases, boardroom challenges and spaced-repetition drills. Earn C-Suite Coach Institute certificates.</p>
@@ -716,7 +716,7 @@ native_deps:
     <p>Who it's for: Current and aspiring CEOs, CFOs, COOs, CHROs, CTOs, CIOs, CISOs and CMOs</p>
     <h2>What it does</h2><ul><li>Eleven programs: Executive Foundations, six role programs, Board Mandates (M&amp;A, activist investors, AI governance), Hiring Judgment, Finance for Non-Finance Executives and Strategy Execution and Influence</li><li>Module briefings with worked examples, Do and Avoid lists and sources</li><li>A casebook of 47 real, sourced business cases</li><li>Spaced-repetition drills</li><li>Written boardroom challenges and a final examination</li><li>Certificates with public verification codes</li><li>Team plan: enrol your leaders with personal invite links, assign programs and follow their progress</li></ul>
     <h2>Questions</h2><h3>Is the certificate accredited?</h3><p>No. The C-Suite Coach Institute is the app&#x27;s own authority, and the certificates say so honestly.</p><h3>Which roles are covered?</h3><p>CEO, CFO, COO, CHRO, CTO/CIO/CISO and CMO, plus Executive Foundations, Board Mandates (M&amp;A, activist investors, AI governance) and Hiring Judgment (judging product, marketing, operations and project leaders), plus Finance for Non-Finance Executives (the three statements, cash, unit economics, investment cases) and Strategy Execution and Influence (OKRs, board papers, negotiation, change, crisis communication).</p><h3>Can I read the material before signing up?</h3><p>Yes. Program pages, module briefings and the casebook are open to everyone.</p><h3>Can a company enrol its leaders?</h3><p>Yes. A team manager invites leaders by email with personal links, assigns programs and sees each person&#x27;s progress and certificates. Written answers stay private to each member.</p>
-    <p><a href="https://csuite-coach.anvil.app/about">About C-Suite Coach</a> &middot; <a href="https://csuite-coach.anvil.app/llms.txt">C-Suite Coach for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. C-Suite Coach needs JavaScript in your browser.</p>
+    <p><a href="https://csuitecoach.yourupskill.com/about">About C-Suite Coach</a> &middot; <a href="https://csuitecoach.yourupskill.com/llms.txt">C-Suite Coach for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. C-Suite Coach needs JavaScript in your browser.</p>
     </div></noscript>
     <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

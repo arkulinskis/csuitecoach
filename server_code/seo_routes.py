@@ -72,7 +72,7 @@ SEO = {
    "Yes. A team manager invites leaders by email with personal links, assigns programs and sees each person's progress and certificates. Written answers stay private to each member."
   ]
  ],
- "site": "https://csuite-coach.anvil.app",
+ "site": "https://csuitecoach.yourupskill.com",
  "updated": "2026-11-28",
  "icon": "icon-512.png",
  "colors": {
