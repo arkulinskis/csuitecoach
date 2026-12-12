@@ -128,7 +128,8 @@ def _safe(fn, *args):
     accepts the Schema Mismatch alert in the Anvil editor."""
     try:
         return fn(*args)
-    except Exception:
+    except Exception as e:
+        print("dashboard card %s: %r" % (getattr(fn, "__name__", fn), e))
         return None
 
 

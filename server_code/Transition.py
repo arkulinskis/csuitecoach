@@ -123,8 +123,12 @@ def get_transition_options(client_day=None):
     if me is not None:
         try:
             out["mine"] = dashboard_card(me, _today(client_day))
-        except Exception:
+        except AttributeError:
             out["mine"] = None  # the transitions table isn't in the database yet (Schema Mismatch not accepted)
+        except Exception as e:
+            # Not "no plan": the page would then let them start over without the "replaces your plan" warning.
+            print("get_transition_options: %r" % (e,))
+            return C.fail("Your saved plan couldn't be loaded. Please reload the page.")
     return out
 
 
