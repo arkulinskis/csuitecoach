@@ -1,11 +1,241 @@
 <anvil-form layout="C_Suite_Coach.Layouts.Shell">
   <anvil-block slot="content">
-    <div class="lp">
+    <div class="lp lpc-root">
+    <style>
+/* Landing: handbook style 21 Luxury / Premium, palette B "Ivory oxblood" (approved round-C proposal, shipped app-wide
+   2026-12-19). Colours, fonts, square shape and the header/footer come from the app tokens in app.css, so the moon
+   button works here too; only the dark plates (hero photograph, quote band, oxblood closing band) keep fixed colours. */
+.lpc-root { --lpc-out: clamp(20px, 6vw, 112px); }
+.lpc-root { background: var(--c-bg); color: var(--c-ink); font-family: var(--font-body); font-size: 1.04rem; }
+.lpc-root .ui-wrap { max-width: 1240px; padding-left: var(--lpc-out); padding-right: var(--lpc-out); }
+.lpc-root.ui h1, .lpc-root h1, .lpc-root h2, .lpc-root h3 { font-family: var(--font-display); color: var(--c-ink); font-weight: 400; letter-spacing: -.01em; }
+.lpc-root .lpc-kicker { margin: 0 0 18px; font: 500 .74rem/1.3 var(--font-body); letter-spacing: .32em; text-transform: uppercase; color: var(--c-accent-ink); }
+.lpc-root a:focus-visible, .lpc-root button:focus-visible, .lpc-root summary:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 3px; }
+
+/* buttons: square, oxblood, tracked caps */
+.lpc-root .ui-btn, .lpc-root .anvil-role-btn > button {
+  border-radius: 0; box-shadow: none; font: 500 .78rem/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase; padding: 15px 26px; min-height: 48px; }
+.lpc-root .ui-btn.gold, .lpc-root .ui-btn.primary, .lpc-root .anvil-role-btn-primary > button { background: var(--c-brand); border-color: var(--c-brand); color: var(--c-brand-ink); }
+.lpc-root .ui-btn.gold:hover, .lpc-root .ui-btn.primary:hover, .lpc-root .anvil-role-btn-primary > button:hover { background: color-mix(in srgb, var(--c-brand) 82%, #000); border-color: color-mix(in srgb, var(--c-brand) 82%, #000); opacity: 1; }
+.lpc-root .ui-btn:not(.gold):not(.primary) { background: transparent; border-color: var(--c-ink); color: var(--c-ink); }
+.lpc-root .ui-btn:not(.gold):not(.primary):hover { background: var(--c-ink); color: var(--c-bg); }
+
+/* header and footer: restyled app-wide in app.css; here they only line up with the landing's wider margins */
+body:has(.lpc-root) .ui-header-in { max-width: none; padding: 0 clamp(20px, 6vw, 112px); }
+body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6vw, 112px) 64px; }
+
+/* hero: narrow text column on ivory, full-bleed photograph plate on the right with the certificate */
+.lpc-root .lp-hero { background: var(--c-bg); color: var(--c-ink); min-height: min(100vh, 1000px); }
+.lpc-root .lp-hero::after { display: none; }
+.lpc-root .lp-hero .bg { left: 50%; right: 0; top: 0; bottom: 0; opacity: 1; filter: sepia(.45) saturate(.75) brightness(.55) contrast(1.05); background: url(_/theme/ph-boardroom.jpg) center 35% / cover; }
+.lpc-root .lp-hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(38, 27, 27, .82), rgba(38, 27, 27, .35)); }
+.lpc-root .lp-hero .in { max-width: none; margin: 0; padding: 0; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100vh, 1000px); }
+.lpc-root .lp-copy { max-width: 560px; margin: 0; padding: 120px 64px 112px var(--lpc-out); align-self: center; }
+.lpc-root .lp-hero h1 { color: var(--c-ink); font: 300 clamp(3rem, 5.6vw, 5.4rem)/.98 var(--font-display); letter-spacing: -.025em; margin: 0 0 30px; }
+.lpc-root .lp-hero h1 em { color: var(--c-brand); font-style: italic; font-weight: 300; }
+.lpc-root .lpc-rule { display: block; width: 56px; height: 1px; background: #B08D57; margin: 0 0 28px; }
+.lpc-root .lp-lead { color: var(--c-muted); font-size: 1.02rem; line-height: 1.75; max-width: 34em; margin: 0 0 40px; text-align: left; }
+.lpc-root .lp-cta { justify-content: flex-start; gap: 14px; }
+.lpc-root .lp-hero .ui-btn.ghostl { background: transparent; border-color: var(--c-ink); color: var(--c-ink); }
+.lpc-root .lp-hero .ui-btn.ghostl:hover { background: var(--c-ink); color: var(--c-bg); }
+.lpc-root .lp-proof { justify-content: flex-start; gap: 0; margin-top: 56px; border-top: 1px solid var(--c-line); padding-top: 22px; }
+.lpc-root .lp-proof { flex-wrap: nowrap; }
+.lpc-root .lp-proof div { padding: 0 22px; border-left: 1px solid var(--c-line); gap: 8px; }
+.lpc-root .lp-proof div:first-child { padding-left: 0; border-left: 0; }
+.lpc-root .lp-proof b { color: var(--c-ink); font: 300 2.3rem/1 var(--font-display); }
+.lpc-root .lp-proof span { color: var(--c-muted); font: 500 .68rem/1.2 var(--font-body); letter-spacing: .24em; text-transform: uppercase; }
+.lpc-root .lp-art { position: relative; max-width: none; margin: 0; padding: 120px var(--lpc-out) 96px 56px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.lpc-root .lpc-plate { margin: 0 0 22px; color: #E9DFD0; font: 500 .7rem/1.2 var(--font-body); letter-spacing: .3em; text-transform: uppercase; display: flex; gap: 16px; align-items: center; }
+.lpc-root .lpc-plate span { color: #CDB08A; }
+.lpc-root .lpc-plate::before { content: ""; width: 40px; height: 1px; background: #B08D57; }
+.lpc-root .lp-art .mini { transform: none; box-shadow: none; outline: 1px solid rgba(205, 176, 138, .7); outline-offset: 12px; width: 100%; max-width: 620px; }
+.lpc-root .lp-verify { border-radius: 0; background: transparent; color: #F6F0E6; padding: 0; margin-top: 34px; font: 400 .86rem/1.3 var(--font-body); letter-spacing: .04em; }
+.lpc-root .lp-verify .ic { color: #CDB08A; }
+.lpc-root .lp-verify code { background: transparent; border: 1px solid rgba(205, 176, 138, .6); color: #F1E7D6; border-radius: 0; padding: 6px 9px; letter-spacing: .12em; }
+.lpc-root .lp-art .chip { left: auto; right: var(--lpc-out); bottom: 150px; border-radius: 0; box-shadow: none; background: var(--c-surface); color: var(--c-ink); border-left: 2px solid var(--c-brand); transform: none; font-family: var(--font-body); }
+.lpc-root .lp-art .chip b { font: 400 1.15rem/1.15 var(--font-display); }
+.lpc-root .lp-art .chip .ic { color: var(--c-brand); }
+.lpc-root .lp-art .chip2 { right: auto; left: 40px; top: 70px; bottom: auto; transform: none; border-left-color: #B08D57; }
+.lpc-root .lp-art .chip2 .ic { color: var(--c-accent-ink); }
+
+/* Boardroom Call */
+.lpc-root .lp-call { padding: 112px 0 0; }
+.lpc-root .cc { background: var(--c-surface); color: var(--c-ink); border-radius: 0; border: 1px solid var(--c-line); box-shadow: none; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.lpc-root .cc-ph { filter: sepia(.4) saturate(.8); min-height: 260px; }
+.lpc-root .cc-body { padding: 44px 48px; gap: 12px; }
+.lpc-root .cc-title { font: 300 clamp(1.6rem, 2.6vw, 2.2rem)/1.15 var(--font-display); color: var(--c-ink); }
+.lpc-root .cc-pre { display: block; color: var(--c-accent-ink); font: 500 .72rem/1.4 var(--font-body); letter-spacing: .3em; text-transform: uppercase; margin-bottom: 10px; }
+.lpc-root .cc-meta, .lpc-root .cc-teaser { color: var(--c-muted); }
+.lpc-root .cc-meta .ic { color: var(--c-brand); }
+.lpc-root .cc-ask { color: var(--c-ink); font: 400 italic 1.25rem/1.4 var(--font-display); }
+.lpc-root .cc .ui-btn.ghostl, .lpc-root .cc .anvil-role-cc-share > button { background: transparent; border-color: var(--c-ink); color: var(--c-ink); }
+
+/* research strip */
+.lpc-root .lp-strip { background: transparent; border: 0; padding-top: 96px; }
+.lpc-root .lp-strip .in { max-width: 1240px; padding: 28px var(--lpc-out); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); justify-content: space-between; gap: 14px 28px; margin: 0 auto; box-sizing: border-box; }
+.lpc-root .lp-strip .lbl { flex-basis: 100%; color: var(--c-accent-ink); font: 500 .7rem/1.3 var(--font-body); letter-spacing: .3em; text-transform: uppercase; }
+.lpc-root .lp-strip .src { color: var(--c-ink); font: 300 italic 1.35rem/1.1 var(--font-display); letter-spacing: 0; }
+
+/* sections: generous space, left-aligned editorial heads, rules instead of boxes */
+.lpc-root .lp-section { padding: 128px 0; }
+.lpc-root .lp-section.alt { background: var(--c-surface); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+.lpc-root .lp-section.lp-last { padding-top: 128px; }
+.lpc-root .lp-head { text-align: left; max-width: 720px; margin: 0 0 64px; }
+.lpc-root .lp-head h2, .lpc-root .lp-section h2 { font: 300 clamp(2.2rem, 4.2vw, 3.5rem)/1.05 var(--font-display); letter-spacing: -.02em; margin: 0 0 22px; color: var(--c-ink); }
+.lpc-root .lp-head p, .lpc-root .muted { color: var(--c-muted); line-height: 1.75; }
+
+/* video */
+.lpc-root .ytf .ytf-in { max-width: none; gap: 80px; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+.lpc-root .ytf .ytf-frame { border-radius: 0; border: 0; box-shadow: none; outline: 1px solid #B08D57; outline-offset: 14px; }
+.lpc-root .ytf .ytf-cover img { filter: sepia(.2); }
+.lpc-root .ytf .ytf-link { color: var(--c-brand); font: 500 .76rem/1.2 var(--font-body); letter-spacing: .22em; text-transform: uppercase; border-bottom: 1px solid var(--c-brand); padding-bottom: 6px; text-decoration: none; }
+.lpc-root .ytf .ytf-note { margin-top: 26px; }
+
+/* the method: a numbered editorial list beside its heading */
+.lpc-root #how .ui-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 80px; align-items: start; }
+.lpc-root #how .lp-head { margin: 0; position: sticky; top: 110px; }
+.lpc-root .lp-steps { grid-template-columns: 1fr; border: 0; border-top: 1px solid var(--c-ink); background: transparent; border-radius: 0; }
+.lpc-root .lp-step { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 24px; padding: 34px 0; border-right: 0; border-bottom: 1px solid var(--c-line); }
+.lpc-root .lp-step > .ic { display: none; }
+.lpc-root .lp-step .n { grid-row: 1 / span 2; font: 300 italic 3rem/1 var(--font-display); color: var(--c-brand); }
+.lpc-root .lp-step h3 { margin: 4px 0 10px; font: 400 1.6rem/1.15 var(--font-display); }
+.lpc-root .lp-step p { color: var(--c-muted); font-size: 1rem; line-height: 1.7; }
+
+/* programs, cases, honour roll: square plates, sepia images */
+.lpc-root .anvil-role-lp-programs > div { gap: 48px 32px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.lpc-root .cs-pcard { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.lpc-root .cs-pcard .img { aspect-ratio: 4 / 3; filter: sepia(.35) saturate(.8); }
+.lpc-root .cs-pcard .img::after { background: linear-gradient(180deg, transparent 55%, rgba(38, 27, 27, .55)); }
+.lpc-root .cs-pcard .code { background: var(--c-surface); color: var(--c-brand); border-radius: 0; letter-spacing: .26em; }
+.lpc-root .cs-pcard .txt { padding: 22px 0 0; gap: 10px; }
+.lpc-root .cs-pcard .role { color: var(--c-accent-ink); font: 500 .68rem/1.3 var(--font-body); letter-spacing: .28em; text-transform: uppercase; }
+.lpc-root .cs-pcard h3 { font: 400 1.55rem/1.15 var(--font-display); margin: 0; }
+.lpc-root .cs-pcard p { color: var(--c-muted); font-size: .97rem; line-height: 1.65; }
+.lpc-root .cs-pcard .foot { color: var(--c-muted); border-top: 1px solid var(--c-line); padding-top: 12px; letter-spacing: .04em; }
+.lpc-root .cs-pcard:hover h3 { color: var(--c-brand); }
+.lpc-root .anvil-role-lp-cases > div { gap: 0 48px; }
+.lpc-root .cs-case { background: transparent; border: 0; border-top: 1px solid var(--c-ink); border-radius: 0; padding: 26px 0 0; gap: 12px; }
+.lpc-root .cs-case:hover { background: transparent; }
+.lpc-root .cs-case:hover h3 { color: var(--c-brand); }
+.lpc-root .cs-case h3 { font: 400 1.5rem/1.15 var(--font-display); }
+.lpc-root .cs-case p { color: var(--c-muted); line-height: 1.65; }
+.lpc-root .cs-case .top { color: var(--c-muted); letter-spacing: .04em; }
+.lpc-root .lp-more { text-align: left; margin-top: 56px; }
+.lpc-root .lp-more .ui-btn .ic { display: none; }
+
+/* sound advice and traps: two columns split by a rule */
+.lpc-root .cs-dd { gap: 0; border-top: 1px solid var(--c-ink); }
+.lpc-root .cs-dd > div { background: transparent; border: 0; border-radius: 0; padding: 40px 48px 0 0; }
+.lpc-root .cs-dd > .bad { padding: 40px 0 0 48px; border-left: 1px solid var(--c-line); }
+.lpc-root .cs-dd h3 { font: 500 .74rem/1.3 var(--font-body) !important; letter-spacing: .3em; text-transform: uppercase; margin: 0 0 26px !important; }
+.lpc-root .cs-dd .good h3, .lpc-root .cs-dd .good li .ic { color: var(--c-good); }
+.lpc-root .cs-dd .bad h3, .lpc-root .cs-dd .bad li .ic { color: var(--c-brand); }
+.lpc-root .cs-dd ul { gap: 0; }
+.lpc-root .cs-dd li { font: 300 1.22rem/1.4 var(--font-display); padding: 16px 0; border-bottom: 1px solid var(--c-line); gap: 16px; }
+.lpc-root .cs-dd .bad li span { font-style: italic; }
+
+/* the quote: one dark full-bleed moment */
+.lpc-root .lpc-quote-band { background: #261B1B; padding: 160px 0; }
+.lpc-root .lp-quote { max-width: 1100px; text-align: left; }
+.lpc-root .lp-quote blockquote { color: #F6F0E6; font: 300 italic clamp(2.1rem, 4.6vw, 4rem)/1.12 var(--font-display); letter-spacing: -.015em; }
+.lpc-root .lp-quote blockquote::before { content: "\201C"; display: block; color: #B08D57; font: 300 6rem/.6 var(--font-display); margin-bottom: 20px; }
+.lpc-root .lp-quote cite { color: #CDB08A; margin-top: 40px; font: 500 .72rem/1.5 var(--font-body); letter-spacing: .26em; text-transform: uppercase; }
+
+/* certificate lookup + honour roll */
+.lpc-root .lp-certrow { gap: 96px; align-items: start; }
+.lpc-root .lp-h3 { font: 500 .74rem/1.3 var(--font-body) !important; letter-spacing: .3em; text-transform: uppercase; color: var(--c-accent-ink) !important; border-bottom: 1px solid var(--c-ink); padding-bottom: 16px; margin-bottom: 8px !important; }
+.lpc-root .lp-verify-form { margin-top: 36px; gap: 0; }
+.lpc-root .anvil-role-lp-code input { border-radius: 0 !important; border: 1px solid var(--c-ink) !important; border-right: 0 !important; background: var(--c-surface) !important; color: var(--c-ink) !important; min-height: 48px; font-family: var(--font-body); letter-spacing: .06em; box-shadow: none !important; }
+.lpc-root .lp-verify-form .anvil-role-btn > button { border-radius: 0; }
+.lpc-root .cs-honour { background: transparent; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; padding: 16px 0; }
+.lpc-root .cs-honour .ui-avatar { background: var(--c-brand); color: var(--c-bg); border-radius: 0; }
+.lpc-root .cs-honour b { font: 400 1.15rem/1.2 var(--font-display); }
+.lpc-root .anvil-role-lp-honour > div { gap: 0 32px; }
+
+/* 90 days + teams */
+.lpc-root .lp-teams { gap: 96px; align-items: start; }
+.lpc-root .lp-teams .ui-btn { margin-top: 26px; }
+.lpc-root .lp-teams .ui-btn .ic { display: none; }
+.lpc-root .tm-steps { gap: 0; border-top: 1px solid var(--c-ink); }
+.lpc-root .tm-steps li { padding: 22px 0; border-bottom: 1px solid var(--c-line); grid-template-columns: 28px minmax(0, 1fr); gap: 16px; color: var(--c-muted); line-height: 1.65; }
+.lpc-root .tm-steps li b { color: var(--c-ink); font: 400 1.12rem/1.3 var(--font-display); }
+.lpc-root .tm-steps .ic { color: var(--c-brand); }
+
+/* questions: a ruled list beside its heading */
+.lpc-root .lp-faq-wrap, .lpc-root .lp-section:has(.lp-faq) .ui-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 80px; align-items: start; }
+.lpc-root .lp-section:has(.lp-faq) .lp-head { margin: 0; }
+.lpc-root .lp-faq { max-width: none; margin: 0; gap: 0; border-top: 1px solid var(--c-ink); }
+.lpc-root .lp-faq details { background: transparent; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; padding: 0; }
+.lpc-root .lp-faq summary { font: 400 1.35rem/1.3 var(--font-display); padding: 24px 0; color: var(--c-ink); }
+.lpc-root .lp-faq summary::after { content: "+"; color: var(--c-brand); font: 300 1.6rem/1 var(--font-display); }
+.lpc-root .lp-faq details[open] summary::after { content: "\2212"; }
+.lpc-root .lp-faq details p { color: var(--c-muted); line-height: 1.75; margin: 0 0 26px; }
+
+/* closing band: oxblood, centred, gold button */
+.lpc-root .lp-band { background: #7A2431; color: #F6F0E6; border-radius: 0; border: 0; padding: 96px 48px; flex-direction: column; text-align: center; justify-content: center; gap: 36px; outline: 1px solid #B08D57; outline-offset: -14px; }
+.lpc-root .lp-band h2 { color: #FFFFFF !important; font: 300 clamp(2.2rem, 4.4vw, 3.6rem)/1.05 var(--font-display) !important; margin: 0 0 16px !important; }
+.lpc-root .lp-band p { color: #F1E2DF; font-size: 1.05rem; }
+.lpc-root .lp-band .ui-btn.gold { background: #B08D57; border-color: #B08D57; color: #000000; }
+.lpc-root .lp-band .ui-btn.gold:hover { background: #C7A26A; border-color: #C7A26A; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lpc-root .lp-copy > * { animation: lpc-rise 900ms cubic-bezier(.16, 1, .3, 1) both; }
+  .lpc-root .lp-copy > :nth-child(2) { animation-delay: 80ms; } .lpc-root .lp-copy > :nth-child(3) { animation-delay: 160ms; }
+  .lpc-root .lp-copy > :nth-child(4) { animation-delay: 220ms; } .lpc-root .lp-copy > :nth-child(n+5) { animation-delay: 280ms; }
+  .lpc-root .cs-pcard .img, .lpc-root .ui-btn { transition: filter 280ms ease, background-color 280ms ease, color 280ms ease; }
+  .lpc-root .cs-pcard:hover .img { filter: sepia(.1) saturate(1); }
+}
+@keyframes lpc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1100px) {
+}
+@media (max-width: 960px) {
+  .lpc-root .lp-hero, .lpc-root .lp-hero .in { min-height: 0; }
+  .lpc-root .lp-hero .in { grid-template-columns: minmax(0, 1fr); }
+  .lpc-root .lp-hero .bg { display: none; }
+  .lpc-root .lp-copy { max-width: none; padding: 64px var(--lpc-out) 64px; }
+  .lpc-root .lp-art { background: linear-gradient(rgba(38, 27, 27, .78), rgba(38, 27, 27, .78)), url(_/theme/ph-boardroom.jpg) center / cover; padding: 56px var(--lpc-out) 64px; }
+  .lpc-root .lp-art .chip { position: relative; right: auto; left: auto; top: auto; bottom: auto; margin-top: 22px; display: inline-flex; }
+  .lpc-root .lp-art .chip2 { display: none; }
+  .lpc-root #how .ui-wrap, .lpc-root .lp-section:has(.lp-faq) .ui-wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .lpc-root #how .lp-head { position: static; }
+  .lpc-root .lp-certrow, .lpc-root .lp-teams { gap: 48px; }
+  .lpc-root .ytf .ytf-in { gap: 48px; }
+  .lpc-root .cc { grid-template-columns: minmax(0, 1fr); }
+  .lpc-root .cc-ph { min-height: 200px; }
+  .lpc-root .cc-body { padding: 32px 26px; }
+}
+@media (max-width: 720px) {
+  .lpc-root .lp-section, .lpc-root .lp-section.lp-last { padding: 80px 0; }
+  .lpc-root .lpc-quote-band { padding: 96px 0; }
+  .lpc-root .lp-head { margin-bottom: 40px; }
+  .lpc-root .lp-hero h1 { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+  .lpc-root .lp-proof { gap: 18px 0; }
+  .lpc-root .lp-proof div { padding: 0 16px; }
+  .lpc-root .lp-proof b { font-size: 1.8rem; }
+  .lpc-root .lp-step { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; }
+  .lpc-root .lp-step .n { font-size: 2.2rem; }
+  .lpc-root .cs-dd > div, .lpc-root .cs-dd > .bad { padding: 32px 0 0; border-left: 0; }
+  .lpc-root .lp-band { padding: 64px 26px; }
+  .lpc-root .anvil-role-lp-programs > div { grid-template-columns: minmax(0, 1fr); }
+  .lpc-root .lp-verify { flex-wrap: wrap; }
+  .lpc-root .lp-strip { padding-top: 64px; }
+  .lpc-root .lp-call { padding-top: 64px; }
+  .lpc-root .ytf .ytf-in { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  body:has(.lpc-root) .ui-header-in { height: 66px; }
+  .lpc-root .lp-proof { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .lpc-root .lp-proof div, .lpc-root .lp-proof div:first-child { padding: 0 0 0 14px; border-left: 1px solid var(--c-line); }
+  .lpc-root .lpc-plate { letter-spacing: .18em; gap: 10px; white-space: nowrap; font-size: .62rem; }
+  .lpc-root .lp-art .mini { outline-offset: 6px; }
+}
+    </style>
       <section class="lp-hero">
         <div class="bg" aria-hidden="true"></div>
         <div class="in">
           <div class="lp-copy">
+            <p class="lpc-kicker">C-Suite Coach Institute <span aria-hidden="true">&middot;</span> Est. 2026</p>
             <h1>The standard for <em>executive judgement</em>.</h1>
+            <span class="lpc-rule" aria-hidden="true"></span>
             <p class="lp-lead">The C-Suite Coach Institute runs eleven certification programs for current and aspiring C-suite leaders, from the role paths to M&amp;A, AI governance, hiring judgment, finance for non-finance executives and strategy execution. Learn from real boardroom cases, practise decisions in scenario challenges, and lock it in with spaced-repetition drills. Earn credentials anyone can verify.</p>
             <div class="lp-cta" anvil:name="guest_cta">
               <a class="ui-btn gold lg" href="#auth/signup">Enrol, free <i class="ic ic-arrow"></i></a>
@@ -23,6 +253,7 @@
             </div>
           </div>
           <div class="lp-art" aria-hidden="true">
+            <p class="lpc-plate">Sample record <span>No. CSC-CFO-2026</span></p>
             <div class="mini">
               <anvil-component type="C_Suite_Coach.Components.Certificate" name="sample_cert" prop:decorative="true"></anvil-component>
             </div>
@@ -66,7 +297,7 @@
       <section class="lp-section" id="how">
         <div class="ui-wrap">
           <div class="lp-head">
-            <h2>How certification works</h2>
+            <p class="lpc-kicker">The method</p><h2>How certification works</h2>
             <p>Modelled on how professionals in high-stakes fields train: understand it, recall it until it&rsquo;s automatic, then apply it under pressure.</p>
           </div>
           <div class="lp-steps">
@@ -81,7 +312,7 @@
       <section class="lp-section alt">
         <div class="ui-wrap">
           <div class="lp-head">
-            <h2>Eleven programs for the C-suite</h2>
+            <p class="lpc-kicker">The programs</p><h2>Eleven programs for the C-suite</h2>
             <p>Start with Executive Foundations, then specialise in a role, the board&rsquo;s big mandates, hiring leaders, finance or strategy execution. Hold Foundations and two more certificates to be admitted as a Fellow of the Institute.</p>
           </div>
           <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="C_Suite_Coach.Items.TrackCard" prop:role='["lp-programs"]'></anvil-component>
@@ -91,7 +322,7 @@
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head">
-            <h2>The Casebook: learn from what really happened</h2>
+            <p class="lpc-kicker">The Casebook</p><h2>The Casebook: learn from what really happened</h2>
             <p>Forty documented situations, from the Tylenol recall and Disney&ndash;Pixar to the collapse of Silicon Valley Bank, each with the lesson it teaches.</p>
           </div>
           <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="C_Suite_Coach.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
@@ -101,7 +332,7 @@
 
       <section class="lp-section alt">
         <div class="ui-wrap">
-          <div class="lp-head"><h2>Sound advice and traps: what the research says</h2></div>
+          <div class="lp-head"><p class="lpc-kicker">The research</p><h2>Sound advice and traps: what the research says</h2></div>
           <div class="cs-dd">
             <div class="good"><h3><i class="ic ic-check"></i>What excellent executives do</h3><ul><li><i class="ic ic-check"></i><span>Decide earlier, and match the process to how reversible the decision is.</span></li><li><i class="ic ic-check"></i><span>Thank the first person who brings bad news.</span></li><li><i class="ic ic-check"></i><span>Tell the board chair before the meeting, never during it.</span></li><li><i class="ic ic-check"></i><span>Act on stated values in a crisis before all the facts are in.</span></li><li><i class="ic ic-check"></i><span>Judge every use of capital by long-term value per share.</span></li><li><i class="ic ic-check"></i><span>Change incentives together with the message.</span></li></ul></div>
             <div class="bad"><h3><i class="ic ic-x"></i>Advice to avoid</h3><ul><li><i class="ic ic-x"></i><span>&ldquo;Never decide until you have all the facts.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;My door is always open, so people will tell me.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;Don&rsquo;t apologise: it admits liability.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;A board of famous names protects the company.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;Fix misconduct with more ethics training.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;Announce your vision in week one.&rdquo;</span></li></ul></div>
@@ -109,7 +340,7 @@
         </div>
       </section>
 
-      <section class="lp-section">
+      <section class="lp-section lpc-quote-band">
         <div class="ui-wrap lp-quote">
           <blockquote>Once I have 65% certainty around the answer, I have to make a call.</blockquote>
           <cite>A CEO quoted in the CEO Genome Project, Harvard Business Review, 2017</cite>
@@ -166,7 +397,7 @@
 
       <section class="lp-section alt">
         <div class="ui-wrap">
-          <div class="lp-head"><h2>Questions</h2></div>
+          <div class="lp-head"><p class="lpc-kicker">Straight answers</p><h2>Questions about the Institute</h2></div>
           <div class="lp-faq">
             <details><summary>Is this an accredited qualification?</summary><p>No. C-Suite Coach Institute is a private executive-education program. Its certificates are issued on the Institute&rsquo;s own authority and verified on its own register. They show that you completed a demanding course of study and examination; they are not university degrees or regulated professional licences.</p></details>
             <details><summary>Who is it for?</summary><p>Current C-suite executives, the vice-presidents and directors preparing for the role, founders who suddenly have a board, and anyone who wants to understand how good executives think.</p></details>
