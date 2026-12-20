@@ -6,7 +6,9 @@ from ._anvil_designer import LandingTemplate
 from ... import cs, router, state
 
 # The app's video on the Addanapp YouTube channel (APP_MAKER/youtube/manifest.json), shown in the Watch section.
-YT_VIDEO = "Z5MC3w_B89A"
+YT_VIDEO = "SSDb4BZA0xQ"
+# The step-by-step how-to video (APP_MAKER/youtube/watch_both.py), the second frame in the Watch section.
+YT_HOWTO = "8Lf9A-kMQEU"
 SAMPLE = {"holder": "Margaret Okafor", "credential": "Certificate in Chief Financial Leadership", "code": "CSC-CFO-2026-T4WX9N",
           "track": "cfo", "demo": True,
           "modules": ["The four faces of the CFO", "Liquidity, rates and risk", "Investors, guidance and integrity"]}
@@ -27,6 +29,7 @@ class Landing(LandingTemplate):
         self.sample_cert.cert = dict(SAMPLE, issued=str(window.Date().toISOString()))
         state.set_control_attr(self.code_box, "aria-label", "Credential ID")
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
+        self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
         cat = state.call("get_catalog")
         if cat:
             self.programs_panel.items = cat["tracks"]
@@ -51,6 +54,12 @@ class Landing(LandingTemplate):
             'title="C-Suite Coach video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
             'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
 
+    def _play_howto(self, event):
+        """Swap the how-to video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""
+        self.dom_nodes["yt_frame_howto"].innerHTML = (
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + YT_HOWTO + '?autoplay=1&rel=0&playsinline=1" '
+            'title="C-Suite Coach how-to video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
     @handle("code_box", "pressed_enter")
     def code_box_pressed_enter(self, **event_args):
         self.verify_button_click()
