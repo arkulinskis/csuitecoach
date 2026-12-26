@@ -80,7 +80,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "a name is never made from an email address"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -328,7 +328,7 @@ bad(call("invite_people", "nobody here", ["core"]), "no valid email")
 n0 = len(anvil.email.OUTBOX)
 r = ok(call("invite_people", "Lea Lead, LEA@corp.example\nRay <ray@corp.example>\nnot-an-email\nsam@corp.example", ["core", "cfo"], True))
 assert [m["email"] for m in r["made"]] == ["lea@corp.example", "ray@corp.example", "sam@corp.example"], r["made"]
-assert r["made"][1]["name"] == "Ray" and r["made"][2]["name"] == "Sam" and r["bad"] == ["not-an-email"]
+assert r["made"][1]["name"] == "Ray" and r["made"][2]["name"] == "" and r["bad"] == ["not-an-email"]
 assert r["sent"] == 3 and len(anvil.email.OUTBOX) == n0 + 3 and "#join/" in anvil.email.OUTBOX[-1]["text"]
 assert "boss@corp.example" not in json.dumps(anvil.email.OUTBOX[-1]), "the manager's email isn't in the invite"
 r2 = ok(call("invite_people", "lea@corp.example", ["core"], False))
@@ -475,11 +475,121 @@ if "legal_server" in M:
     ok(call("legal_accept", st["version"], "signup"))
     assert ana["legal_source"] == "signup" and call("legal_state")["accepted_version"] == st["version"]
 
+# ---------------------------------------------------------------------------------- the Boardroom, Monday moves, readiness (2026-12-26)
+B, CB = M["Boardroom"], M["content_boardroom"]
+LONG = "I would write down the conditions first and tell the chair before anyone else, then name who decides and by when."
+for sc in CB.SCENARIOS:
+    seats, known = {s["id"] for s in sc["seats"]}, set()
+    assert len(seats) == 6 and len(sc["rounds"]) == 5 and set(sc["endings"]) == set(B.ENDINGS), sc["id"]
+    assert sc["company"], sc["id"]
+    for rd in sc["rounds"]:
+        assert rd["study"] in M["Curriculum"].MODULES, rd["study"]
+        assert sum(1 for m in rd["moves"] if m[2]) == 4 and len(rd["moves"]) == 6, rd["id"]
+        for b in rd["back"]:
+            assert b[0] in known and set(b[3]) <= seats, b
+        for m in rd["moves"]:
+            assert m[0] not in known and set(m[3]) <= seats, m
+            known.add(m[0])
+
+
+def good_ids(sid, n):
+    return [m[0] for m in B.BY_ID[sid]["rounds"][n]["moves"] if m[2]]
+
+
+as_user(None)
+r = ok(call("boardroom_list"))
+assert len(r["items"]) == 4 and r["items"][0]["locked"] is None and r["items"][1]["locked"] == "account"
+ex = ok(call("boardroom_example"))
+assert len(ex["steps"]) == 6 and len(ex["steps"][0]["seats"]) == 6
+r = ok(call("boardroom_open", "vote"))
+assert r["state"]["phase"] == "write" and r["state"]["round"]["points"] == [], "no points before something is written"
+assert B.BY_ID["vote"]["rounds"][0]["model"] not in json.dumps(r), "no model answer before something is written"
+assert bad(call("boardroom_open", "crisis"))["locked"] == "account"
+bad(call("boardroom_write", "vote", "too short", []))
+bad(call("boardroom_rate", "vote", ["v-chair"], []))  # nothing to rate before writing
+mine = []
+for n in range(5):
+    r = ok(call("boardroom_write", "vote", LONG, mine))
+    assert r["state"]["phase"] == "rate" and len(r["state"]["round"]["points"]) == 6
+    assert "good" not in r["state"]["round"]["points"][0], "the points come unmarked"
+    bad(call("boardroom_write", "vote", LONG, r["rounds"]), "a committed answer can't be written again")
+    r = ok(call("boardroom_rate", "vote", good_ids("vote", n), r["rounds"]))
+    mine = r["rounds"]
+assert r["state"]["done"] and r["state"]["ending"]["key"] == "carried" and r["state"]["ending"]["missed"] == []
+visitor = mine
+assert denied("boardroom_keep", "vote", visitor) and denied("boardroom_again", "vote") and denied("my_moves") and denied("readiness_profile")
+as_user(ana)
+assert ok(call("boardroom_keep", "vote", visitor))["saved"] is True
+assert ok(call("boardroom_keep", "vote", visitor))["saved"] is False, "never replaces a run"
+assert ok(call("boardroom_open", "vote"))["state"]["done"]
+xp0 = ana["xp"] or 0
+ok(call("boardroom_write", "crisis", LONG))
+assert (ana["xp"] or 0) == xp0
+r = ok(call("boardroom_rate", "crisis", [m[0] for m in B.BY_ID["crisis"]["rounds"][0]["moves"] if not m[2]], None, now.date().isoformat()))
+assert (ana["xp"] or 0) == xp0 + B.ROUND_XP and r["state"]["round"]["n"] == 2 and r["state"]["past"][0]["traps"] == 2
+assert ana["last_study"] is not None
+assert B.clean_rounds(B.BY_ID["vote"], [{"r": "r9", "text": LONG, "ticks": []}, None]) == [] and B.clean_rounds(B.BY_ID["vote"], "x") == []
+as_user(bob)
+assert ok(call("boardroom_open", "crisis"))["state"]["past"] == [], "another member's run stays theirs"
+bad(call("boardroom_open", "nope")), bad(call("boardroom_open", {"a": 1}))
+# moves
+r = ok(call("add_move", "Ask two directors what they would need to say yes", "The Acquisition Vote", "#boardroom/vote", now.date().isoformat()))
+mv = r["move"]
+assert mv["due"] == (now.date() + dt.timedelta(days=7)).isoformat() and not mv["ask"]
+bad(call("add_move", "Ask two directors what they would need to say yes")), bad(call("add_move", "x"))
+assert ok(call("add_move", "Write my two conditions down", "", "javascript:alert(1)"))["move"]["link"] == ""
+as_user(ana)
+bad(call("close_move", mv["id"], "done")), bad(call("remove_move", mv["id"]))
+as_user(bob)
+bad(call("close_move", mv["id"], "maybe"))
+T.monday_moves.get_by_id(mv["id"])["due"] = now.date()
+assert call("get_dashboard", now.date().isoformat())["moves"]["open"][0]["ask"] is True
+r = ok(call("close_move", mv["id"], "partly", "Only one of them answered."))
+assert r["past"][0]["note"] == "Only one of them answered." and len(r["open"]) == 1
+# readiness: every module belongs to exactly one area
+RD, KK = M["Readiness"], M["Curriculum"]
+mods = [m for a in RD.AREAS for m in a[2]]
+assert sorted(mods) == sorted(KK.MODULES) and len(mods) == len(set(mods)), set(KK.MODULES) ^ set(mods)
+as_user(ana)
+r = ok(call("readiness_profile"))
+assert len(r["items"]) == 8 and next(i for i in r["items"] if i["key"] == "board")["facts"]
+d = call("get_dashboard", now.date().isoformat())
+assert d["boardroom"]["id"] == "crisis" and len(d["boardroom"]["seats"]) == 6 and d["readiness"]["items"]
+# case pages
+CP = M["CasePages"]
+page = CP.case_html("https://example.com", CP.CASES[0])
+assert CP.CASES[0]["title"] in page and "canonical" in page and len(M["seo_routes"].SEO["sitemap_extra"]) >= len(CP.CASES) + 1
+assert "/case/tylenol" in M["seo_routes"].sitemap_xml("https://example.com")
+
+# ---------------------------------------------------------------------------------- lifetime access: what stays free, what is checked
+LT = M["Lifetime"]
+real = LT.unlocked
+LT.unlocked = lambda user, was_free=False: False
+try:
+    as_user(bob)
+    assert ok(call("get_module", "core-decide"))["module"].get("locked") is None, "module 1 stays free"
+    lk = ok(call("get_module", "core-board"))["module"]
+    assert lk["locked"] and "briefing" not in lk
+    for args in (("get_study", "core-board"), ("mark_read", "core-board"), ("rate_item", "core-board:c1", True), ("get_challenge", "ch-core-board"),
+                 ("submit_challenge", "ch-core-board", LONG, [True]), ("reveal_challenge", "ch-core-board"), ("boardroom_open", "crisis"),
+                 ("boardroom_write", "budget", LONG), ("boardroom_again", "hiring")):
+        if args[1] != "ch-core-board" or KK.call_for(now.date()) != "ch-core-board":
+            r = call(*args)
+            assert r["ok"] is False and r["locked"] == "lifetime", (args, r)
+    assert ok(call("get_exam", "core"))["state"] == "locked_pay"
+    ok(call("boardroom_open", "vote")), ok(call("get_challenge", "ch-core-decide")), ok(call("get_study", "review"))
+    assert [m["locked"] for m in ok(call("get_track", "core"))["track"]["modules"]] == [False] + [True] * 5
+    as_user(None)
+    assert len(call("get_cases")["cases"]) == len(CP.CASES), "the whole Casebook stays free"
+finally:
+    LT.unlocked = real
+
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_invite", "get_boardroom_call", "get_challenge_preview",
-          "reveal_challenge", "get_review", "submit_review", "get_transition_options", "get_transition_plan"}
+          "reveal_challenge", "get_review", "submit_review", "get_transition_options", "get_transition_plan", "lifetime_status", "lifetime_confirm",
+          "boardroom_list", "boardroom_example", "boardroom_open", "boardroom_write", "boardroom_rate"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

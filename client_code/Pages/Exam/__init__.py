@@ -3,7 +3,7 @@ import anvil.server
 from anvil import *
 
 from ._anvil_designer import ExamTemplate
-from ... import cs, state
+from ... import cs, lifetime, router, state
 
 PARTS = ["intro_part", "part1", "part2", "result_part", "other_part", "hist_part", "missing_part"]
 
@@ -140,6 +140,17 @@ class Exam(ExamTemplate):
         self._show("result_part")
         anvil.js.window.scrollTo(0, 0)
 
+    @handle("pay_button", "click")
+    def pay_button_click(self, **event_args):
+        lifetime.offer("The final examination")
+
+    @handle("name_button", "click")
+    def name_button_click(self, **event_args):
+        r = state.call("update_profile", self.full_name_box.text or "")
+        if r:
+            state.set_me(r["me"])
+            router.show()
+
     # ---- locked / cooldown / certified
     def _other(self):
         d, n = self.d, self.dom_nodes
@@ -147,12 +158,15 @@ class Exam(ExamTemplate):
         self.certified_box.visible = st == "certified"
         self.cooldown_box.visible = st == "cooldown"
         self.locked_box.visible = st == "locked"
+        self.pay_box.visible, self.name_box.visible = st == "locked_pay", st == "name"
         if st == "certified":
             cs.set_text(n["cert_head"], "Already certified: you hold the " + d["track"]["credential"])
             n["cert_link"].setAttribute("href", "#certificate/" + d["status"]["credential"]["code"])
         elif st == "cooldown":
             cs.set_text(n["wait_head"], "Please wait: you can sit the examination again in " + state.plural(d["minutes"], "minute"))
-        else:
+        elif st == "name":
+            state.set_control_attr(self.full_name_box, "autocomplete", "name")
+        elif st == "locked":
             cs.set_text(n["locked_text"], "The examination opens when all %d modules are complete. Still to finish:" % d["status"]["modules"])
             self.missing_panel.items = d.get("missing") or []
         self._show("other_part", *(["hist_part"] if d["history"] else []))

@@ -1,0 +1,100 @@
+<anvil-form layout="C_Suite_Coach.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="br">
+      <div anvil:name="list_part">
+        <section class="br-top">
+          <div class="br-in br-intro">
+            <h1>Decide, then face the table</h1>
+            <p>One hard decision over five rounds. You write what you would do, six people react, and what you did or left out in round one comes back in round four. Then they vote.</p>
+            <a class="ui-btn gold lg" anvil:dom-node="list_go" href="#boardroom/vote"></a>
+          </div>
+          <anvil-component type="C_Suite_Coach.Components.BoardTable" name="list_table"></anvil-component>
+        </section>
+        <div class="ui-wrap br-body">
+          <h2 class="br-h">Four decisions</h2>
+          <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="C_Suite_Coach.Items.ScenarioRow" prop:role='["br-rows"]'></anvil-component>
+          <p class="small muted br-foot">The companies and people in the Boardroom are invented. The facts shown after a round are real, with their source and date.</p>
+        </div>
+      </div>
+
+      <div anvil:name="locked_part">
+        <div class="ui-wrap ui-narrow br-lock">
+          <h1 anvil:dom-node="lk_title"></h1>
+          <p class="br-lead" anvil:dom-node="lk_you"></p>
+          <p class="muted" anvil:dom-node="lk_text"></p>
+          <div class="ui-row">
+            <anvil-component type="Button" name="enrol_button" prop:text="Create a free account" prop:role='["btn", "btn-primary", "ic-user"]'></anvil-component>
+            <anvil-component type="Button" name="offer_button" prop:text="See lifetime access" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <a class="ui-btn" href="#boardroom/vote">Play The Acquisition Vote</a>
+          </div>
+        </div>
+      </div>
+
+      <div anvil:name="play_part">
+        <section class="br-top br-play">
+          <div class="br-in br-bar">
+            <div><a class="br-up" href="#boardroom">The Boardroom</a><h1 anvil:dom-node="title"></h1><p anvil:dom-node="you"></p><p class="small" anvil:dom-node="who"></p></div>
+            <div class="br-marks" anvil:dom-node="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <anvil-component type="C_Suite_Coach.Components.BoardTable" name="table"></anvil-component>
+        </section>
+        <div class="ui-wrap br-body br-read">
+          <p class="br-where" anvil:dom-node="where" tabindex="-1"></p>
+
+          <div anvil:name="round_part">
+            <div class="br-came" anvil:name="back_part">
+              <h2>What came back</h2>
+              <anvil-component type="RepeatingPanel" name="back_panel" prop:item_template="C_Suite_Coach.Items.BoardBack"></anvil-component>
+            </div>
+            <h2 class="br-h" anvil:dom-node="rd_title"></h2>
+            <anvil-component type="RepeatingPanel" name="text_panel" prop:item_template="C_Suite_Coach.Items.Para" prop:role='["br-text"]'></anvil-component>
+            <p class="br-ask" anvil:dom-node="ask"></p>
+            <div class="br-write" anvil:name="write_part">
+              <label class="ui-field"><span>Your decision <em>(say what you do, who hears it first, and why)</em></span>
+                <anvil-component type="TextArea" name="answer_box" prop:role='["ch-answer"]'></anvil-component></label>
+              <div class="ui-row between"><span class="small muted" anvil:dom-node="count"></span>
+                <anvil-component type="Button" name="commit_button" prop:text="Commit my answer" prop:role='["btn", "btn-primary", "btn-lg", "ic-pen"]'></anvil-component></div>
+            </div>
+            <div anvil:name="rate_part">
+              <h3>What you committed</h3>
+              <p class="br-own" anvil:dom-node="mine"></p>
+              <h3>Which of these does your answer really say?</h3>
+              <p class="muted">Tick only what is on the page. Some of these are things you should not have done, and nobody marks this but you.</p>
+              <anvil-component type="RepeatingPanel" name="points_panel" prop:item_template="C_Suite_Coach.Items.BoardPoint" prop:role='["br-points"]'></anvil-component>
+              <anvil-component type="Button" name="rate_button" prop:text="See how the table reacts" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
+            </div>
+          </div>
+
+          <div anvil:name="after_part">
+            <h2 class="br-h" anvil:dom-node="af_head"></h2>
+            <anvil-component type="RepeatingPanel" name="moves_panel" prop:item_template="C_Suite_Coach.Items.BoardMove" prop:role='["br-moves"]'></anvil-component>
+            <div class="br-two">
+              <div><h3>Your answer</h3><p class="br-own" anvil:dom-node="af_mine"></p></div>
+              <div><h3>One strong answer</h3><p anvil:dom-node="af_model"></p></div>
+            </div>
+            <p class="br-fact" anvil:dom-node="af_fact"><span anvil:dom-node="af_fact_t"></span> <a anvil:dom-node="af_fact_a" target="_blank" rel="noopener"></a></p>
+            <p class="small">The module behind this round: <a anvil:dom-node="af_study"></a></p>
+            <anvil-component type="Button" name="next_button" prop:text="Next round" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
+          </div>
+
+          <div anvil:name="end_part">
+            <h2 class="br-h" anvil:dom-node="end_title"></h2>
+            <dl class="br-votes"><div><dt>For</dt><dd anvil:dom-node="v_for"></dd></div><div><dt>Against</dt><dd anvil:dom-node="v_against"></dd></div><div><dt>Abstained</dt><dd anvil:dom-node="v_abstain"></dd></div></dl>
+            <p class="br-lead" anvil:dom-node="end_text"></p>
+            <p class="muted" anvil:dom-node="end_cover"></p>
+            <div class="br-keep" anvil:name="guest_part"><p>Your five rounds are in this browser only. A free account keeps them and opens the other three decisions.</p>
+              <anvil-component type="Button" name="keep_button" prop:text="Keep this run" prop:role='["btn", "btn-primary", "ic-user"]'></anvil-component></div>
+            <div anvil:name="missed_part"><h3>What would have changed the vote</h3>
+              <anvil-component type="RepeatingPanel" name="missed_panel" prop:item_template="C_Suite_Coach.Items.MissedMove" prop:role='["br-missedlist"]'></anvil-component></div>
+            <div class="ui-row br-ends">
+              <anvil-component type="Button" name="again_button" prop:text="Play it again, differently" prop:role='["btn", "ic-refresh"]'></anvil-component>
+              <a class="ui-btn" href="#boardroom">The other decisions</a></div>
+          </div>
+
+          <div class="br-history" anvil:name="past_part"><h3>Your rounds so far</h3>
+            <anvil-component type="RepeatingPanel" name="past_panel" prop:item_template="C_Suite_Coach.Items.BoardRound"></anvil-component></div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

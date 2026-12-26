@@ -9,7 +9,6 @@
 .lpc-root { background: var(--c-bg); color: var(--c-ink); font-family: var(--font-body); font-size: 1.04rem; }
 .lpc-root .ui-wrap { max-width: 1240px; padding-left: var(--lpc-out); padding-right: var(--lpc-out); }
 .lpc-root.ui h1, .lpc-root h1, .lpc-root h2, .lpc-root h3 { font-family: var(--font-display); color: var(--c-ink); font-weight: 400; letter-spacing: -.01em; }
-.lpc-root .lpc-kicker { margin: 0 0 18px; font: 500 .74rem/1.3 var(--font-body); letter-spacing: .32em; text-transform: uppercase; color: var(--c-accent-ink); }
 .lpc-root a:focus-visible, .lpc-root button:focus-visible, .lpc-root summary:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 3px; }
 
 /* buttons: square, oxblood, tracked caps */
@@ -43,20 +42,8 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
 .lpc-root .lp-proof div { padding: 0 22px; border-left: 1px solid var(--c-line); gap: 8px; }
 .lpc-root .lp-proof div:first-child { padding-left: 0; border-left: 0; }
 .lpc-root .lp-proof b { color: var(--c-ink); font: 300 2.3rem/1 var(--font-display); }
-.lpc-root .lp-proof span { color: var(--c-muted); font: 500 .68rem/1.2 var(--font-body); letter-spacing: .24em; text-transform: uppercase; }
+.lpc-root .lp-proof span { color: var(--c-muted); font: 500 .9rem/1.2 var(--font-body); }
 .lpc-root .lp-art { position: relative; max-width: none; margin: 0; padding: 120px var(--lpc-out) 96px 56px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-.lpc-root .lpc-plate { margin: 0 0 22px; color: #E9DFD0; font: 500 .7rem/1.2 var(--font-body); letter-spacing: .3em; text-transform: uppercase; display: flex; gap: 16px; align-items: center; }
-.lpc-root .lpc-plate span { color: #CDB08A; }
-.lpc-root .lpc-plate::before { content: ""; width: 40px; height: 1px; background: #B08D57; }
-.lpc-root .lp-art .mini { transform: none; box-shadow: none; outline: 1px solid rgba(205, 176, 138, .7); outline-offset: 12px; width: 100%; max-width: 620px; }
-.lpc-root .lp-verify { border-radius: 0; background: transparent; color: #F6F0E6; padding: 0; margin-top: 34px; font: 400 .86rem/1.3 var(--font-body); letter-spacing: .04em; }
-.lpc-root .lp-verify .ic { color: #CDB08A; }
-.lpc-root .lp-verify code { background: transparent; border: 1px solid rgba(205, 176, 138, .6); color: #F1E7D6; border-radius: 0; padding: 6px 9px; letter-spacing: .12em; }
-.lpc-root .lp-art .chip { left: auto; right: var(--lpc-out); bottom: 150px; border-radius: 0; box-shadow: none; background: var(--c-surface); color: var(--c-ink); border-left: 2px solid var(--c-brand); transform: none; font-family: var(--font-body); }
-.lpc-root .lp-art .chip b { font: 400 1.15rem/1.15 var(--font-display); }
-.lpc-root .lp-art .chip .ic { color: var(--c-brand); }
-.lpc-root .lp-art .chip2 { right: auto; left: 40px; top: 70px; bottom: auto; transform: none; border-left-color: #B08D57; }
-.lpc-root .lp-art .chip2 .ic { color: var(--c-accent-ink); }
 
 /* Boardroom Call */
 .lpc-root .lp-call { padding: 112px 0 0; }
@@ -73,7 +60,7 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
 /* research strip */
 .lpc-root .lp-strip { background: transparent; border: 0; padding-top: 96px; }
 .lpc-root .lp-strip .in { max-width: 1240px; padding: 28px var(--lpc-out); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); justify-content: space-between; gap: 14px 28px; margin: 0 auto; box-sizing: border-box; }
-.lpc-root .lp-strip .lbl { flex-basis: 100%; color: var(--c-accent-ink); font: 500 .7rem/1.3 var(--font-body); letter-spacing: .3em; text-transform: uppercase; }
+.lpc-root .lp-strip .lbl { flex-basis: 100%; color: var(--c-accent-ink); font: 400 1rem/1.4 var(--font-body); }
 .lpc-root .lp-strip .src { color: var(--c-ink); font: 300 italic 1.35rem/1.1 var(--font-display); letter-spacing: 0; }
 
 /* sections: generous space, left-aligned editorial heads, rules instead of boxes */
@@ -108,7 +95,7 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
 .lpc-root .cs-pcard .img::after { background: linear-gradient(180deg, transparent 55%, rgba(38, 27, 27, .55)); }
 .lpc-root .cs-pcard .code { background: var(--c-surface); color: var(--c-brand); border-radius: 0; letter-spacing: .26em; }
 .lpc-root .cs-pcard .txt { padding: 22px 0 0; gap: 10px; }
-.lpc-root .cs-pcard .role { color: var(--c-accent-ink); font: 500 .68rem/1.3 var(--font-body); letter-spacing: .28em; text-transform: uppercase; }
+.lpc-root .cs-pcard .role { color: var(--c-accent-ink); font: 500 .9rem/1.4 var(--font-body); }
 .lpc-root .cs-pcard h3 { font: 400 1.55rem/1.15 var(--font-display); margin: 0; }
 .lpc-root .cs-pcard p { color: var(--c-muted); font-size: .97rem; line-height: 1.65; }
 .lpc-root .cs-pcard .foot { color: var(--c-muted); border-top: 1px solid var(--c-line); padding-top: 12px; letter-spacing: .04em; }
@@ -195,8 +182,6 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
   .lpc-root .lp-hero .bg { display: none; }
   .lpc-root .lp-copy { max-width: none; padding: 64px var(--lpc-out) 64px; }
   .lpc-root .lp-art { background: linear-gradient(rgba(38, 27, 27, .78), rgba(38, 27, 27, .78)), url(_/theme/ph-boardroom.jpg) center / cover; padding: 56px var(--lpc-out) 64px; }
-  .lpc-root .lp-art .chip { position: relative; right: auto; left: auto; top: auto; bottom: auto; margin-top: 22px; display: inline-flex; }
-  .lpc-root .lp-art .chip2 { display: none; }
   .lpc-root #how .ui-wrap, .lpc-root .lp-section:has(.lp-faq) .ui-wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .lpc-root #how .lp-head { position: static; }
   .lpc-root .lp-certrow, .lpc-root .lp-teams { gap: 48px; }
@@ -218,28 +203,24 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
   .lpc-root .cs-dd > div, .lpc-root .cs-dd > .bad { padding: 32px 0 0; border-left: 0; }
   .lpc-root .lp-band { padding: 64px 26px; }
   .lpc-root .anvil-role-lp-programs > div { grid-template-columns: minmax(0, 1fr); }
-  .lpc-root .lp-verify { flex-wrap: wrap; }
   .lpc-root .lp-strip { padding-top: 64px; }
   .lpc-root .lp-call { padding-top: 64px; }
   .lpc-root .ytf .ytf-in { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   body:has(.lpc-root) .ui-header-in { height: 66px; }
   .lpc-root .lp-proof { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
   .lpc-root .lp-proof div, .lpc-root .lp-proof div:first-child { padding: 0 0 0 14px; border-left: 1px solid var(--c-line); }
-  .lpc-root .lpc-plate { letter-spacing: .18em; gap: 10px; white-space: nowrap; font-size: .62rem; }
-  .lpc-root .lp-art .mini { outline-offset: 6px; }
 }
     </style>
       <section class="lp-hero">
         <div class="bg" aria-hidden="true"></div>
         <div class="in">
           <div class="lp-copy">
-            <p class="lpc-kicker">C-Suite Coach Institute <span aria-hidden="true">&middot;</span> Est. 2026</p>
             <h1>The standard for <em>executive judgement</em>.</h1>
             <span class="lpc-rule" aria-hidden="true"></span>
-            <p class="lp-lead">The C-Suite Coach Institute runs eleven certification programs for current and aspiring C-suite leaders, from the role paths to M&amp;A, AI governance, hiring judgment, finance for non-finance executives and strategy execution. Learn from real boardroom cases, practise decisions in scenario challenges, and lock it in with spaced-repetition drills. Earn credentials anyone can verify.</p>
+            <p class="lp-lead">Take a hard decision through five rounds. Write what you would do, watch six people lean in or turn away, and meet what you left out in round one again in round four. Eleven programs, 47 real cases and drills back it up.</p>
             <div class="lp-cta" anvil:name="guest_cta">
-              <a class="ui-btn gold lg" href="#auth/signup">Enrol, free <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg ghostl" href="#tracks">Explore the programs</a>
+              <a class="ui-btn gold lg" href="#boardroom/vote">Take your seat <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg ghostl" href="#auth/signup">Enrol</a>
             </div>
             <div class="lp-cta" anvil:name="member_cta">
               <a class="ui-btn gold lg" href="#home">Go to your dashboard <i class="ic ic-arrow"></i></a>
@@ -252,14 +233,13 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
               <div><b anvil:dom-node="n_challenges">54</b><span>Challenges</span></div>
             </div>
           </div>
-          <div class="lp-art" aria-hidden="true">
-            <p class="lpc-plate">Sample record <span>No. CSC-CFO-2026</span></p>
-            <div class="mini">
-              <anvil-component type="C_Suite_Coach.Components.Certificate" name="sample_cert" prop:decorative="true"></anvil-component>
+          <div class="lp-art">
+            <div class="lx">
+              <div><p>An example, with an invented company. <span anvil:dom-node="ex_n"></span></p><h2 anvil:dom-node="ex_title"></h2></div>
+              <anvil-component type="Button" name="ex_button" prop:text="Next round" prop:role='["btn"]'></anvil-component>
+              <p anvil:dom-node="ex_did"></p>
             </div>
-            <div class="lp-verify"><i class="ic ic-check"></i><span>Verified on the Institute&rsquo;s register</span><code>CSC-CFO-2026-T4WX9N</code></div>
-            <div class="chip"><i class="ic ic-check"></i><div><b>Challenge passed · 86%</b>Two Days Before the Board</div></div>
-            <div class="chip chip2"><i class="ic ic-flame"></i><div><b>12-day streak</b>Daily review done</div></div>
+            <anvil-component type="C_Suite_Coach.Components.BoardTable" name="table"></anvil-component>
           </div>
         </div>
       </section>
@@ -275,7 +255,7 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
       <section class="lp-section" id="how">
         <div class="ui-wrap">
           <div class="lp-head">
-            <p class="lpc-kicker">The method</p><h2>How certification works</h2>
+            <h2>How certification works</h2>
             <p>Modelled on how professionals in high-stakes fields train: understand it, recall it until it&rsquo;s automatic, then apply it under pressure.</p>
           </div>
           <div class="lp-steps">
@@ -290,7 +270,7 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
       <section class="lp-section alt">
         <div class="ui-wrap">
           <div class="lp-head">
-            <p class="lpc-kicker">The programs</p><h2>Eleven programs for the C-suite</h2>
+            <h2>Eleven programs for the C-suite</h2>
             <p>Start with Executive Foundations, then specialise in a role, the board&rsquo;s big mandates, hiring leaders, finance or strategy execution. Hold Foundations and two more certificates to be admitted as a Fellow of the Institute.</p>
           </div>
           <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="C_Suite_Coach.Items.TrackCard" prop:role='["lp-programs"]'></anvil-component>
@@ -300,8 +280,8 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head">
-            <p class="lpc-kicker">The Casebook</p><h2>The Casebook: learn from what really happened</h2>
-            <p>Forty documented situations, from the Tylenol recall and Disney&ndash;Pixar to the collapse of Silicon Valley Bank, each with the lesson it teaches.</p>
+            <h2>The Casebook: learn from what really happened</h2>
+            <p>Forty-seven documented situations, from the Tylenol recall and Disney&ndash;Pixar to the collapse of Silicon Valley Bank, each with the lesson it teaches.</p>
           </div>
           <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="C_Suite_Coach.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
           <p class="lp-more"><a class="ui-btn" href="#cases"><i class="ic ic-book"></i>Open the Casebook</a></p>
@@ -310,7 +290,7 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
 
       <section class="lp-section alt">
         <div class="ui-wrap">
-          <div class="lp-head"><p class="lpc-kicker">The research</p><h2>Sound advice and traps: what the research says</h2></div>
+          <div class="lp-head"><h2>Sound advice and traps: what the research says</h2></div>
           <div class="cs-dd">
             <div class="good"><h3><i class="ic ic-check"></i>What excellent executives do</h3><ul><li><i class="ic ic-check"></i><span>Decide earlier, and match the process to how reversible the decision is.</span></li><li><i class="ic ic-check"></i><span>Thank the first person who brings bad news.</span></li><li><i class="ic ic-check"></i><span>Tell the board chair before the meeting, never during it.</span></li><li><i class="ic ic-check"></i><span>Act on stated values in a crisis before all the facts are in.</span></li><li><i class="ic ic-check"></i><span>Judge every use of capital by long-term value per share.</span></li><li><i class="ic ic-check"></i><span>Change incentives together with the message.</span></li></ul></div>
             <div class="bad"><h3><i class="ic ic-x"></i>Advice to avoid</h3><ul><li><i class="ic ic-x"></i><span>&ldquo;Never decide until you have all the facts.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;My door is always open, so people will tell me.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;Don&rsquo;t apologise: it admits liability.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;A board of famous names protects the company.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;Fix misconduct with more ethics training.&rdquo;</span></li><li><i class="ic ic-x"></i><span>&ldquo;Announce your vision in week one.&rdquo;</span></li></ul></div>
@@ -326,6 +306,12 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
       </section>
 
       <section class="lp-section alt">
+        <div class="ui-wrap lp-samplecert">
+          <div class="mini" aria-hidden="true"><anvil-component type="C_Suite_Coach.Components.Certificate" name="sample_cert" prop:decorative="true"></anvil-component></div>
+          <div><h2>What you earn, plainly</h2>
+            <p class="muted">A sample is shown here. The certificate comes from the C-Suite Coach Institute, which is this app&rsquo;s own private institute. It says you studied a program, wrote your decisions and passed our examination.</p>
+            <p class="muted">It is not a university degree, it is not accredited, and it doesn&rsquo;t promise a job.</p></div>
+        </div>
         <div class="ui-wrap lp-certrow">
           <div>
             <h2>A certificate you can stand behind</h2>
@@ -375,14 +361,14 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
 
       <section class="lp-section alt">
         <div class="ui-wrap">
-          <div class="lp-head"><p class="lpc-kicker">Straight answers</p><h2>Questions about the Institute</h2></div>
+          <div class="lp-head"><h2>Questions about the Institute</h2></div>
           <div class="lp-faq">
             <details><summary>Is this an accredited qualification?</summary><p>No. C-Suite Coach Institute is a private executive-education program. Its certificates are issued on the Institute&rsquo;s own authority and verified on its own register. They show that you completed a demanding course of study and examination; they are not university degrees or regulated professional licences.</p></details>
             <details><summary>Who is it for?</summary><p>Current C-suite executives, the vice-presidents and directors preparing for the role, founders who suddenly have a board, and anyone who wants to understand how good executives think.</p></details>
             <details><summary>How long does a certificate take?</summary><p>Executive Foundations is about 2 hours of study plus your drill sessions over a week or two; each role program is about 1 to 1.5 hours. Spaced repetition works best a little every day.</p></details>
             <details><summary>How do the examinations work?</summary><p>Every module ends with a scenario challenge. The final examination combines a recall round of 12 items drawn from the whole program (80% to pass) with a capstone scenario scored against a rubric (70% to pass). Both are self-assessed under an honour code; you can retake after 30 minutes.</p></details>
             <details><summary>Where does the content come from?</summary><p>From published research and public reporting: McKinsey&rsquo;s CEO Excellence study, the CEO Genome Project in Harvard Business Review, Spencer Stuart, Deloitte, NACD, the work of Jim Collins and Amy Edmondson, regulators&rsquo; rules, and well-documented cases. Every module lists its sources. No affiliation with or endorsement by these organisations is implied.</p></details>
-            <details><summary>What does it cost?</summary><p>Nothing. Enrol with an email address and start studying. The team plan for companies is free too while it&rsquo;s new.</p></details>
+            <details><summary>What does it cost?</summary><p anvil:dom-node="cost_text">Everything is free right now. Enrol with an email address and start.</p></details>
             <details><summary>Who can see my progress?</summary><p>Only you, unless you join a team through an invite from your employer: then your team manager sees your progress, the certificates you earn and the last day you studied (never your written answers), until you leave the team. If you opt in to the Honour Roll, your name, job title and credentials appear there. Anyone with a credential code can verify it; that is what a credential is for.</p></details>
           </div>
         </div>
@@ -392,7 +378,7 @@ body:has(.lpc-root) .ui-footer-in { max-width: none; padding: 72px clamp(20px, 6
         <div class="ui-wrap">
           <div class="lp-band">
             <div><h2>Begin with Executive Foundations</h2><p>Six modules, one examination, and your first credential.</p></div>
-            <a class="ui-btn gold lg" href="#auth/signup" anvil:name="band_guest">Enrol, free</a>
+            <a class="ui-btn gold lg" href="#auth/signup" anvil:name="band_guest">Enrol</a>
             <a class="ui-btn gold lg" href="#tracks/core" anvil:name="band_member">Open the program</a>
           </div>
         </div>

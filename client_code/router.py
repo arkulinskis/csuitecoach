@@ -23,6 +23,7 @@ PAGES = {
     "module": (None, "Module"),
     "study": ("user", "Review"),
     "challenge": (None, "Challenge"),
+    "boardroom": (None, "The Boardroom"),
     "call": (None, "Boardroom Call"),
     "review": (None, "Second opinion"),
     "ninety": (None, "Your first 90 days"),
@@ -36,10 +37,10 @@ PAGES = {
     "join": (None, "Join your team"),
     "admin": ("admin", "Admin"),
 }
-NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
-       ("credentials", "Credentials", "award")]
-NAV_MORE = [("cases", "Casebook", "book"), ("ninety", "First 90 days", "calendar")]
-GUEST_NAV = [("tracks", "Programs", "columns"), ("cases", "Casebook", "book"), ("team", "For teams", "users"), ("verify", "Verify", "shield")]
+NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("boardroom", "Boardroom", "briefcase"),
+       ("study", "Review", "cards")]
+NAV_MORE = [("credentials", "Credentials", "award"), ("cases", "Casebook", "book"), ("ninety", "First 90 days", "calendar")]
+GUEST_NAV = [("boardroom", "Boardroom", "briefcase"), ("tracks", "Programs", "columns"), ("cases", "Casebook", "book"), ("team", "For teams", "users"), ("verify", "Verify", "shield")]
 APP_NAME = "C-Suite Coach"
 _r: dict = {"after": "", "listening": False}
 
@@ -67,6 +68,9 @@ def _form(name):
     if name == "challenge":
         from .Pages.Challenge import Challenge
         return Challenge
+    if name == "boardroom":
+        from .Pages.Boardroom import Boardroom
+        return Boardroom
     if name == "exam":
         from .Pages.Exam import Exam
         return Exam

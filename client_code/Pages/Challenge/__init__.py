@@ -5,7 +5,7 @@ from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import ChallengeTemplate
-from ... import cs, router, state
+from ... import cs, lifetime, router, state
 
 PENDING = "pending_call"     # a visitor's scored answer, kept in this browser until they create an account
 DAY_MS = 24 * 3600 * 1000    # pending answers older than this are ignored
@@ -40,6 +40,17 @@ class Challenge(ChallengeTemplate):
     def _load(self):
         fn = "get_challenge" if self.member else "get_challenge_preview"
         r = anvil.server.call(fn, self.id, cs.today())
+        self.pay_button.visible = False
+        if r.get("locked"):
+            c, m = r["challenge"], r["module"]
+            self.d = r
+            self.missing_part.visible = False
+            self.hero.set(photo=c["photo"], title=c["title"], crumbs=[["#tracks/" + m["track_id"], m["track"]], ["#module/" + m["id"], m["title"]]])
+            cs.set_text(self.dom_nodes["locked_head"], "This challenge is part of lifetime access")
+            cs.set_text(self.dom_nodes["locked_text"], "The first module of %s, with its challenge, stays free. So does this week's Boardroom Call." % m["track"])
+            self.enrol_button.visible, self.pay_button.visible = False, True
+            self.body.visible, self.locked_part.visible = False, True
+            return
         if not r.get("ok"):
             self.hero.set(title="Challenge not found", crumbs=[["#tracks", "Programs"], [None, "Not found"]])
             self.body.visible, self.locked_part.visible, self.missing_part.visible = False, False, True
@@ -196,6 +207,10 @@ class Challenge(ChallengeTemplate):
     @handle("enrol_button", "click")
     def enrol_button_click(self, **event_args):
         self._to_signup()
+
+    @handle("pay_button", "click")
+    def pay_button_click(self, **event_args):
+        lifetime.offer("This challenge")
 
     def _save_pending(self):
         """Signed in now, with a visitor's answer to this challenge waiting in the browser: save it (once)."""

@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import ProfileTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 
 class Profile(ProfileTemplate):
@@ -20,8 +20,8 @@ class Profile(ProfileTemplate):
 
     def _show_me(self):
         me = state.me()
-        self.initials.text = state.initials(me.get("name"))
-        self.name_title.text = me.get("name") or ""
+        self.initials.text = state.initials(me.get("name") or me.get("email"))
+        self.name_title.text = me.get("name") or "Add your name"
         self.rank_line.text = "%s · %d XP" % (me.get("rank") or "", me.get("xp") or 0)
         joined = state.month_year(me.get("joined"))
         self.email_line.text = (me.get("email") or "") + (" · member since " + joined if joined else "")
@@ -29,6 +29,7 @@ class Profile(ProfileTemplate):
         self.title_box.text = me.get("title") or ""
         self.honour_box.checked = bool(me.get("honour_roll"))
         self.admin_link.visible = bool(me.get("is_admin"))
+        self.lifetime_link.visible = lifetime.gate_on()
 
     def _show_theme(self):
         t = state.theme()
@@ -59,6 +60,9 @@ class Profile(ProfileTemplate):
     def reset_button_click(self, **event_args):
         r = auth.reset(state.me()["email"])
         state.toast(r["message"], "ok")
+
+    def lifetime_click(self, event):
+        lifetime.offer()
 
     def feedback_click(self, event):
         state.feedback()

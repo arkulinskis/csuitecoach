@@ -12,7 +12,7 @@
               <div><b>1</b><span anvil:dom-node="r2"></span></div>
               <div><b anvil:dom-node="r3n"></b><span anvil:dom-node="r3"></span></div>
             </div>
-            <label class="ui-check ex-honour"><input type="checkbox" anvil:dom-node="honour"><span><b>Honour code.</b> I will answer from memory without notes or help, and score myself strictly against the criteria. I understand my credential will carry my name and a public verification code.</span></label>
+            <label class="ui-check ex-honour"><input type="checkbox" anvil:dom-node="honour"><span><b>Honour code.</b> I will answer from memory without notes or help, and score myself strictly against the criteria. I understand my credential will carry my name and a public verification code, and that it comes from the app&rsquo;s own C-Suite Coach Institute, not from an accredited body.</span></label>
             <div class="ui-row end">
               <a class="ui-btn ghost" anvil:dom-node="not_now">Not now</a>
               <anvil-component type="Button" name="begin_button" prop:text="Begin the examination" prop:enabled="false" prop:role='["btn", "btn-primary", "btn-lg", "ic-pen"]'></anvil-component>
@@ -88,6 +88,17 @@
             <h2 anvil:dom-node="wait_head"></h2>
             <p class="muted">Use the time to review: missed drills from your last sitting are due now.</p>
             <a class="ui-btn primary" href="#study/review"><i class="ic ic-cards"></i>Review now</a>
+          </div>
+          <div class="ex-paper" anvil:name="pay_box">
+            <h2>The examination is part of lifetime access</h2>
+            <p class="muted">One payment opens every module, examination and certificate. The certificate comes from the C-Suite Coach Institute, our own private institute. It is not a degree or an accredited qualification.</p>
+            <anvil-component type="Button" name="pay_button" prop:text="See lifetime access" prop:role='["btn", "btn-primary"]'></anvil-component>
+          </div>
+          <div class="ex-paper" anvil:name="name_box">
+            <h2>Which name should the certificate carry?</h2>
+            <p class="muted">Type your full name as you want it printed. It also shows on the public verification page.</p>
+            <label class="ui-field"><span>Full name</span><anvil-component type="TextBox" name="full_name_box"></anvil-component></label>
+            <div class="ui-row end"><anvil-component type="Button" name="name_button" prop:text="Save and continue" prop:role='["btn", "btn-primary"]'></anvil-component></div>
           </div>
           <div class="ex-paper" anvil:name="locked_box">
             <h2>Not yet open: complete every module first</h2>

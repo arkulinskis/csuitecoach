@@ -63,6 +63,58 @@ db_schema:
     indexes: []
     server: full
     title: Challenge attempts
+  boardroom_runs:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 180
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 180
+      name: scenario
+      type: string
+    - admin_ui:
+        order: 2
+        width: 180
+      name: rounds
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 180
+      name: started
+      type: datetime
+    - admin_ui:
+        order: 4
+        width: 180
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 180
+      name: finished
+      type: datetime
+    - admin_ui:
+        order: 6
+        width: 180
+      name: votes
+      type: number
+    - admin_ui:
+        order: 7
+        width: 180
+      name: ending
+      type: string
+    - admin_ui:
+        order: 8
+        width: 180
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Boardroom runs
   card_state:
     client: none
     columns:
@@ -313,6 +365,63 @@ db_schema:
     indexes: []
     server: full
     title: Feedback
+  lifetime_purchases:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 220
+      name: email
+      type: string
+    - admin_ui:
+        order: 2
+        width: 110
+      name: status
+      type: string
+    - admin_ui:
+        order: 3
+        width: 90
+      name: amount
+      type: number
+    - admin_ui:
+        order: 4
+        width: 70
+      name: currency
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: session
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: payment_intent
+      type: string
+    - admin_ui:
+        order: 7
+        width: 180
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 180
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 220
+      name: note
+      type: string
+    indexes: []
+    server: full
+    title: Lifetime purchases
   module_progress:
     client: none
     columns:
@@ -350,6 +459,63 @@ db_schema:
     indexes: []
     server: full
     title: Module progress
+  monday_moves:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 180
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 180
+      name: text
+      type: string
+    - admin_ui:
+        order: 2
+        width: 180
+      name: label
+      type: string
+    - admin_ui:
+        order: 3
+        width: 180
+      name: link
+      type: string
+    - admin_ui:
+        order: 4
+        width: 180
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 180
+      name: due
+      type: date
+    - admin_ui:
+        order: 6
+        width: 180
+      name: outcome
+      type: string
+    - admin_ui:
+        order: 7
+        width: 180
+      name: note
+      type: string
+    - admin_ui:
+        order: 8
+        width: 180
+      name: closed
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 180
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Monday moves
   reviews:
     client: none
     columns:
@@ -681,12 +847,18 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Executive training for the C-suite: real business cases, boardroom challenges and spaced-repetition drills. Earn C-Suite Coach Institute certificates."
-  logo_img: "asset:icon-512.png"
-  title: "C-Suite Coach Institute: executive training and certificates"
+  description: 'Executive training for the C-suite: real business cases, boardroom challenges and spaced-repetition drills.
+    Earn C-Suite Coach Institute certificates.'
+  logo_img: asset:icon-512.png
+  title: 'C-Suite Coach Institute: executive training and certificates'
 name: C-Suite Coach
 native_deps:
   head_html: |
+    <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
+    <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
+    <script defer src="_/theme/cs-nd.js?v=a15cd24e58"></script>
+    <link rel="stylesheet" href="_/theme/cs-nd.css?v=afe21ae93f">
+    <script defer src="_/theme/cs-listen.js?v=f4f22592ae"></script>
     <script src="_/theme/legal-kit.js?v=17f09ad99a"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/csuitecoach.json and run seo.py, not here) -->
     <link rel="canonical" href="https://csuitecoach.yourupskill.com/">
@@ -745,7 +917,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="fha858r" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=cf169c9499">
-    <link rel="stylesheet" href="_/theme/app.css?v=ec5a34bd1e">
+    <link rel="stylesheet" href="_/theme/app.css?v=8e0cccfd4e">
     <script src="_/theme/app-kit.js?v=d830286153"></script>
     <script src="_/theme/cs-cert.js?v=ed913c6686"></script>
 package_name: C_Suite_Coach

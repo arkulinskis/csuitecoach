@@ -18,6 +18,7 @@ import anvil.server
 from anvil.tables import app_tables
 
 from . import common as C
+from . import Lifetime
 from . import content_core, content_roles_a, content_roles_b, content_mandates, content_finance, content_execution
 from .content_examples import EXAMPLES
 from .content_practice import EXTRA
@@ -231,6 +232,25 @@ def guest_may_open(challenge_id, day):
     return MODULES[ch["module"]]["n"] == 1 or challenge_id == call_for(day)
 
 
+# ------------------------------------------------------------------------------------------- lifetime access (2026-12-26)
+# While no Stripe key is set everything is open. Once it is: the first module of every program, the Casebook and this
+# week's Boardroom Call stay open for everyone; accounts from before the sale keep everything (was_free=True).
+def full_access(user):
+    return Lifetime.unlocked(user, was_free=True)
+
+
+def module_open(module_id, user):
+    return MODULES[module_id]["n"] == 1 or full_access(user)
+
+
+def challenge_open(ch, user, day):
+    return MODULES[ch["module"]]["n"] == 1 or ch["id"] == call_for(day) or full_access(user)
+
+
+def locked(what="Full programs"):
+    return dict(C.fail(Lifetime.LOCKED_MESSAGE), locked="lifetime", feature=what)
+
+
 def module_ref(m):
     return {"id": m["id"], "title": m["title"], "n": m["n"], "track": TRACK_BY_ID[m["track"]]["title"], "track_id": m["track"]}
 
@@ -284,6 +304,8 @@ def reveal_challenge(challenge_id, client_day=None):
         return C.fail("That challenge doesn't exist.")
     if C.me() is None and not guest_may_open(challenge_id, _day(client_day)):
         return C.fail("Enrol free to take this challenge.")
+    if not challenge_open(ch, C.me(), _day(client_day)):
+        return locked("This challenge")
     return C.ok(**challenge_reveal(ch))
 
 
@@ -308,7 +330,11 @@ def get_track(track_id):
     me = C.me()
     out = track_brief(t)
     out["capstone"] = {"id": t["capstone"]["id"], "title": t["capstone"]["title"]}
-    out["modules"] = [dict(module_full(MODULES[mid]), summary=MODULES[mid]["summary"]) for mid in t["modules"]]
+    full = full_access(me)
+    out["modules"] = [{"id": m["id"], "n": m["n"], "title": m["title"], "summary": m["summary"], "minutes": m["minutes"], "photo": m["photo"],
+                       "items": len(module_items(m["id"])), "challenge": {"id": m["challenge"]["id"], "title": m["challenge"]["title"]},
+                       "locked": not (full or m["n"] == 1)} for m in (MODULES[mid] for mid in t["modules"])]
+    out["locked"] = not full
     if me is not None:
         states, prog, creds = user_states(me), user_progress(me), user_credentials(me)
         for m in out["modules"]:
@@ -323,6 +349,12 @@ def get_module(module_id):
     if m is None:
         return C.fail("That module doesn't exist.")
     me = C.me()
+    if not module_open(module_id, me):
+        t = TRACK_BY_ID[m["track"]]
+        first = MODULES[t["modules"][0]]
+        return C.ok(module={"id": m["id"], "n": m["n"], "title": m["title"], "minutes": m["minutes"], "photo": m["photo"], "summary": m["summary"],
+                            "locked": True, "track": {"id": t["id"], "title": t["title"], "code": t["code"], "count": len(t["modules"])},
+                            "first": {"id": first["id"], "title": first["title"]}, "items": len(module_items(m["id"]))})
     out = module_full(m)
     if me is not None:
         out["status"] = module_status(module_id, user_states(me), user_progress(me))

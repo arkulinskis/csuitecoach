@@ -1278,7 +1278,7 @@ anvil-dropzone { display: contents; }
 :is(.ui-btn.ghost, .anvil-role-btn.anvil-role-btn-ghost > button, a.anvil-role-btn.anvil-role-btn-ghost):hover { background: transparent; border-color: transparent; color: var(--c-brand); box-shadow: inset 0 -1px 0 currentColor; }
 :is(.ui-btn.danger, .anvil-role-btn.anvil-role-btn-danger > button, a.anvil-role-btn.anvil-role-btn-danger) { border-color: var(--c-bad); }
 :is(.ui-btn.danger, .anvil-role-btn.anvil-role-btn-danger > button, a.anvil-role-btn.anvil-role-btn-danger):hover { background: var(--c-bad); color: var(--c-on-status); }
-:is(.ui-btn.sm, .anvil-role-btn.anvil-role-btn-sm > button, a.anvil-role-btn.anvil-role-btn-sm) { min-height: 36px; padding: 8px 14px; font-size: .7rem; letter-spacing: .16em; }
+:is(.ui-btn.sm, .anvil-role-btn.anvil-role-btn-sm > button, a.anvil-role-btn.anvil-role-btn-sm) { min-height: 36px; padding: 8px 14px; font-size: .78rem; letter-spacing: .12em; }
 :is(.ui-btn.lg, .anvil-role-btn.anvil-role-btn-lg > button, a.anvil-role-btn.anvil-role-btn-lg) { min-height: 54px; padding: 16px 30px; font-size: .8rem; }
 
 /* fields, badges, tabs, segments: square, hairline */

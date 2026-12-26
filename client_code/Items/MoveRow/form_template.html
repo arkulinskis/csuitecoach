@@ -1,0 +1,12 @@
+<div class="mv">
+  <div class="mv-t"><b anvil:dom-node="t"></b><a class="small" anvil:dom-node="from"></a></div>
+  <div class="mv-wait" anvil:name="wait_part"><span class="small muted" anvil:dom-node="when"></span>
+    <anvil-component type="Button" name="early_button" prop:text="I did it" prop:role='["btn", "btn-sm", "ic-check"]'></anvil-component>
+    <anvil-component type="Button" name="remove_button" prop:text="Remove" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></div>
+  <div class="mv-ask" anvil:name="ask_part"><p>A week has passed. How did it go?</p>
+    <anvil-component type="TextBox" name="note_box" prop:placeholder="A note for yourself (optional, only you see it)"></anvil-component>
+    <div class="ui-row">
+      <anvil-component type="Button" name="done_button" prop:text="Done" prop:role='["btn", "btn-sm", "btn-primary", "ic-check"]'></anvil-component>
+      <anvil-component type="Button" name="partly_button" prop:text="Partly" prop:role='["btn", "btn-sm"]'></anvil-component>
+      <anvil-component type="Button" name="not_button" prop:text="Not this time" prop:role='["btn", "btn-sm"]'></anvil-component></div></div>
+</div>

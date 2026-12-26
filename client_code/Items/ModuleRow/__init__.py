@@ -27,5 +27,7 @@ class ModuleRow(ModuleRowTemplate):
             badge.textContent = "%d%% · %d/3 steps" % (st["pct"], st["steps"])
         self.ring_box.visible = bool(st)
         self.members_badge.visible = not st
+        self.pay_badge.visible = bool(m.get("locked"))
+        self.members_badge.visible = not st and not m.get("locked")
         if st:
             self.ring.pct = st["pct"]

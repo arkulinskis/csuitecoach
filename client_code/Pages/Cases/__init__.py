@@ -76,6 +76,7 @@ class Cases(CasesTemplate):
                       crumbs=[["#cases", "The Casebook"], [None, c["company"]]],
                       meta=[["calendar", "%s · %s" % (c["company"], c["year"])], ["briefcase", "Seat: " + c["role"]],
                             ["alert" if tone == "cautionary" else "check", tone[:1].upper() + tone[1:]]])
+        self.listen.source = lambda: self.dom_nodes["story_box"].querySelectorAll(".cs-para, .cs-lesson-text")
         self.story_panel.items = c["story"]
         cs.set_text(self.dom_nodes["lesson"], c["lesson"])
         self.mods_sec.visible = bool(c["modules"])

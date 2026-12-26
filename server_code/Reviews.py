@@ -37,7 +37,9 @@ def _find(token):
 
 
 def _first_name(user):
-    return C.name_of(user).split(" ")[0]
+    """What a reviewer sees: the first word of the name the member typed, or "A colleague"."""
+    typed = (user["display_name"] or "").strip() if user is not None else ""
+    return typed.split(" ")[0] if typed else "A colleague"
 
 
 def _view(r):

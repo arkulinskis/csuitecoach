@@ -76,10 +76,14 @@ def require_admin():
     return u
 
 
+NAMELESS = "A member"
+
+
 def name_of(user):
+    """The name others may see: the one the person typed. Never made from an email address (2026-12-26)."""
     if user is None:
         return "Someone"
-    return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()
+    return user["display_name"] or NAMELESS
 
 
 def row_by_id(table, row_id):

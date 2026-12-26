@@ -12,6 +12,7 @@ class HonourCard(HonourCardTemplate):
         super().__init__(**properties)
         h = self.item
         n = self.dom_nodes
+        n["demo"].hidden = not h.get("demo")   # invented graduates say so
         n["a"].setAttribute("href", "#verify/" + h["code"])
         if h.get("compact"):
             n["a"].className = "cs-honour compact"

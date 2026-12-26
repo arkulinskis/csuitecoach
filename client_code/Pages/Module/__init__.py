@@ -3,7 +3,7 @@ from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import ModuleTemplate
-from ... import cs, router, state
+from ... import cs, lifetime, router, state
 
 
 class Module(ModuleTemplate):
@@ -25,7 +25,31 @@ class Module(ModuleTemplate):
             self.body.visible, self.missing_part.visible = False, True
             return
         self.missing_part.visible = False
+        self.pay_part.visible = bool(r["module"].get("locked"))
+        if r["module"].get("locked"):
+            self._locked(r["module"])
+            return
+        self.do_panel.add_event_handler("x-monday", self._monday)
         self._draw(r["module"])
+
+    def _locked(self, m):
+        t = m["track"]
+        cs.title(m["title"])
+        self.body.visible = False
+        self.hero.set(photo=m["photo"], title=m["title"], lead=m["summary"],
+                      crumbs=[["#tracks", "Programs"], ["#tracks/" + t["id"], t["title"]], [None, "Module %d" % m["n"]]])
+        cs.set_text(self.dom_nodes["pay_text"], "Module %d of %d in %s: a briefing with a worked example, %d drills and a written challenge. "
+                    "The first module, %s, is free for everyone." % (m["n"], t["count"], t["title"], m["items"], m["first"]["title"]))
+        self.dom_nodes["pay_first"].setAttribute("href", "#module/" + m["first"]["id"])
+
+    @handle("pay_button", "click")
+    def pay_button_click(self, **event_args):
+        lifetime.offer("This module")
+
+    def _monday(self, text="", **event_args):
+        r = state.call("add_move", text, self.m["title"], "#module/" + self.id, cs.today())
+        if r:
+            state.toast("On your list. We will ask how it went in a week.", "ok")
 
     def _draw(self, m):
         self.m = m
@@ -35,6 +59,7 @@ class Module(ModuleTemplate):
                       crumbs=[["#tracks", "Programs"], ["#tracks/" + t["id"], t["title"]], [None, "Module %d" % m["n"]]],
                       meta=[["clock", "%d min" % m["minutes"]], ["cards", "%d recall · %d advice calls" % (m["cards"], m["advice"])],
                             ["target", "Challenge: " + m["challenge"]["title"]]])
+        self.listen.source = lambda: self.dom_nodes["brief_box"].querySelectorAll(".cs-para")
         self.brief_panel.items = m["briefing"]
         ex = m.get("example")
         self.example_sec.visible = bool(ex)
@@ -43,7 +68,7 @@ class Module(ModuleTemplate):
             cs.set_text(self.dom_nodes["ex_setup"], ex["setup"])
             cs.set_text(self.dom_nodes["ex_result"], ex["result"])
             self.ex_panel.items = [{"n": i, "text": s} for i, s in enumerate(ex["steps"], 1)]
-        self.do_panel.items = [{"text": x, "good": True} for x in m["do"]]
+        self.do_panel.items = [{"text": x, "good": True, "monday": bool(m.get("status"))} for x in m["do"]]
         self.dont_panel.items = [{"text": x, "good": False} for x in m["dont"]]
         self.cases_sec.visible = bool(m["cases"])
         self.cases_panel.items = m["cases"]

@@ -5,8 +5,8 @@
       <div class="ui-wrap" anvil:name="body">
         <div class="md-layout">
           <article>
-            <h2 class="md-h">The briefing</h2>
-            <anvil-component type="RepeatingPanel" name="brief_panel" prop:item_template="C_Suite_Coach.Items.Para" prop:role='["md-brief"]'></anvil-component>
+            <div class="md-hr"><h2 class="md-h">The briefing</h2><anvil-component type="C_Suite_Coach.Components.Listen" name="listen"></anvil-component></div>
+            <div anvil:dom-node="brief_box"><anvil-component type="RepeatingPanel" name="brief_panel" prop:item_template="C_Suite_Coach.Items.Para" prop:role='["md-brief"]'></anvil-component></div>
             <section class="md-sec" anvil:name="example_sec">
               <h2>Worked example</h2>
               <div class="ui-card md-ex">
@@ -71,6 +71,14 @@
               <a class="ui-card tight md-nextlink" anvil:dom-node="next_link"><span class="small muted" anvil:dom-node="next_k"></span><b anvil:dom-node="next_t"></b></a>
             </div>
           </aside>
+        </div>
+      </div>
+      <div class="ui-wrap ui-narrow md-pay" anvil:name="pay_part">
+        <h2>This module is part of lifetime access</h2>
+        <p anvil:dom-node="pay_text"></p>
+        <div class="ui-row">
+          <anvil-component type="Button" name="pay_button" prop:text="See lifetime access" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+          <a class="ui-btn lg" anvil:dom-node="pay_first">Read the free module</a>
         </div>
       </div>
       <div class="ui-wrap ui-narrow" anvil:name="missing_part">

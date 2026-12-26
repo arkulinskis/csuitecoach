@@ -3,7 +3,7 @@ from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import LandingTemplate
-from ... import cs, router, state
+from ... import cs, lifetime, router, state
 
 # The app's video on the Addanapp YouTube channel (APP_MAKER/youtube/manifest.json), shown in the Watch section.
 YT_VIDEO = "SSDb4BZA0xQ"
@@ -30,6 +30,12 @@ class Landing(LandingTemplate):
         state.set_control_attr(self.code_box, "aria-label", "Credential ID")
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
         self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
+        self._example()
+        if lifetime.gate_on():
+            cs.set_text(self.dom_nodes["cost_text"], "The first module of every program, the first Boardroom decision, the whole Casebook, the weekly "
+                        "Boardroom Call and the 90-day plan are free. One payment of $%g opens every program, all four decisions, the examinations "
+                        "and the certificates, for good. In a team, each person needs their own access. Accounts from before the sale keep "
+                        "everything they had." % float(lifetime.status().get("price") or 0))
         cat = state.call("get_catalog")
         if cat:
             self.programs_panel.items = cat["tracks"]
@@ -46,6 +52,25 @@ class Landing(LandingTemplate):
         self.honour_panel.items = honour
         self.no_honour.visible = not honour
         self.honour_panel.visible = bool(honour)
+
+    # ---- the example at the table (Boardroom.boardroom_example): a labelled run by nobody, round by round
+    def _example(self):
+        ex = anvil.server.call_s("boardroom_example")
+        self._steps, self._at = ex["steps"], 1
+        self._step()
+
+    def _step(self):
+        s, n, last = self._steps[self._at], self.dom_nodes, len(self._steps) - 1
+        cs.set_text(n["ex_n"], "Round %d of %d" % (self._at, last) if self._at else "")
+        cs.set_text(n["ex_title"], s["title"])
+        cs.set_text(n["ex_did"], "They " + s["did"][0][0].lower() + s["did"][0][1:] + "." if s["did"] else "Nobody has heard from you yet. Two are already doubtful.")
+        self.ex_button.text = "Start again" if self._at == last else "Next round"
+        self.table.seats = [dict(x, cares="") for x in s["seats"]]
+
+    @handle("ex_button", "click")
+    def ex_button_click(self, **event_args):
+        self._at = 0 if self._at == len(self._steps) - 1 else self._at + 1
+        self._step()
 
     def _play(self, event):
         """Swap the video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""

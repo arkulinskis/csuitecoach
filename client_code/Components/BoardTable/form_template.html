@@ -1,0 +1,24 @@
+---
+custom_component: true
+properties:
+  - name: seats
+    type: object
+    default_value: []
+    description: "The six seats: a list of {id, name, title, cares, lean, vote, log}"
+  - name: caption
+    type: string
+    default_value: "Pick a seat to see why they stand there."
+    description: The line under the seats before one is picked
+toolbox_item:
+  title: Boardroom table
+  group: C-Suite Coach
+help_text: |
+  Six stakeholders around a table who lean in or away. The scene is theme/assets/cs-nd.js; the buttons under it say the same in words.
+---
+<div class="bt">
+  <div class="nd-stage bt-stage" anvil:dom-node="stage" aria-hidden="true"><div class="nd-still"></div></div>
+  <div class="bt-seats" role="group" aria-label="Where each person at the table stands">
+    <anvil-component type="RepeatingPanel" name="seats_panel" prop:item_template="C_Suite_Coach.Items.SeatButton" prop:role='["bt-list"]'></anvil-component>
+  </div>
+  <p class="bt-why" aria-live="polite"><b anvil:dom-node="why_name" hidden></b> <span anvil:dom-node="why"></span></p>
+</div>

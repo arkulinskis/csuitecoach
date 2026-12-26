@@ -133,7 +133,7 @@ class Team(TeamTemplate):
         rows = [["Name", "Email", "Status", "Joined", "Last studied", "Program", "Modules done", "Modules", "Progress %", "Certified"]]
         for m in t["members"]:
             for x in (m["tracks"] or [{}]):
-                rows.append([m.get("display_name") or m["name"], m["email"], m["status"], (m.get("joined") or "")[:10],
+                rows.append([m.get("display_name") or m.get("name") or "", m["email"], m["status"], (m.get("joined") or "")[:10],
                              m.get("last_study") or "", x.get("title", ""), x.get("modules_done", ""), x.get("modules", ""),
                              x.get("pct", ""), "yes" if x.get("certified") else "no"])
         text = "\r\n".join(",".join(_csv_cell(v) for v in r) for r in rows)

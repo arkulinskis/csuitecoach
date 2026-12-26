@@ -68,7 +68,7 @@ def _esc(s):
 def _send_invite(row, manager):
     """Email one invite. Returns True when it went out."""
     team = row["team"]
-    who = C.name_of(manager)
+    who = manager["display_name"] or "Your team manager"
     titles = [K.TRACK_BY_ID[t]["title"] for t in (row["tracks"] or []) if t in K.TRACK_BY_ID]
     url = join_url(row)
     subject = "%s invited you to %s's leadership training" % (who, team["name"])
@@ -121,7 +121,7 @@ def _member_view(row, catalog_states=None):
         s = K.track_status(t, states, prog, creds)
         out["tracks"].append({"id": t, "title": K.TRACK_BY_ID[t]["title"], "pct": s["pct"], "modules_done": s["modules_done"],
                               "modules": s["modules"], "certified": s["certified"]})
-    out["display_name"] = C.name_of(u)
+    out["display_name"] = u["display_name"] or ""
     out["last_study"] = C.iso(u["last_study"])
     out["streak"] = u["streak"] or 0
     out["learned"] = sum(1 for r in states.values() if (r["box"] or 0) >= 1)
@@ -149,7 +149,7 @@ def _team_view(team):
 
 def _membership_view(row):
     team = row["team"]
-    return {"id": row.get_id(), "team": team["name"], "manager": C.name_of(team["owner"]), "joined": C.iso(row["joined"]),
+    return {"id": row.get_id(), "team": team["name"], "manager": (team["owner"]["display_name"] if team["owner"] is not None else "") or "Your team manager", "joined": C.iso(row["joined"]),
             "tracks": [{"id": t, "title": K.TRACK_BY_ID[t]["title"]} for t in (row["tracks"] or []) if t in K.TRACK_BY_ID]}
 
 
@@ -240,7 +240,7 @@ def _parse_people(text):
         if not _valid_email(email):
             bad.append(line[:80])
             continue
-        out.append((name or email.split("@")[0].replace(".", " ").title(), email))
+        out.append((name, email))   # no name typed: the list and the email say so, a name is never guessed
     return out, bad
 
 
@@ -340,7 +340,7 @@ def get_invite(token):
     if row is None or row["status"] not in ("invited", "active"):
         return {"ok": True, "found": False}
     team = row["team"]
-    out = {"ok": True, "found": True, "team": team["name"], "manager": C.name_of(team["owner"]), "name": row["name"] or "",
+    out = {"ok": True, "found": True, "team": team["name"], "manager": (team["owner"]["display_name"] if team["owner"] is not None else "") or "Your team manager", "name": row["name"] or "",
            "tracks": [{"id": t, "title": K.TRACK_BY_ID[t]["title"], "blurb": K.TRACK_BY_ID[t]["blurb"]}
                       for t in (row["tracks"] or []) if t in K.TRACK_BY_ID],
            "used": row["status"] == "active", "signed_in": me is not None, "mine": False, "other_team": None}

@@ -16,7 +16,8 @@ class Credentials(CredentialsTemplate):
         valid = len([c for c in d["items"] if c["status"] == "valid"])
         self.hero.set(photo="ph-signing", title="Your credentials",
                       lead="Every credential has a public verification page on the Institute's register. Share the link, "
-                           "print the certificate, or add it to LinkedIn.",
+                           "print the certificate, or add it to LinkedIn. The Institute is this app's own: its certificates are not degrees "
+                           "or accredited qualifications.",
                       meta=[["award", state.plural(valid, "credential")],
                             ["shield", "On the Honour Roll" if d["honour_roll"] else "Not on the Honour Roll"]])
         self.creds_panel.items = d["items"]
@@ -30,7 +31,7 @@ class Credentials(CredentialsTemplate):
     @handle("honour_box", "change")
     def honour_box_change(self, **event_args):
         on = self.honour_box.checked
-        r = state.call("update_profile", state.me()["name"], None, on)
+        r = state.call("update_profile", None, None, on)
         if r:
             state.set_me(r["me"])
             state.toast("You're on the Honour Roll" if on else "Removed from the Honour Roll", "ok")

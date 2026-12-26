@@ -16,7 +16,7 @@ def me_dict(user):
     if user is None:
         return None
     from .Learning import rank_for
-    return {"id": user.get_id(), "email": user["email"], "name": C.name_of(user),
+    return {"id": user.get_id(), "email": user["email"], "name": user["display_name"] or "",
             "is_admin": C.is_admin(user), "joined": C.iso(user["signed_up"]),
             "xp": user["xp"] or 0, "rank": rank_for(user["xp"])["rank"], "title": user["job_title"] or "",
             "honour_roll": bool(user["honour_roll"])}
@@ -43,10 +43,11 @@ def get_me():
 def update_profile(name, job_title=None, honour_roll=None):
     """Name (printed on future certificates), optional job title, and Honour Roll opt-in."""
     user = C.require_user()
-    name = C.text(name, 60)
-    if len(name) < 2:
-        return C.fail("Please use at least 2 characters for your name.")
-    user["display_name"] = name
+    if name is not None:   # None = leave the name as it is
+        name = C.text(name, 60)
+        if len(name) < 2:
+            return C.fail("Please use at least 2 characters for your name.")
+        user["display_name"] = name
     if job_title is not None:
         user["job_title"] = C.text(job_title, 80)
     if honour_roll is not None:

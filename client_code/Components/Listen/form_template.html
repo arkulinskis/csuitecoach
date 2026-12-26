@@ -1,0 +1,14 @@
+---
+custom_component: true
+toolbox_item:
+  title: Listen to this
+  group: C-Suite Coach
+help_text: |
+  Play, pause, stop and speed for reading a text on the page aloud with the device's own voice. Set `source` in Python.
+---
+<div class="ls">
+  <anvil-component type="Button" name="play_button" prop:text="Listen" prop:role='["btn", "btn-sm", "ic-volume"]'></anvil-component>
+  <anvil-component type="Button" name="stop_button" prop:text="Stop" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+  <anvil-component type="DropDown" name="speed" prop:role='["ls-speed"]'></anvil-component>
+  <span class="small muted" anvil:dom-node="where" aria-hidden="true"></span>
+</div>

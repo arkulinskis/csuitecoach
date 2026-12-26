@@ -24,8 +24,8 @@ DEMO_USERS = [
 FELLOW_CODE = "CSC-FEL-2026-D9RV3C"   # Daniel holds core + 2 role certificates
 
 # Tables that hold demo rows (each has an is_demo column). Children before parents.
-DEMO_TABLES = ["reviews", "transitions", "credentials", "exams", "attempts", "module_progress", "card_state"]
-NEW_TABLES = ("reviews", "transitions")  # added 2026-11-20: missing until the user accepts the Schema Mismatch
+DEMO_TABLES = ["boardroom_runs", "monday_moves", "reviews", "transitions", "credentials", "exams", "attempts", "module_progress", "card_state"]
+NEW_TABLES = ("boardroom_runs", "monday_moves", "reviews", "transitions")  # added 2026-11-20: missing until the user accepts the Schema Mismatch
 
 
 def state():

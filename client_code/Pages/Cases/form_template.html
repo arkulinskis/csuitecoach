@@ -13,7 +13,8 @@
       </div>
       <div class="ui-wrap" anvil:name="one_part">
         <article class="cb-file">
-          <anvil-component type="RepeatingPanel" name="story_panel" prop:item_template="C_Suite_Coach.Items.Para" prop:role='["cb-story"]'></anvil-component>
+          <anvil-component type="C_Suite_Coach.Components.Listen" name="listen"></anvil-component>
+          <div anvil:dom-node="story_box"><anvil-component type="RepeatingPanel" name="story_panel" prop:item_template="C_Suite_Coach.Items.Para" prop:role='["cb-story"]'></anvil-component></div>
           <div class="cb-lesson"><h2>The lesson</h2><p anvil:dom-node="lesson"></p></div>
           <section anvil:name="mods_sec">
             <h2 class="cb-h">Studied in</h2>

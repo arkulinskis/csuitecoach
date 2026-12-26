@@ -17,6 +17,9 @@ from . import DemoData
 from . import Teams
 from . import Reviews
 from . import Transition
+from . import Moves
+from . import Boardroom
+from . import Readiness
 
 BOX_DAYS = [0, 1, 3, 7, 16, 35, 90]
 MAX_BOX = len(BOX_DAYS) - 1
@@ -120,7 +123,8 @@ def get_dashboard(client_day=None):
             "week": [{"day": d.isoformat(), "active": d in seen_days} for d in week],
             "case": K.case_brief(case), "honour": _honour(6), "team": Teams.team_for_dashboard(me),
             "call": K.call_summary(day, me), "calibration": _safe(Reviews.calibration, me),
-            "transition": _safe(Transition.dashboard_card, me, day)}
+            "transition": _safe(Transition.dashboard_card, me, day), "boardroom": _safe(Boardroom.dashboard_card, me),
+            "moves": _safe(Moves.for_user, me, day), "readiness": _safe(Readiness.profile, me)}
 
 
 def _safe(fn, *args):
@@ -167,6 +171,8 @@ def get_study(scope, client_day=None):
         ids = ids[:REVIEW_SIZE]
         title, sub = "Daily review", "Everything due today, across your programs."
     elif scope in K.MODULES:
+        if not K.module_open(scope, me):
+            return K.locked("These drills")
         all_ids = K.module_items(scope)
 
         def order(i):
@@ -205,6 +211,8 @@ def rate_item(item_id, knew, client_day=None):
     knew = bool(knew)
     r = app_tables.card_state.get(user=me, item=item_id)
     if r is None:
+        if not K.module_open(K.ITEMS[item_id]["module"], me):
+            return K.locked("This drill")   # drills someone already has stay in their review for good
         r = app_tables.card_state.add_row(user=me, item=item_id, module=K.ITEMS[item_id]["module"], box=0, due=day,
                                           reviews=0, lapses=0, last=None, is_demo=False)
     box = r["box"] or 0
@@ -227,6 +235,8 @@ def mark_read(module_id, client_day=None):
     me = C.require_user()
     if module_id not in K.MODULES:
         return C.fail("Unknown module.")
+    if not K.module_open(module_id, me):
+        return K.locked("This module")
     day = today(client_day)
     p = _progress_row(me, module_id)
     first = not p["read_at"]
@@ -253,6 +263,8 @@ def get_challenge(challenge_id, client_day=None):
         return C.fail("That challenge doesn't exist.")
     m = K.MODULES[ch["module"]]
     day = today(client_day)
+    if not K.challenge_open(ch, me, day):
+        return dict(K.locked("This challenge"), module=K.module_ref(m), challenge={"id": ch["id"], "title": ch["title"], "photo": ch.get("photo") or "ph-boardroom"})
     rows = sorted(app_tables.attempts.search(user=me, challenge=challenge_id), key=lambda r: r["created"], reverse=True)
     return C.ok(challenge=K.challenge_public(ch), module=K.module_ref(m),
                 attempts=[_attempt(r) for r in rows[:10]], best=max([int(r["score"] or 0) for r in rows] or [0]),
@@ -279,6 +291,8 @@ def submit_challenge(challenge_id, answer, points, client_day=None):
     if C.rate_limited("challenge", 40, 3600):
         return C.fail("That's a lot of attempts in one hour. Take a break and come back.")
     day = today(client_day)
+    if not K.challenge_open(ch, me, day):
+        return K.locked("This challenge")
     clean, score = score_points(points, len(ch["rubric"]))
     row = app_tables.attempts.add_row(user=me, challenge=challenge_id, module=ch["module"], answer=answer, points=clean,
                                       score=score, created=C.now(), is_demo=False)
