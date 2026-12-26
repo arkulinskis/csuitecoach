@@ -190,6 +190,8 @@ class Boardroom(BoardroomTemplate):
         self.missed_part.visible = bool(missed)
         self.missed_panel.items = [dict(m, scenario=st["title"], scenario_id=st["id"]) for m in missed]
         self.guest_part.visible = not self.member
+        if lifetime.gate_on():
+            cs.set_text(self.dom_nodes["keep_text"], "Your five rounds are in this browser only. A free account keeps them. The other three decisions are part of lifetime access.")
 
     # ---------------------------------------------------------------- playing
     def _count(self):

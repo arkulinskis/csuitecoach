@@ -82,7 +82,7 @@
             <dl class="br-votes"><div><dt>For</dt><dd anvil:dom-node="v_for"></dd></div><div><dt>Against</dt><dd anvil:dom-node="v_against"></dd></div><div><dt>Abstained</dt><dd anvil:dom-node="v_abstain"></dd></div></dl>
             <p class="br-lead" anvil:dom-node="end_text"></p>
             <p class="muted" anvil:dom-node="end_cover"></p>
-            <div class="br-keep" anvil:name="guest_part"><p>Your five rounds are in this browser only. A free account keeps them and opens the other three decisions.</p>
+            <div class="br-keep" anvil:name="guest_part"><p anvil:dom-node="keep_text">Your five rounds are in this browser only. A free account keeps them and opens the other three decisions.</p>
               <anvil-component type="Button" name="keep_button" prop:text="Keep this run" prop:role='["btn", "btn-primary", "ic-user"]'></anvil-component></div>
             <div anvil:name="missed_part"><h3>What would have changed the vote</h3>
               <anvil-component type="RepeatingPanel" name="missed_panel" prop:item_template="C_Suite_Coach.Items.MissedMove" prop:role='["br-missedlist"]'></anvil-component></div>

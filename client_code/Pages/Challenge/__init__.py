@@ -63,8 +63,9 @@ class Challenge(ChallengeTemplate):
                   [None, "Challenge"]]
         if not self.member and not r.get("allowed"):
             self.hero.set(photo=c["photo"], title=c["title"], crumbs=crumbs, meta=[["lock", "Members' challenge"]])
-            cs.set_text(self.dom_nodes["locked_text"], "“%s” is part of module %d of %s. Create a free account to "
-                        "take every challenge, keep your scores and work towards a certificate." % (c["title"], m["n"], m["track"]))
+            cs.set_text(self.dom_nodes["locked_text"], "“%s” is part of module %d of %s. %s" % (
+                c["title"], m["n"], m["track"], "The first module of every program is free with an account; the others are part of lifetime access." if lifetime.gate_on()
+                else "Create a free account to take every challenge, keep your scores and work towards a certificate."))
             self.body.visible, self.locked_part.visible = False, True
             return
         self.body.visible, self.locked_part.visible = True, False

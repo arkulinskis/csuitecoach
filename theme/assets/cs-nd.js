@@ -77,7 +77,7 @@
 
     /* rug: a clean dark oval with one brass thread */
     var rug = add(scene, new T.CircleGeometry(1, 96), mat('#3A2823', 0.95, { envMapIntensity: 0.35 }), 0, 0, -0.1, false); rug.rotation.x = -Math.PI / 2; rug.scale.set(3.05, 2.05, 1);
-    var thread = add(scene, new T.RingGeometry(0.955, 0.962, 128), brass, 0, 0.004, -0.1, false); thread.rotation.x = -Math.PI / 2; thread.scale.set(3.05, 2.05, 1);
+    var thread = add(scene, new T.RingGeometry(0.955, 0.962, 128), mat('#8E6E40', 0.7), 0, 0.004, -0.1, false); thread.rotation.x = -Math.PI / 2; thread.scale.set(3.05, 2.05, 1);
 
     /* table: bevelled walnut with a brass inlay */
     var wood = canvasTex(1024, 512, function (g, w, h) {

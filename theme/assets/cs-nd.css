@@ -2,7 +2,7 @@
    Same look as the rest (Luxury, ivory and oxblood). Dark plates keep fixed colours in both themes; everything else uses the tokens. */
 
 /* ---- the table and its seats: always on a dark plate */
-.ui-shell .bt { color: #F6F0E6; min-width: 0; }
+.ui-shell .btable { color: #F6F0E6; min-width: 0; }
 .ui-shell .bt-stage { min-height: 280px; height: clamp(300px, 34vw, 480px); }
 .ui-shell .bt-stage .nd-still { display: grid; place-items: center; }
 .ui-shell .bt-list > div, .ui-shell .anvil-role-bt-list > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: rgba(205, 176, 138, .28); border-block: 1px solid rgba(205, 176, 138, .28); }
@@ -35,7 +35,7 @@
 .ui-shell .br-marks i { width: 34px; height: 3px; background: rgba(246, 240, 230, .24); } .ui-shell .br-marks i.done { background: #B08D57; } .ui-shell .br-marks i.now { background: #F6F0E6; }
 .ui-shell .br-body { padding-top: 56px; }
 .ui-shell .ui-wrap.br-read { max-width: 808px; }
-.ui-shell .br-top .bt { max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; box-sizing: border-box; }
+.ui-shell .br-top .btable { max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; box-sizing: border-box; }
 .ui-shell .br-where { margin: 0 0 18px; color: var(--c-accent-ink); font-weight: 500; scroll-margin-top: 96px; } .ui-shell .br-where:focus { outline: none; }
 .ui.ui-shell .br-h { font: 300 clamp(1.9rem, 3.8vw, 2.9rem)/1.08 var(--font-display); letter-spacing: -.015em; margin: 0 0 22px; text-wrap: balance; }
 .ui.ui-shell .br-read h3 { font: 400 1.35rem/1.25 var(--font-display); margin: 40px 0 10px; }
@@ -135,8 +135,9 @@
 @media (max-width: 640px) {
   .ui-shell .bt-stage, .ui-shell .hm-board .bt-stage, .ui-shell .lpc-root .lp-art .bt-stage { height: 280px; }
   .ui-shell .anvil-role-bt-list > div, .ui-shell .hm-board .anvil-role-bt-list > div, .ui-shell .lpc-root .lp-art .anvil-role-bt-list > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ui-shell .seat { padding: 10px 12px; }
-  .ui-shell .br-top > *, .ui-shell .br-top .bt, .ui-shell .hm-board { padding-inline: 16px; } .ui-shell .br-bar { display: grid; gap: 16px; } .ui-shell .br-two, .ui-shell .anvil-role-rd-list > div { grid-template-columns: minmax(0, 1fr); }
+  .ui-shell .br-top > *, .ui-shell .br-top .btable, .ui-shell .hm-board { padding-inline: 16px; } .ui-shell .br-bar { display: grid; gap: 16px; } .ui-shell .br-two, .ui-shell .anvil-role-rd-list > div { grid-template-columns: minmax(0, 1fr); }
   .ui-shell .br-row { grid-template-columns: minmax(0, 1fr); gap: 12px; } .ui-shell .br-row .ph { height: 150px; } .ui-shell .br-missed, .ui-shell .br-keep { grid-template-columns: minmax(0, 1fr); display: grid; }
   .ui-shell .hm-line, .ui-shell .hm-next.hm-line { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; } .ui-shell .hm-line > .ui-btn { grid-column: 1 / -1; } .ui-shell .hm-line .img, .ui-shell .hm-next.hm-line .img { width: 64px; height: 64px; } .ui-shell .hm-line .big { font-size: 2.8rem; }
   .ui-shell .hm-call .cc { grid-template-columns: minmax(0, 1fr); gap: 20px; } .ui-shell .hm-rank { min-width: 0; } .ui-shell .lx { grid-template-columns: minmax(0, 1fr); } .ui-shell .lx .anvil-role-btn { order: 9; justify-self: start; }
 }
+.ui-shell .ui-field .fl { display: block; margin-bottom: 6px; font-weight: 500; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c-muted); }
