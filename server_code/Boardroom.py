@@ -20,7 +20,7 @@ import anvil.tables as tables
 from . import common as C
 from . import Curriculum as K
 from . import Lifetime
-from .content_boardroom import SCENARIOS
+from .content_boardroom import MONDAY, SCENARIOS
 
 BY_ID = {s["id"]: s for s in SCENARIOS}
 LIMIT = 3               # a seat leans from -3 (away) to +3 (in)
@@ -142,7 +142,7 @@ def state_of(sc, rounds):
         s["vote"] = vote_of(s["lean"])
     yes, no_ = sum(s["vote"] == "for" for s in seats), sum(s["vote"] == "against" for s in seats)
     key = ending_of(yes, no_)
-    missed = [dict(m, round=r["n"], study=r["study"]) for r in p["past"] for m in r["moves"] if m["good"] != m["did"]]
+    missed = [dict(m, round=r["n"], study=r["study"], monday=MONDAY.get(m["id"], "")) for r in p["past"] for m in r["moves"] if m["good"] != m["did"]]
     out["ending"] = {"key": key, "title": sc["endings"][key][0], "text": sc["endings"][key][1], "for": yes, "against": no_,
                      "abstain": len(seats) - yes - no_, "missed": missed,
                      "covered": sum(r["good_done"] for r in p["past"]), "covered_of": sum(r["good_all"] for r in p["past"]),

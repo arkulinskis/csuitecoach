@@ -478,6 +478,8 @@ if "legal_server" in M:
 # ---------------------------------------------------------------------------------- the Boardroom, Monday moves, readiness (2026-12-26)
 B, CB = M["Boardroom"], M["content_boardroom"]
 LONG = "I would write down the conditions first and tell the chair before anyone else, then name who decides and by when."
+good_ids = {m[0] for s in CB.SCENARIOS for rd in s["rounds"] for m in rd["moves"] if m[2]}
+assert set(CB.MONDAY) <= good_ids and all(8 <= len(v) <= 300 for v in CB.MONDAY.values()), "every Monday text belongs to a sound point"
 for sc in CB.SCENARIOS:
     seats, known = {s["id"] for s in sc["seats"]}, set()
     assert len(seats) == 6 and len(sc["rounds"]) == 5 and set(sc["endings"]) == set(B.ENDINGS), sc["id"]

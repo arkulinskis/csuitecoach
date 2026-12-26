@@ -80,7 +80,8 @@ def profile(user):
         if marks:
             facts.append("marked by someone else: %d%%" % round(sum(marks) / float(len(marks))))
         nxt = next((m for m in mods if not st[m]["complete"]), mods[0])
-        items.append({"key": key, "title": title, "level": level, "level_text": LEVELS[level], "facts": facts, "modules": len(mods),
+        items.append({"key": key, "title": title, "level": level, "facts": facts, "modules": len(mods),
+                      "level_text": "Practised, not shown yet" if level == "none" and facts else LEVELS[level],
                       "done": sum(1 for s in st.values() if s["complete"]), "next": {"id": nxt, "title": K.MODULES[nxt]["title"]}})
     order = ["none", "recall", "applied", "confirmed"]
     counts = {k: sum(1 for i in items if i["level"] == k) for k in order}

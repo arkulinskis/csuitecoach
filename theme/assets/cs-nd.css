@@ -141,3 +141,5 @@
   .ui-shell .hm-call .cc { grid-template-columns: minmax(0, 1fr); gap: 20px; } .ui-shell .hm-rank { min-width: 0; } .ui-shell .lx { grid-template-columns: minmax(0, 1fr); } .ui-shell .lx .anvil-role-btn { order: 9; justify-self: start; }
 }
 .ui-shell .ui-field .fl { display: block; margin-bottom: 6px; font-weight: 500; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c-muted); }
+@media (max-width: 480px) { .ui-shell .ui-tabbar a { letter-spacing: .03em; } }
+@media (max-width: 640px) { .ui-shell .br-keep, .ui-shell .br-missed { justify-items: start; } }
