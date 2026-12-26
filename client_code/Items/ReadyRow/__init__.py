@@ -15,6 +15,6 @@ class ReadyRow(ReadyRowTemplate):
             setattr(n["marks"].querySelector("i:nth-child(%d)" % (i + 1)), "className", "on" if i < step else "")
         cs.set_text(n["t"], r["title"])
         cs.set_text(n["l"], r["level_text"])
-        cs.set_text(n["f"], ". ".join(x[0].upper() + x[1:] for x in r["facts"]) + "." if r["facts"] else "Nothing practised here yet.")
+        cs.set_text(n["f"], ". ".join(x[0].upper() + x[1:] for x in r["facts"]) + "." if r["facts"] else "")
         n["a"].setAttribute("href", "#module/" + r["next"]["id"])
         cs.set_text(n["a"], r["next"]["title"])

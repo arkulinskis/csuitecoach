@@ -82,7 +82,7 @@ class Home(HomeTemplate):
         self.tracks_panel.items = begun or d["tracks"][:3]
         cs.set_text(n["tracks_all"], "All %d programs" % len(d["tracks"]))
         rd = d.get("readiness")
-        self.ready_part.visible = bool(rd)
+        self.ready_part.visible = bool(rd and rd["counts"]["none"] < len(rd["items"]))   # nothing to show yet: no list of zeros
         if rd:
             self.ready_panel.items = rd["items"]
         self.creds_panel.items = d["credentials"]

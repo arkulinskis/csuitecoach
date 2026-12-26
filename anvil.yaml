@@ -856,8 +856,8 @@ native_deps:
   head_html: |
     <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
     <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
-    <script defer src="_/theme/cs-nd.js?v=a15cd24e58"></script>
-    <link rel="stylesheet" href="_/theme/cs-nd.css?v=afe21ae93f">
+    <script defer src="_/theme/cs-nd.js?v=bbe888104b"></script>
+    <link rel="stylesheet" href="_/theme/cs-nd.css?v=49e7c91478">
     <script defer src="_/theme/cs-listen.js?v=f4f22592ae"></script>
     <script src="_/theme/legal-kit.js?v=17f09ad99a"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/csuitecoach.json and run seo.py, not here) -->

@@ -23,4 +23,4 @@ class HomeTrack(HomeTrackTemplate):
         elif s.get("exam_ready"):
             self.state_label.text, self.state_label.role = "Exam open", ["badge", "badge-brand"]
         else:
-            self.state_label.text, self.state_label.role = "%d%%" % s["pct"], ["fine-print"]
+            self.state_label.text, self.state_label.role = "%d%%" % s["pct"] if s["pct"] else "", ["fine-print"]

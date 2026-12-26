@@ -38,6 +38,13 @@ Institute is the app's own authority: the certificates say so honestly. Built on
 - **Team plan page** (`#team`): what the team plan does, with sign-up; **team invites** (`#join/<token>`): who invited
   you, the programs, what the manager will see, then create an account or sign in and come back to join.
 - **Verify a credential** (`#verify/<code>`) and **certificate pages** (`#certificate/<code>`), plus the public **Honour Roll**.
+- **The Boardroom** (`#boardroom`, 2026-12-26): one decision over five rounds. Write an answer, commit it, tick which of six
+  unmarked points it really made, see six people lean in or away at a 3D table, meet the consequences in later rounds, then a
+  vote. Four scenarios with invented companies; the first is free without an account.
+- **Monday moves**: one thing to do at work, asked about a week later. **What you can show**: eight areas by kind of evidence.
+- **Listen** to briefings and cases with the device's own voice. **/casebook** and **/case/<id>** are plain pages for searches.
+- **Lifetime access** ($149 once): off until the App Secret `stripe_secret_key` is set. Module 1 of every program, the Casebook,
+  the weekly Call, the 90-day plan and the first Boardroom scenario stay free; accounts from before the sale keep everything.
 - **The Boardroom Call** (`#call`, 2026-11-20): one module challenge a week (a new one every Monday, rotating through all 43)
   that anyone can take without an account: write a decision, see the model answer and rubric, tick, get a % on the spot.
   The card sits right under the landing hero and on Home ("Done this week" once attempted). Visitors can also take every

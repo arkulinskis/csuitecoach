@@ -33,7 +33,8 @@
       return until(() => $$('button').find((b) => b.offsetParent && (b.textContent.includes('Next round') || b.textContent.includes('Hear the vote'))), 'result');
     }
     await go('#boardroom/crisis', () => $('.br-write textarea'), 'crisis');
-    for (let i = 0; i < 5; i++) { (await round([0, 1, 2, 4])).click(); await sleep(500); }
+    const paid = !$('.br-write textarea').offsetParent;   // with a test payment key the other scenarios are locked
+    for (let i = 0; i < 5 && !paid; i++) { (await round([0, 1, 2, 4])).click(); await sleep(500); }
     await go('#boardroom/vote', () => $('.br-write textarea'), 'vote');
     for (let i = 0; i < 2; i++) { (await round([0, 1, 3])).click(); await sleep(500); }
     await go('#home', () => $('.hm-add input'), 'home again');

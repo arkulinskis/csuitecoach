@@ -52,6 +52,11 @@ around them with an offset instead of whole files.
   ui_test.py --shots also takes the populated manager view (teammanager_*.png) after running team.js.
 - **Specialist programs (2026-11-18)**: content_mandates.py (Board Mandates + Hiring Judgment) built from
   content_board_ma.py, content_board_ai.py, content_hiring.py. Landing programs grid is 3 columns (9 cards).
+- **New Dawn (2026-12-26)**: Boardroom.py (rules, replayed from the saved rounds on every call) + content_boardroom.py (scenarios;
+  every company invented, every fact sourced), Pages/Boardroom, Items/Board*/SeatButton/ScenarioRow/MissedMove, Components/BoardTable
+  over theme/assets/cs-nd.js (ND.stage). Moves.py (Monday moves), Readiness.py (AREAS: every module in exactly one), CasePages.py
+  (/casebook, /case/<id>), Components/Listen over cs-listen.js, styles in cs-nd.css. Tables boardroom_runs, monday_moves.
+  Lifetime gate: Curriculum.full_access/module_open/challenge_open/locked. C.name_of never builds a name from an email.
 - **2026-11-20 round**: Boardroom Call (`#call` resolved in router.show(), guest challenges via get_challenge_preview,
   pending answer in localStorage `pending_call`), second opinions (Reviews.py, Pages/Review, Items/ReviewRow), First 90
   days (content_transition.py, Transition.py, Pages/Ninety, Items/PlanWeek/PlanStep). Model answers and rubrics are

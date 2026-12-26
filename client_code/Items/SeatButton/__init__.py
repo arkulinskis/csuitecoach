@@ -11,7 +11,7 @@ class SeatButton(SeatButtonTemplate):
         super().__init__(**properties)
         s, n = self.item, self.dom_nodes
         lean = s.get("lean") or 0
-        n["b"].className = "seat" + (" in" if lean >= 1 else " out" if lean < 0 else "") + (" on" if s.get("on") else "")
+        n["b"].className = "seat" + (" toward" if lean >= 1 else " away" if lean < 0 else "") + (" on" if s.get("on") else "")
         n["b"].setAttribute("aria-pressed", "true" if s.get("on") else "false")
         n["b"].setAttribute("data-key", "seat-" + s["id"])
         cs.set_text(n["name"], s["name"])

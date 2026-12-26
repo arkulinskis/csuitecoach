@@ -2,7 +2,7 @@ from anvil import *
 import anvil.media
 
 from ._anvil_designer import TeamTemplate
-from ... import router, state
+from ... import lifetime, router, state
 from ...Items.TrackPick import picked
 
 
@@ -22,6 +22,9 @@ class Team(TeamTemplate):
         self.members_panel.add_event_handler("x-team-changed", self._reload)
         state.set_control_attr(self.people_box, "aria-label", "People to invite, one per line: name, email")
         self._d: dict = {}
+        if lifetime.gate_on():
+            self.dom_nodes["team_cost"].textContent = ("The team page itself is free. The first module of every program is free too; for the rest, each person "
+                                                       "needs their own lifetime access.")
         if not state.me():
             self.hero.set(photo="ph-team", title="Team plan",
                           lead="Enrol your company's leaders, assign programs and see everyone's progress in one place.",

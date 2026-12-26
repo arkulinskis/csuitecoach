@@ -210,3 +210,12 @@ Sign-up keeps the tick box (`legal.consent_field()` in Pages/Auth). Feedback = P
 - Client and server modules share ONE Python package: a server module can't have the same name as a client
   package or module (server `Items.py` + client `Items/` = "Cannot resolve imported module"). The template's example
   server module is `ExampleItems.py` for that reason.
+
+## The Boardroom, Monday moves, readiness, lifetime (2026-12-26)
+- **New Dawn (2026-12-26)**: Boardroom.py (rules, replayed from the saved rounds on every call) + content_boardroom.py (scenarios;
+  every company invented, every fact sourced), Pages/Boardroom, Items/Board*/SeatButton/ScenarioRow/MissedMove, Components/BoardTable
+  over theme/assets/cs-nd.js (ND.stage). Moves.py (Monday moves), Readiness.py (AREAS: every module in exactly one), CasePages.py
+  (/casebook, /case/<id>), Components/Listen over cs-listen.js, styles in cs-nd.css. Tables boardroom_runs, monday_moves.
+  Lifetime gate: Curriculum.full_access/module_open/challenge_open/locked. C.name_of never builds a name from an email.
+- A new Boardroom scenario: copy the shape in content_boardroom.py (six seats, five rounds, six moves each: four sound, two traps;
+  `back` entries name a move from an earlier round), give each person a look in LOOKS (cs-nd.js), run tools/testing/test_server.py.
