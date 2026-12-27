@@ -11,14 +11,16 @@ Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; ed
 APP_NAME = "C-Suite Coach"
 FREE = [
     "The first module of every program, with its drills and challenge",
-    "The first Boardroom scenario, all five rounds",
-    "The whole Casebook, the weekly Boardroom Call and the 90-day plan",
-    "Second opinions, listening and your readiness profile",
+    "The first Boardroom scenario, two hostile directors and four statements to read",
+    "The whole Casebook, the weekly decision and the 90-day plan",
+    "Board memos, your own private cases, peer groups and your skill record",
+    "Coaching one client at a time",
 ]
 PAID = [
     "Every module of all eleven programs",
-    "All four Boardroom scenarios",
+    "All four Boardroom scenarios, eight hostile directors and twelve statements",
     "The final examinations",
+    "Coaching up to 40 clients, who can open the cases you give them",
     "Certificates from our own Institute (not accredited, not a degree)",
 ]
 PRICE = 149

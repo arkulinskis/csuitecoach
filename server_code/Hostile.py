@@ -244,7 +244,10 @@ def locked(d, user):
         return None
     if user is None:
         return "account"
-    return None if d["free"] or Lifetime.unlocked(user, was_free=True) else "lifetime"
+    if d["free"] or Lifetime.unlocked(user, was_free=True):
+        return None
+    from . import Coach
+    return None if Coach.assigned(user, "hostile", d["id"]) else "lifetime"      # a coach with lifetime access gave them this one
 
 
 def _refuse(d, why):

@@ -138,7 +138,7 @@ db_schema:
         order: 3
         width: 200
       name: choice
-      type: string
+      type: number
     - admin_ui:
         order: 4
         width: 200

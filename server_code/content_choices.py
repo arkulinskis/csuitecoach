@@ -1,0 +1,52 @@
+"""Monday decision (2026-12-27): for every weekly case, three short courses of action a sensible person could take.
+
+Shown only AFTER somebody has written their own answer ("which of these is closest to what you decided?"), so they never steer it.
+None of the three is marked right or wrong. Never reorder or remove one: call_choices stores its number (0, 1, 2).
+The server tests check that every case in the rotation has exactly three.
+"""
+
+CHOICES: dict = {
+    "ch-core-decide": ["Hand the small one to the team and take my time over the acquisition", "Take all three to the offsite and decide them together", "Turn the acquisition down and settle the other two today"],
+    "ch-core-direction": ["Run print for its cash and put the growth money into digital", "Protect print first and grow digital from what is left", "Sell the print business while somebody still wants it"],
+    "ch-core-leaders": ["Say openly that the dashboards can't be right, and ask for the bad news", "Speak to each of the eight alone before I say anything in the room", "Check the late launch myself first, then act on what I find"],
+    "ch-core-board": ["Call the chair today and put it on the agenda", "Tell the board in the meeting, with a recovery plan", "Mention it under risks and come back next quarter"],
+    "ch-core-stakeholders": ["Staff first, then the big customers, then everybody", "Tell everyone on the same day, with the reasons", "Raise it in two steps, to keep the anger smaller"],
+    "ch-core-crisis": ["Recall now, before the lab results", "Warn the public now, and recall when the lab confirms it", "Wait 48 hours for the lab, and prepare everything"],
+    "ch-ceo-first100": ["Listen first, and give a date for the strategy", "Share a first direction on the call", "Decline the question and say nothing about strategy yet"],
+    "ch-ceo-capital": ["Plants first, then the growth projects", "Buy the competitor and lead the industry", "Split it: plants, a smaller buyback and one growth project"],
+    "ch-ceo-transform": ["Change what managers are paid for, then build the digital product inside", "Start a separate digital company with its own rules", "Buy a small digital insurer"],
+    "ch-cfo-faces": ["Fix the close first, then become the partner", "Work beside the CEO now and hand the close to a controller", "Finish the two acquisitions before anything else"],
+    "ch-cfo-risk": ["Sell part of the bonds now and take the loss", "Keep the bonds and arrange the refinancing early", "Test the bad cases first, and decide with the committee"],
+    "ch-cfo-investors": ["Say no, and prepare to announce the miss", "Allow it for a few distributors, and disclose it", "Ask the audit committee chair before tonight"],
+    "ch-coo-role": ["Raise it with her this week and agree a written split", "Win her trust with results first, and raise it later", "Ask the board to settle who decides what"],
+    "ch-coo-rhythm": ["Drop most of the meetings and start one weekly review", "Fix on-time delivery first, meetings later", "Let the teams choose which meetings survive"],
+    "ch-coo-resilience": ["Replace the system now, in stages", "Hire more people for the old system and wait two years", "Protect next winter first, and replace it after that"],
+    "ch-chro-partner": ["Start with the few roles the strategy depends on", "Fix payroll and policies until nobody complains", "Spend the first months in the business, with no plan yet"],
+    "ch-chro-culture": ["Investigate the targets and the managers, not only the 25", "Dismiss the 25 and warn everyone else", "Stop the bonus today, and look into the people after that"],
+    "ch-chro-succession": ["Take it to the board now, with a three-year plan", "Give both finance candidates an operating job first", "Start looking outside, quietly"],
+    "ch-tech-debt": ["Replace it piece by piece, starting with one product", "Ask for one full replacement again, with a better case", "Keep it, train new experts and make changes faster"],
+    "ch-tech-cyber": ["Shut the attackers out and wake the deputy tonight", "Watch them until the outside team is in, then act", "Wait for the CEO on Saturday morning before telling anybody"],
+    "ch-tech-change": ["Release to a small group first and widen it", "Ship on Tuesday as announced, with everyone on call", "Move the date and test under load again"],
+    "ch-cmo-mandate": ["Accept only with a say in price and product", "Accept, and earn those powers in the first year", "Decline the offer"],
+    "ch-cmo-brand": ["Stop the campaign until the facts are in order", "Run a smaller one about the 8% only", "Run it, with a promise and a date for the rest"],
+    "ch-cmo-pricing": ["Remove the fees in steps, with a test", "Keep the fees and improve everything else", "Offer an account without fees to younger customers only"],
+    "ch-bmd-ma-deal": ["Stay at 3.2 billion and let it go if we must", "Approve 3.7 billion tonight", "Ask for one more week to do the culture check"],
+    "ch-bmd-ma-integrate": ["Pause the move for the engineers, and go on with the rest", "Keep the plan and pay the engineers to stay", "Leave the whole company on its own for a year"],
+    "ch-bmd-activism": ["Say we will study it, and set up a small committee", "Reject it publicly today", "Invite them in and offer one seat"],
+    "ch-bmd-ai-board": ["Take the claim out until somebody can prove it", "Leave it in with softer words", "Move the investor day"],
+    "ch-bmd-ai-run": ["Fix the contract and start with policy questions only", "Launch in two weeks, and keep all the people for now", "Delay the launch and build something of our own"],
+    "ch-hir-method": ["Write a scorecard and hold the same interview for everyone", "Bring in a search firm to run it", "Keep the process, and add a work test and real references"],
+    "ch-hir-product": ["Ben, if his numbers check out", "Ana, for her experience with scale", "Neither yet: give both the same piece of real work"],
+    "ch-hir-marketing": ["Fix the job first, then look for the person", "Hire quickly and settle the mandate together", "Promote somebody from inside for a year"],
+    "ch-hir-operations": ["Carla, with clear limits on both sides", "Dev, because he fits this founder", "Let the founder work with both on a real problem first"],
+    "ch-hir-project": ["Tom, because his plan is honest", "Priya, with her plan checked by somebody else", "Test both plans against similar projects before I choose"],
+    "ch-fin-statements": ["No bonus until the cash question is answered", "Pay the bonus, and fix the measures next year", "Pay part of it now, and the rest when the cash comes in"],
+    "ch-fin-cash": ["Collect what customers owe and free the stock first", "Accept the CFO's plan for the suppliers", "Go to the bank and ask for a new limit"],
+    "ch-fin-unit": ["Don't launch it", "Test it with a few hundred customers first", "Launch with a limit on the number of kits"],
+    "ch-fin-invest": ["Fund the platform in steps, and stop the old project", "Fund both, with stricter dates", "Fund neither until the old one is explained"],
+    "ch-exe-okrs": ["Cut to three or four priorities and stop the rest", "Keep the twelve, and give each one a single owner", "Fix the claims launch first, and the strategy later"],
+    "ch-exe-boardpaper": ["Send the plant paper back for two pages and a recommendation", "Present it now, and change the format next time", "Start with product safety on every agenda"],
+    "ch-exe-negotiate": ["Start testing a second supplier now, then talk", "Offer the exclusive deal for a lower increase", "Accept 18% for one year and prepare to leave"],
+    "ch-exe-change": ["One team, built by leaders from both sides", "Keep two teams, with one shared customer list first", "Move everybody to the stronger way of working at once"],
+    "ch-exe-crisiscomms": ["Say within the hour what we know and what we don't", "Wait until the CEO lands at nine", "Say nothing until the engineers report on Monday"],
+}

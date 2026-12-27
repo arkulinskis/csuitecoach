@@ -11,7 +11,7 @@ Privacy: get_review shows the member's first name only, never an email. Links ca
 link reads "no longer active". The team plan rule holds: managers see answers only when a member sends them a link.
 
 Table reviews: attempt -> attempts, owner -> users, challenge, token, created, reviewer, points, score, comment,
-reviewed, revoked, is_demo.
+reviewed, revoked, may_show (the reviewer allowed their name and comment on the member's skill record), is_demo.
 """
 import secrets as _secrets
 
@@ -123,7 +123,7 @@ def get_review(token):
 
 
 @anvil.server.callable
-def submit_review(token, reviewer, points, comment=None):
+def submit_review(token, reviewer, points, comment=None, may_show=False):
     """Public: the reviewer's verdict, once per link. Returns the model answer so the reviewer can compare."""
     from . import Learning as L
     if C.rate_limited("review_submit", 20, 3600):
@@ -132,17 +132,19 @@ def submit_review(token, reviewer, points, comment=None):
     if len(reviewer) < 2:
         return C.fail("Add your name, so they know whose opinion it is.")
     comment = C.text(comment, COMMENT_MAX, multiline=True)
-    ch = None
-    with tables.Transaction():
-        r = _find(token)
-        if r is None or r["revoked"] or r["attempt"] is None:
-            return C.fail("This link is no longer active.")
-        if r["reviewed"] is not None:
-            return C.fail("This link has already been used.")
-        ch = K.CHALLENGES.get(r["challenge"] or "")
-        if ch is None:
-            return C.fail("This link is no longer active.")
-        clean, score = L.score_points(points, len(ch["rubric"]))
-        r.update(reviewer=reviewer, points=clean, score=score, comment=comment, reviewed=C.now())
-    model = ch["model"] if ch is not None else ""
-    return C.ok(score=score, model=model, owner=_first_name(r["owner"]))
+    return _keep_review(token, reviewer, points, comment, may_show is True, L.score_points)
+
+
+@tables.in_transaction
+def _keep_review(token, reviewer, points, comment, may_show, score_points):
+    r = _find(token)
+    if r is None or r["revoked"] or r["attempt"] is None:
+        return C.fail("This link is no longer active.")
+    if r["reviewed"] is not None:
+        return C.fail("This link has already been used.")
+    ch = K.CHALLENGES.get(r["challenge"] or "")
+    if ch is None:
+        return C.fail("This link is no longer active.")
+    clean, score = score_points(points, len(ch["rubric"]))
+    r.update(reviewer=reviewer, points=clean, score=score, comment=comment, reviewed=C.now(), may_show=may_show)
+    return C.ok(score=score, model=ch["model"], owner=_first_name(r["owner"]))

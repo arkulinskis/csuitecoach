@@ -244,7 +244,10 @@ def module_open(module_id, user):
 
 
 def challenge_open(ch, user, day):
-    return MODULES[ch["module"]]["n"] == 1 or ch["id"] == call_for(day) or full_access(user)
+    if MODULES[ch["module"]]["n"] == 1 or ch["id"] == call_for(day) or full_access(user):
+        return True
+    from . import Coach
+    return Coach.assigned(user, "challenge", ch["id"])      # a coach with lifetime access gave them this one
 
 
 def locked(what="Full programs"):
@@ -306,7 +309,8 @@ def reveal_challenge(challenge_id, client_day=None):
         return C.fail("Enrol free to take this challenge.")
     if not challenge_open(ch, C.me(), _day(client_day)):
         return locked("This challenge")
-    return C.ok(**challenge_reveal(ch))
+    from . import Experts
+    return C.ok(experts=Experts.comments_for("challenge", ch["id"]), **challenge_reveal(ch))
 
 
 @anvil.server.callable
@@ -378,6 +382,7 @@ def get_case(case_id):
     mods = [{"id": m["id"], "title": m["title"], "track": TRACK_BY_ID[m["track"]]["title"]} for m in MODULES.values() if case_id in m["cases"]]
     ids = [x["id"] for x in CASES]
     i = ids.index(case_id)
-    return C.ok(case=dict(case_brief(c), story=c["story"], lesson=c["lesson"], modules=mods,
+    from . import Experts
+    return C.ok(experts=Experts.comments_for("case", c["id"]), case=dict(case_brief(c), story=c["story"], lesson=c["lesson"], modules=mods,
                           sources=[{"label": s[0], "url": s[1]} for s in c["sources"]],
                           prev=ids[i - 1] if i > 0 else None, next=ids[i + 1] if i + 1 < len(ids) else None))

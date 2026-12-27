@@ -649,13 +649,303 @@ try:
 finally:
     LT.unlocked = real
 
+# ---------------------------------------------------------------------------------- round 2: masking, own cases
+sys.path.insert(0, str(PROJECT / "client_code"))
+MK = importlib.import_module("masking")
+RAW = ("Our customer Brightwater Foods Ltd wants a discount. Anna Berg, who runs sales at Brightwater, told me on Tuesday. Berg met Dr. Kowalski in Toronto. Peter agrees. "
+       "Zoë said no, and Zoë's team is tired. Call +1 514 555 0199 or anna.berg@brightwater.com, see www.brightwater.com/deal. We grew in 2023 2024 2025 to 12 000 000 units.")
+hidden = MK.replace(RAW, MK.suggest(MK.find([RAW])))
+for word in ("Brightwater", "brightwater", "Anna", "Berg", "Kowalski", "Toronto", "Peter", "Zoë", "555", "@", "www"):
+    assert word not in hidden, (word, hidden)
+assert "Tuesday" in hidden and "2023 2024 2025" in hidden and "12 000 000" in hidden and "Person A" in hidden and "Company A" in hidden, hidden
+OC = M["OwnCases"]
+assert all(m in KK.MODULES for k in OC.KINDS.values() for m in k["study"]) and all(len(k["ask"]) == 3 for k in OC.KINDS.values())
+cara, dan = person("cara@example.com", "Cara Lind"), person("dan@example.com", "Dan")
+as_user(cara)
+BODY = {"situation": "Company A wants a lower price and Person A says they will leave.\n\nWe have two weeks.", "decision": "Do we lower the price?", "zzz": "x"}
+bad(call("own_save", None, "Price", "customer", BODY, 0, False), "the tick is needed")
+bad(call("own_save", None, "Price", "customer", {"situation": "short"}, 0, True))
+bad(call("own_save", None, "Price", "customer", dict(BODY, people="ask anna@corp.com"), 0, True), "contact details are refused")
+bad(call("own_save", None, "Price", "customer", dict(BODY, people="call +1 514 555 0199"), 0, True))
+own = ok(call("own_save", None, "Price", "customer", BODY, 0, True))["case"]
+assert own["rev"] == 1 and "zzz" not in own and own["study"] and len(own["ask"]) == 3
+ok(call("own_save", own["id"], "Price 2", "nonsense", BODY, 1, True))
+r = ok(call("own_save", own["id"], "Price 3", "money", dict(BODY, answer="From an old window"), 1, True))
+assert r["copied"] is True and r["case"]["id"] != own["id"] and ok(call("own_get", own["id"]))["case"]["title"] == "Price 2", "both windows are kept"
+assert ok(call("own_mark", own["id"], 1, True))["marks"] == [False, True, False]
+bad(call("own_mark", own["id"], 3, True))
+st = ok(call("hostile_say", "own:" + own["id"], "We keep the price as it is and offer a longer contract instead. " * 2, 0))["state"]
+assert st["own"] and st["question"]
+as_user(dan)
+bad(call("own_get", own["id"])), bad(call("own_delete", own["id"])), bad(call("own_mark", own["id"], 0, True)), bad(call("hostile_open", "own:" + own["id"]))
+assert not ok(call("own_list"))["items"]
+
+# ---------------------------------------------------------------------------------- round 2: memo
+as_user(cara)
+MEMO = {"to": "The board", "sender": "Cara", "day": "2026-12-27", "decision": "Close the shop in Lakeside by 30 June.", "why": "It lost 200,000 dollars in each of the last two years.",
+        "options": [{"name": "Close it", "good": "Stops the loss", "bad": "Eleven people lose their job"}, {"name": "Keep it", "good": "No upheaval", "bad": "Another 200,000 dollars"}, {"x": 1}, "junk"],
+        "risk": "Two of our best people may leave early.", "stop": "We stop if a buyer signs before 1 May.", "ask": "Approve this at the meeting on 14 January."}
+good = ok(call("memo_check", MEMO))["checks"]
+assert all(x["ok"] for x in good), [x for x in good if not x["ok"]]
+r = {x["key"]: x["ok"] for x in ok(call("memo_check", dict(MEMO, decision="We should leverage synergies soon.", options=[{"name": "One"}], stop="If it goes wrong", ask="Please agree", why="a " * 450)))["checks"]}
+assert not any(r[k] for k in ("decision", "options", "against", "number", "stop", "ask", "length", "fuzzy")), r
+bad(call("memo_save", None, "", {}, 0))
+mm = ok(call("memo_save", None, "Lakeside", MEMO, 0))["memo"]
+assert mm["day"] == "2026-12-27" and len(mm["options"]) == 2
+ok(call("memo_save", mm["id"], "Lakeside 2", MEMO, 1))
+r = ok(call("memo_save", mm["id"], "Lakeside 3", MEMO, 1))
+assert r["copied"] and len(ok(call("memo_list"))["items"]) == 2
+import io, zipfile  # noqa: E402,E401
+f = anvil.server.call("memo_file", mm["id"], "docx")["file"]
+z = zipfile.ZipFile(io.BytesIO(f.get_bytes()))
+assert b"Lakeside" in z.read("word/document.xml") and f.name.endswith(".docx")
+import xml.dom.minidom  # noqa: E402
+[xml.dom.minidom.parseString(z.read(n)) for n in z.namelist()]
+assert "WHAT" not in anvil.server.call("memo_file", mm["id"], "txt")["file"].get_bytes().decode("utf-8")
+as_user(dan)
+bad(call("memo_get", mm["id"])), bad(call("memo_delete", mm["id"])), bad(call("memo_file", mm["id"], "txt"))
+
+# ---------------------------------------------------------------------------------- round 2: coach and client
+CO = M["Coach"]
+eve = person("eve@example.com", "Eve")
+as_user(dan)
+assert ok(call("coach_home"))["started"] is False
+bad(call("coach_invite", "C.L.")), ok(call("coach_start", "Dan Coach", "Quiet Rooms")), bad(call("coach_invite", "x"))
+inv = ok(call("coach_invite", "C.L."))["client"]
+LT.unlocked = lambda user, was_free=False: False
+r = call("coach_invite", "Second")
+assert r["ok"] is False and r["locked"] == "lifetime", "one client is free"
+r = call("coach_assign", inv["id"], "hostile", "breach")
+assert r["ok"] is False
+LT.unlocked = real
+bad(call("coaching_join", inv["token"]), "not your own invitation")
+as_user(None)
+r = ok(call("coaching_invite", inv["token"]))
+assert r["coach"] == {"name": "Dan Coach", "practice": "Quiet Rooms"} and "email" not in json.dumps(r) and not ok(call("coaching_invite", "x" * 20))["found"]
+as_user(cara)
+link = ok(call("coaching_join", inv["token"]))["id"]
+as_user(eve)
+bad(call("coaching_join", inv["token"]), "one invitation, one client")
+assert not ok(call("coaching_invite", inv["token"]))["found"]
+for args in (("coach_client", link), ("coach_notes", link, "x", 0), ("coach_assign", link, "own", None, "A title", "A question that is long enough", None), ("coach_end", link), ("coaching_leave", link), ("coaching_file", link)):
+    bad(call(*args), args)
+as_user(dan)
+bad(call("coach_assign", link, "challenge", "ch-core-NOPE")), bad(call("coach_assign", link, "own", None, "Hi", "short")), bad(call("coach_assign", link, "zzz"))
+own_task = ok(call("coach_assign", link, "own", None, "Your week", "What did you put off this week, and why?", (now + dt.timedelta(days=5)).date().isoformat()))["task"]
+ch_task = ok(call("coach_assign", link, "challenge", "ch-core-board"))["task"]
+bad(call("coach_reply", own_task["id"], "Nice"), "nothing is released yet")
+as_user(cara)
+bad(call("coaching_release", own_task["id"], True), "nothing written yet")
+ok(call("coaching_draft", own_task["id"], "I put off the talk with Person A because I like them."))
+bad(call("coaching_draft", ch_task["id"], "x"))
+as_user(dan)
+t = next(x for x in ok(call("coach_client", link))["tasks"] if x["id"] == own_task["id"])
+assert t["answer"] is None and "draft" not in t and "put off the talk" not in json.dumps(ok(call("coach_client", link))), "the coach sees nothing before the release"
+assert cara["email"] not in json.dumps([call("coach_client", link), call("coach_home")])
+as_user(cara)
+ok(call("coaching_release", own_task["id"], True))
+ok(call("own_share", own["id"], link)), bad(call("own_share", own["id"], "zzz"))
+as_user(dan)
+r = ok(call("coach_client", link))
+assert "put off the talk" in json.dumps(r) and r["shared"][0]["id"] == own["id"]
+ok(call("coach_reply", own_task["id"], "What would the talk cost you?"))
+n1 = ok(call("coach_notes", link, "First window", 0))
+r = ok(call("coach_notes", link, "Second window", 0))
+assert r["merged"] and "First window" in r["notes"] and "Second window" in r["notes"], "no note is lost"
+as_user(cara)
+everything = json.dumps([call("coaching_home"), call("coaching_task", own_task["id"]), call("coaching_invite", inv["token"])])
+assert "First window" not in everything and "C.L." not in everything, "a client never reads the coach's notes or label"
+ok(call("coaching_release", own_task["id"], False))
+as_user(dan)
+assert "put off the talk" not in json.dumps(ok(call("coach_client", link))), "taken back"
+as_user(cara)
+ok(call("coaching_release", own_task["id"], True))
+LT.unlocked = lambda user, was_free=False: user == dan
+ok(call("get_challenge", "ch-core-board"), "a case from a coach with lifetime access opens")
+LT.unlocked = lambda user, was_free=False: False
+if KK.call_for(now.date()) != "ch-core-board":
+    bad(call("get_challenge", "ch-core-board"))
+LT.unlocked = real
+ok(call("coaching_leave", link))
+assert "put off the talk" in json.dumps(ok(call("coaching_home"))) and b"put off the talk" in anvil.server.call("coaching_file", link)["file"].get_bytes(), "the client keeps the answers"
+as_user(dan)
+r = ok(call("coach_client", link))
+assert "put off the talk" not in json.dumps(r) and not r["shared"] and r["notes"], "gone for the coach, who keeps only their own notes"
+bad(call("coach_assign", link, "challenge", "ch-core-board")), bad(call("coach_reply", own_task["id"], "x"))
+# invoices: whole cents
+assert [CO.scaled(x, 2, 10 ** 8) for x in ("1,234.50", "12,5", "0.005", "", "-1", "1e9", "9" * 40, "NaN", None, "1000000.01")] == [123450, 1250, 1, None, None, None, None, None, None, None]
+p, l, t, sub, total = CO.add_up([{"text": "Session", "qty": "1.5", "price": "199.99"}, {"text": "Prep", "qty": "", "price": "80"}, {}], [{"name": "GST", "rate": "5"}, {"name": "QST", "rate": "9.975 %"}])
+assert p is None and [x["cents"] for x in l] == [29999, 8000] and [x["cents"] for x in t] == [1900, 3790] and (sub, total) == (37999, 43689), (p, l, t, sub, total)
+assert CO.add_up([{"text": "a", "price": "1000000.01"}], [])[0] and CO.add_up([{"text": "a", "qty": "999.01", "price": "1"}], [])[0] and CO.add_up([{"text": "a", "price": "1"}], [{"name": "T", "rate": "50.001"}])[0] and CO.add_up("junk", None)[0]
+today_s = now.date().isoformat()
+bad(call("coach_invoice_new", link, "Cara", [{"text": "Session", "price": "100"}], [], "CAD", today_s), "own details first")
+ok(call("coach_details", {"business": "Quiet Rooms", "prefix": "QR-", "tax_ids": "GST 123"}, 7)), ok(call("coach_details", {"business": "Quiet Rooms", "prefix": "QR-"}, 3))
+i1 = ok(call("coach_invoice_new", link, "Cara Lind\n1 Main Street", [{"text": "Session", "price": "100"}], [], "cad", today_s))["invoice"]
+i2 = ok(call("coach_invoice_new", None, "Somebody", [{"text": "Session", "price": "100"}], [], "CAD", today_s))["invoice"]
+assert (i1["number"], i2["number"], i1["total"]) == ("QR-0007", "QR-0008", "100.00"), (i1, i2)
+bad(call("coach_invoice_new", link, "Cara", [{"text": "Session", "price": "100"}], [], "CAD", "9999-12-31")), bad(call("coach_invoice_new", link, "Cara", [], [], "C$", today_s))
+assert ok(call("coach_invoice_void", i1["id"]))["invoice"]["void"] is True
+as_user(eve)
+bad(call("coach_invoice", i1["id"])), bad(call("coach_invoice_void", i2["id"])), bad(call("coach_invoices"))
+
+# ---------------------------------------------------------------------------------- round 2: Monday decision
+MO = M["Monday"]
+assert set(MO.CHOICES) == set(KK.CALL_ROTATION) and all(len(v) == 3 and all(5 < len(x) < 110 for x in v) for v in MO.CHOICES.values()), set(MO.CHOICES) ^ set(KK.CALL_ROTATION)
+cid = KK.call_for(now.date())
+crowd = [person("m%d@example.com" % i, "M%d" % i) for i in range(10)]
+as_user(crowd[0])
+assert ok(call("monday_choice", cid))["options"] is None
+bad(call("monday_choose", cid, 0), "an answer comes first")
+for i, u in enumerate(crowd):
+    as_user(u)
+    ok(call("submit_challenge", cid, LONG, [True]))
+    bad(call("monday_choose", cid, 3)), bad(call("monday_choose", cid, None))
+    r = ok(call("monday_choose", cid, i % 2))
+    ok(call("monday_choose", cid, i % 2))
+    assert (r["tally"]["counts"] is None) == (i < 9) and r["tally"]["n"] == i + 1, r
+assert r["tally"]["counts"] == [5, 5, 0]
+crowd[0]["is_demo"] = True
+assert MO.tally(cid)["n"] == 9, "sample accounts never count"
+assert ok(call("monday_optin", True))["optin"] is True and ok(call("monday_preview"))["letter"]["subject"]
+f = anvil.server.call("monday_calendar")["file"].get_bytes().decode()
+assert "RRULE:FREQ=WEEKLY" in f and all(len(x.encode()) <= 75 for x in f.split("\r\n"))
+assert denied("admin_monday")
+as_user(admin)
+assert ok(call("admin_monday"))["optin"] == 1
+
+# ---------------------------------------------------------------------------------- round 2: peer groups
+CI = M["Circles"]
+as_user(cara)
+bad(call("circle_create", "Peers", "Cara", "Nowhere", "", True)), bad(call("circle_create", "Peers", "Cara", "Education", "", False)), bad(call("circle_create", "Peers", "c@x.com", "Education", "", True))
+g = ok(call("circle_create", "Peers", "Cara", "Education", "I run a school.", True))["id"]
+gt = ok(call("circle_get", g))["token"]
+as_user(None)
+r = ok(call("circle_invite", gt))
+assert r["taken"] == ["Education"] and r["left"] == 4 and "Cara" not in json.dumps(r)
+as_user(dan)
+bad(call("circle_get", g)), bad(call("circle_say", g, "take", LONG)), bad(call("circle_join", gt, "Dan", "Education", "", True), "one of each industry")
+ok(call("circle_join", gt, "Dan", "Consulting and law", "", True))
+bad(call("circle_say", g, "comment", "Hello all"), "your own take first"), bad(call("circle_put_out", g, "x")), bad(call("circle_new_link", g))
+as_user(cara)
+ok(call("circle_say", g, "take", LONG)), bad(call("circle_say", g, "take", LONG)), ok(call("circle_say", g, "comment", "What do you think?"))
+as_user(dan)
+r = ok(call("circle_get", g))
+assert not r["takes"] and not r["comments"] and r["waiting"] == 1 and LONG not in json.dumps(r), "nothing before your own take"
+ok(call("circle_say", g, "take", "I would ask the customers first. " * 4))
+r = ok(call("circle_get", g))
+assert len(r["takes"]) == 1 and "cara@" not in json.dumps(r)
+post = r["takes"][0]["id"]
+bad(call("circle_unsay", post)), bad(call("circle_report", post, "because")), ok(call("circle_report", post, "Unkind or insulting")), ok(call("circle_report", post, "Unkind or insulting"))
+assert denied("admin_circles") and denied("admin_circle_report", "x", "hide")
+as_user(eve)
+bad(call("circle_report", post, "Unkind or insulting"), "strangers can't report into a group")
+as_user(admin)
+rep = ok(call("admin_circles"))["items"]
+assert len(rep) == 1 and rep[0]["status"] == "open" and call("admin_overview")["reports_open"] == 1
+bad(call("admin_circle_report", rep[0]["id"], "zzz")), ok(call("admin_circle_report", rep[0]["id"], "hide"))
+as_user(dan)
+assert ok(call("circle_get", g))["takes"][0]["hidden"] and LONG not in json.dumps(ok(call("circle_get", g)))
+as_user(cara)
+ok(call("circle_leave", g)), bad(call("circle_get", g))
+as_user(dan)
+r = ok(call("circle_get", g))
+assert not r["takes"] and not r["comments"] and r["owner"] is True and len(r["members"]) == 1, "leaving takes everything along"
+as_user(admin)
+assert ok(call("admin_circles"))["items"][0]["text"] == LONG, "a report keeps its copy"
+for i, u in enumerate(crowd[:5]):
+    as_user(u)
+    if not i:
+        bad(call("circle_wish", "M0", "Education", "", True, False), "read what is shown first")
+    r = ok(call("circle_wish", "M%d" % i, CI.INDUSTRIES[1 if i == 4 else i], "", True, True))
+    assert r["matched"] is False
+as_user(crowd[5])
+assert ok(call("circle_wish", "M5", CI.INDUSTRIES[9], "", True, True))["matched"] is True
+r = ok(call("circle_get", ok(call("circle_home"))["items"][0]["id"]))
+assert len(r["members"]) == 5 and len(set(m["industry"] for m in r["members"])) == 5 and r["token"] is None and not r["owner"]
+as_user(crowd[4])
+assert ok(call("circle_home"))["wish"] and not ok(call("circle_home"))["items"]
+
+# ---------------------------------------------------------------------------------- round 2: skill record, reviewer, 90 days
+as_user(cara)
+ok(call("submit_challenge", "ch-core-decide", LONG, [True, True]))
+att = ok(call("get_challenge", "ch-core-decide"))["attempts"][0]["id"]
+lk1, lk2 = ok(call("create_review_link", att))["token"], ok(call("create_review_link", att))["token"]
+as_user(None)
+ok(call("submit_review", lk1, "Quiet Quentin", [True], "Not for others")), ok(call("submit_review", lk2, "Open Olga", [True], "Good and short", True))
+as_user(cara)
+r = ok(call("my_record"))
+assert r["open"] is False and r["token"] is None and r["record"]["others"] == 1 and [n["by"] for n in r["record"]["notes"]] == ["Open Olga"]
+tok = ok(call("record_set", True))["token"]
+as_user(None)
+r = ok(call("get_record", tok))
+assert r["found"] and "Quentin" not in json.dumps(r) and "Not for others" not in json.dumps(r) and LONG not in json.dumps(r) and "@" not in json.dumps(r)
+as_user(cara)
+ok(call("record_set", None, {"notes": False}))
+as_user(None)
+assert not ok(call("get_record", tok))["record"]["notes"]
+as_user(cara)
+tok2 = ok(call("record_set", None, None, True))["token"]
+as_user(None)
+assert ok(call("get_record", tok))["found"] is False and ok(call("get_record", tok2))["found"] is True
+as_user(cara)
+ok(call("record_set", False))
+as_user(None)
+assert ok(call("get_record", tok2)) == {"ok": True, "found": False}
+as_user(person("noname@example.com"))
+bad(call("record_set", True), "a name comes first")
+
+assert denied("admin_experts") and denied("admin_brief") and denied("admin_expert_save", None, "Real Person", "CEO", "https://x.org", True, today_s, True)
+as_user(admin)
+assert not ok(call("admin_experts"))["items"], "no invented reviewer, ever"
+case_id = KK.CASES[0]["id"]
+bad(call("admin_expert_save", None, "Test Person", "CEO", "http://x.org", True, today_s, True)), bad(call("admin_expert_save", None, "Test Person", "CEO", "https://x.org", True, "", True))
+bad(call("admin_expert_save", None, "Test Person", "CEO", "https://x.org", False, today_s, True), "never shown before they agreed")
+x = ok(call("admin_expert_save", None, "Test Person", "CEO", "https://x.org", False, "", False))["item"]
+ok(call("admin_expert_comment", x["id"], None, "case:" + case_id, "This is what I would have done differently.", today_s, True))
+ok(call("admin_expert_comment", x["id"], None, "challenge:ch-core-decide", "This is what I would have done differently.", today_s, True)), bad(call("admin_expert_comment", x["id"], None, "case:zzz", LONG, today_s, True))
+as_user(None)
+assert ok(call("get_case", case_id))["experts"] == [] and ok(call("reveal_challenge", "ch-core-decide"))["experts"] == []
+as_user(admin)
+ok(call("admin_expert_save", x["id"], "Test Person", "CEO", "https://x.org", True, today_s, True))
+as_user(None)
+assert ok(call("get_case", case_id))["experts"][0]["name"] == "Test Person" and len(ok(call("reveal_challenge", "ch-core-decide"))["experts"]) == 1
+assert "Test Person" not in json.dumps(ok(call("get_challenge_preview", "ch-core-decide"))), "a comment never comes before the answer"
+as_user(admin)
+ok(call("admin_expert_delete", x["id"]))
+assert not ok(call("get_case", case_id))["experts"] and not list(T.expert_comments.search())
+assert anvil.server.call("admin_brief", True)["file"].name.endswith(".docx") and ok(call("admin_brief"))["brief"]["asks"]
+
+TR, N9 = M["Transition"], M["content_ninety"]
+assert set(N9.ROLES) == set(TR.ROLE_KEYS)
+for role in N9.ROLES:
+    ids = [i[0] for part in N9.lists_for(role).values() for i in part]
+    assert len(ids) == len(set(ids)) and all(1 <= i[1] <= 13 for part in N9.lists_for(role).values() for i in part), role
+as_user(cara)
+bad(call("transition_item", "m-boss", True))
+ok(call("start_transition", "cfo", TR.SITUATION_KEYS[0], TR.ORIGIN_KEYS[0], today_s))
+ok(call("transition_item", "n-cfo-weeks", None, "4.2 months")), ok(call("transition_item", "n-cfo-weeks", True)), bad(call("transition_item", "n-ceo-cash", True))
+r = ok(call("get_transition_plan", "cfo", TR.SITUATION_KEYS[0], TR.ORIGIN_KEYS[0]))
+item = next(i for part in r["lists"] for i in part["items"] if i["id"] == "n-cfo-weeks")
+assert item["done"] is True and item["note"] == "4.2 months"
+assert "4.2 months" not in json.dumps(ok(call("get_transition_plan", "ceo", TR.SITUATION_KEYS[0], TR.ORIGIN_KEYS[0])))
+assert b"BEGIN:VEVENT" in anvil.server.call("transition_calendar")["file"].get_bytes()
+as_user(None)
+assert "4.2 months" not in json.dumps(ok(call("get_transition_plan", "cfo", TR.SITUATION_KEYS[0], TR.ORIGIN_KEYS[0])))
+as_user(cara)
+ok(call("own_delete", own["id"]))
+assert not list(T.hostile_runs.search(user=cara, decision="own:" + own["id"])), "deleted means gone"
+as_user(None)
+for name in ("own_list", "memo_list", "coach_home", "coaching_home", "circle_home", "my_record", "monday_choice", "transition_item"):
+    assert denied(name, "x") if name in ("monday_choice", "transition_item") else denied(name), name
+
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_invite", "get_boardroom_call", "get_challenge_preview",
           "reveal_challenge", "get_review", "submit_review", "get_transition_options", "get_transition_plan", "lifetime_status", "lifetime_confirm",
           "boardroom_list", "boardroom_example", "boardroom_open", "boardroom_write", "boardroom_rate",
-          "hostile_list", "hostile_open", "hostile_say", "numbers_list", "numbers_open", "numbers_check"}
+          "hostile_list", "hostile_open", "hostile_say", "numbers_list", "numbers_open", "numbers_check",
+          "coaching_invite", "circle_invite", "get_record"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
