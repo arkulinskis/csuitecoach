@@ -322,6 +322,7 @@ def boardroom_rate(scenario_id, ticks, rounds=None, client_day=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def boardroom_again(scenario_id):
     """Start a fresh run. A finished run stays in the history; an unfinished one is dropped."""
     me = C.require_user()
@@ -340,6 +341,7 @@ def boardroom_again(scenario_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def boardroom_keep(scenario_id, rounds):
     """After signing up: keep the rounds a visitor played in this browser. Never replaces a run the member already has."""
     me = C.require_user()

@@ -64,6 +64,7 @@ def calibration(user):
 
 # ------------------------------------------------------------------------------------------- the member
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def create_review_link(attempt_id):
     me = C.require_user()
     att = C.row_by_id(app_tables.attempts, attempt_id)

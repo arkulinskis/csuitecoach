@@ -98,6 +98,7 @@ def get_exam(track_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def lock_exam_answer(exam_id, answer):
     """Part II: save the capstone answer on the server first, then send the model answer and rubric. A locked answer
     can't be changed (submit_exam scores the saved one), so seeing the examiners' notes can't improve it."""
@@ -121,6 +122,7 @@ def lock_exam_answer(exam_id, answer):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def submit_exam(exam_id, ratings, answer, points, honour, client_day=None):
     """Scores the paper. The capstone answer is the one saved by lock_exam_answer; `answer` is ignored (kept so older
     pages still call this the same way)."""

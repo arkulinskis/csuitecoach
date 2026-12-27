@@ -10,6 +10,7 @@ import datetime as dt
 
 import anvil.server
 from anvil.tables import app_tables
+import anvil.tables as tables
 
 from . import common as C
 from . import Curriculum as K
@@ -142,6 +143,7 @@ def get_transition_plan(role, situation, origin):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def start_transition(role, situation, origin, start, client_day=None):
     """Save the member's plan (one per member: starting again replaces the old one and clears its ticks)."""
     me = C.require_user()
@@ -164,6 +166,7 @@ def start_transition(role, situation, origin, start, client_day=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def tick_step(step_id, done, client_day=None):
     me = C.require_user()
     row = _mine(me)

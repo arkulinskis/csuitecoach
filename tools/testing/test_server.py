@@ -586,12 +586,76 @@ try:
 finally:
     LT.unlocked = real
 
+# ---------------------------------------------------------------------------------- round 2: the statements and the hostile director
+NU, HO = M["Numbers"], M["Hostile"]
+for x in NU.DRILLS:
+    v = NU.table(x)
+    n_years = len(x["periods"])
+    assert all(len(col) == n_years for col in v.values()), x["id"]
+    assert [v["pbt"][i] - v["tax"][i] for i in range(n_years)] == v["net"], x["id"]
+    assert v["rev"][0] - v["cogs"][0] == v["gp"][0], x["id"]
+    fired = sorted(s[0] for s in NU.signals(x))
+    assert fired == sorted([x["signal"]] + x["also"]), (x["id"], "the figures show", fired, "the text says", x["signal"], x["also"])
+    assert set(x["key"]) <= set(r[0] for r in x["rows"] + x["below"]) and x["study"] in KK.MODULES, x["id"]
+    assert not {"worry", "signal", "key", "sums"} & set(NU.sheet(x)), "the answer is in the sheet before the visitor wrote one"
+assert sum(1 for x in NU.DRILLS if x["free"]) == 4 and len(NU.DRILLS) == 12
+SLOTS = {"who", "when", "cost", "wrong", "reject", "stop", "know", "people", "dissent", "plain"}
+for x in HO.DECISIONS:
+    assert set(x["replies"]) == SLOTS and x["study"] in KK.MODULES, x["id"]
+    for rule in HO.RULES:
+        assert HO.answered(rule[0], x["replies"][rule[1]], "zzz")[0], ("the ready reply doesn't answer its own question", x["id"], rule[0])
+        assert rule[2] != "missing" or rule[3].search(x["model"]), ("the model leaves out", x["id"], rule[0])
+VAGUE = "We will close the plant as soon as possible and the volume will be moved to the other site. Everyone agrees with this plan and nothing will be lost."
+q = HO.play([VAGUE])
+assert len(q) == 1 and q[0]["phrase"].lower() in VAGUE.lower() and q[0]["phrase"] in q[0]["question"]
+q = HO.play([VAGUE, "I am sure the plant people can take care of it."])
+assert q[1]["press"] is True and q[0]["held"] is False, "a dodge is asked once more"
+q = HO.play([VAGUE, "I am sure the plant people can take care of it.", "Honestly it is a good plan for everybody here.", "Because it is a good plan for all."])
+assert len(q) == 3 and q[2]["key"] != q[1]["key"], "never a third time"
+as_user(None)
+assert [i["locked"] for i in ok(call("hostile_list"))["items"]].count(None) == 1
+r = ok(call("hostile_open", "plant"))["state"]
+assert "model" not in r and "replies" not in r and not r["turns"]
+bad(call("hostile_say", "plant", "too short", 0)), bad(call("hostile_say", "price", VAGUE, 0)), bad(call("hostile_say", "plant", VAGUE, "x")), bad(call("hostile_say", ["plant"], VAGUE, 0))
+r = ok(call("hostile_say", "plant", VAGUE, 0, []))
+assert r["texts"] == [VAGUE] and r["state"]["question"]["n"] == 1 and "held" not in r["state"]
+r = ok(call("hostile_say", "plant", "The plant manager does it by 12 March and reports to me.", 1, r["texts"]))
+guest = r["texts"]
+assert len(guest) == 2 and r["state"]["question"]["n"] == 2 and "held" not in r["state"]["turns"][0], "no verdict before the end"
+as_user(ana)
+assert ok(call("hostile_keep", "plant", guest))["saved"] is True and ok(call("hostile_keep", "plant", guest))["saved"] is False
+assert ok(call("hostile_open", "plant"))["state"]["question"]["n"] == 2
+r = ok(call("hostile_say", "plant", LONG, 0))
+assert r["behind"] is True and r["state"]["first"] == VAGUE, "a second window never overwrites what was sent"
+ok(call("hostile_say", "plant", "It costs 12 million once and saves 4 million a year.", 2))
+r = ok(call("hostile_say", "plant", "Our sales director is against it and says one customer will leave.", 3))["state"]
+assert r["done"] and r["model"] and all(t["model"] and t["why"] for t in r["turns"]) and 0 <= r["held"] <= 3
+ok(call("hostile_again", "plant"))
+as_user(bob)
+assert ok(call("hostile_open", "plant"))["state"]["first"] == "", "nobody sees somebody else's defence"
+r = ok(call("numbers_open", "growth"))
+bad(call("numbers_check", "growth", "short", [])), bad(call("numbers_check", {"a": 1}, LONG, [])), bad(call("numbers_open", "nope"))
+r = ok(call("numbers_check", "growth", "Customers owe far more than before and the cash is gone.", ["rec", "ocf", "rev", "net", "zzz", 7]))
+assert r["answer"]["hit"] and r["run"]
+ok(call("numbers_rate", r["run"], "saw")), bad(call("numbers_rate", r["run"], "great")), bad(call("numbers_rate", 10 ** 9, "saw"))
+as_user(ana)
+bad(call("numbers_rate", r["run"], "saw"))
+LT.unlocked = lambda user, was_free=False: False
+try:
+    for args in (("hostile_open", "breach"), ("hostile_say", "breach", LONG, 0), ("hostile_again", "breach"), ("numbers_open", "cover"), ("numbers_check", "cover", LONG, [])):
+        r = call(*args)
+        assert r["ok"] is False and r["locked"] == "lifetime", (args, r)
+    ok(call("hostile_open", "price")), ok(call("numbers_open", "calm"))
+finally:
+    LT.unlocked = real
+
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_invite", "get_boardroom_call", "get_challenge_preview",
           "reveal_challenge", "get_review", "submit_review", "get_transition_options", "get_transition_plan", "lifetime_status", "lifetime_confirm",
-          "boardroom_list", "boardroom_example", "boardroom_open", "boardroom_write", "boardroom_rate"}
+          "boardroom_list", "boardroom_example", "boardroom_open", "boardroom_write", "boardroom_rate",
+          "hostile_list", "hostile_open", "hostile_say", "numbers_list", "numbers_open", "numbers_check"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

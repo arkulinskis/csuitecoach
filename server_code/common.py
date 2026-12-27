@@ -11,7 +11,7 @@ import re
 
 import anvil.server
 import anvil.users
-from anvil.tables import app_tables
+from anvil.tables import TransactionConflict, app_tables
 
 
 def now():
@@ -92,8 +92,40 @@ def row_by_id(table, row_id):
         return None
     try:
         return table.get_by_id(row_id)
+    except TransactionConflict:
+        raise          # two saves at once: Anvil runs the function again; hiding it would lose one of them
     except Exception:
         return None
+
+
+def whole(value, low, high, default):
+    """A whole number from the browser, kept between low and high; anything else becomes the default."""
+    try:
+        n = int(value)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return max(low, min(high, n))
+
+
+def day(value, low, high):
+    """A date from the browser ('2026-12-27') between two dates, or None."""
+    try:
+        d = dt.date.fromisoformat(str(value or "")[:10])
+    except ValueError:
+        return None
+    return d if low <= d <= high else None
+
+
+def fields(value, limits):
+    """The known text fields of a form, cleaned and cut: limits = {name: length}. Anything else is dropped."""
+    value = value if isinstance(value, dict) else {}
+    return {k: text(value.get(k), n, multiline=n > 200) for k, n in limits.items()}
+
+
+def first_name(user):
+    """The first word of the name the person typed, or "A member". Never made from an email address."""
+    typed = (user["display_name"] or "").strip() if user is not None else ""
+    return typed.split(" ")[0] if typed else NAMELESS
 
 
 def rate_limited(key, limit, seconds):

@@ -1,0 +1,190 @@
+"""Read the numbers (2026-12-27): twelve invented income statements and the one thing in each that should worry you.
+
+Content only; the sums and the signals are in Numbers.py. Every company here is INVENTED. Only the plain figures are written
+down: every subtotal is a formula that Numbers.py works out, so a statement always adds up. `signal` names the one detector that must
+fire on the figures (`also` = others that fire for the same reason), and the server tests run ALL detectors on every statement:
+a worry that the numbers don't show, or a second worry that isn't mentioned, fails the test.
+
+Drill: id, title, company, what (one line), unit, periods (oldest first), rows, below (figures under the statement), signal, also,
+key (rows that show it), seen (what most people look at first), worry, ask (the question to put to the finance chief), innocent (what
+would make it harmless), study (module id), free.
+Row: (key, label, [figures] or "=formula"). Costs are written as positive figures and subtracted by the formulas.
+"""
+
+DRILLS: list = [
+    {
+        "id": "growth", "title": "A record year", "company": "Pellworth Outdoor", "what": "Sells tents and jackets to shops", "unit": "thousand dollars", "free": True,
+        "periods": ["2023", "2024", "2025"], "study": "fin-cash",
+        "rows": [("rev", "Revenue", [42000, 48300, 56900]), ("cogs", "Cost of goods sold", [25200, 29000, 34100]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [7100, 8000, 9300]), ("admin", "Administration", [4900, 5500, 6300]), ("op", "Operating profit", "=gp-sell-admin"),
+                 ("int", "Interest", [400, 450, 600]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [1100, 1340, 1650]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [5200, 7400, 14800]), ("inv", "Goods in stock at year end", [6300, 7200, 8500]), ("ocf", "Cash from operations", [3500, 2700, -1900])],
+        "signal": "receivables", "also": ["cash"], "key": ["rec", "ocf"],
+        "seen": "Revenue is up, margins hold and profit is the best of the three years.",
+        "worry": "The sales are on paper. Customers owe far more than before, measured in days of sales, and the business used up cash in its best year of the three. Either they are paying "
+                 "late, or goods were pushed out with long payment terms to make the year.",
+        "ask": "Which ten customers owe us the most, how old is each bill, and what did we promise them in December?",
+        "innocent": "One very large customer who paid in the first week of January. Ask to see the payment.",
+    },
+    {
+        "id": "margin", "title": "Growing nicely", "company": "Corriedale Kitchens", "what": "Builds fitted kitchens", "unit": "thousand dollars", "free": True,
+        "periods": ["2023", "2024", "2025"], "study": "cmo-pricing",
+        "rows": [("rev", "Revenue", [30000, 35400, 42100]), ("cogs", "Cost of goods sold", [18000, 22300, 28200]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [4800, 5400, 5900]), ("admin", "Administration", [4200, 4700, 5100]), ("op", "Operating profit", "=gp-sell-admin"),
+                 ("int", "Interest", [300, 300, 300]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [680, 680, 650]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [3300, 3900, 4700]), ("inv", "Goods in stock at year end", [2700, 3200, 4000]), ("ocf", "Cash from operations", [2400, 2500, 2300])],
+        "signal": "margin", "also": [], "key": ["cogs", "gp"],
+        "seen": "Sales grew by 40% in two years and profit is steady.",
+        "worry": "Twelve million more in sales, and no more profit. The company keeps less of every dollar each year, so the growth is being bought with discounts or eaten by costs. "
+                 "Savings in the office have hidden it so far, and they run out.",
+        "ask": "Show me the margin on the twenty largest orders of this year next to the twenty largest of 2023. Who approved the discounts?",
+        "innocent": "A deliberate move into a cheaper range with a plan that says so, and a floor under the margin.",
+    },
+    {
+        "id": "oneoff", "title": "Back in profit", "company": "Harrowgate Printing", "what": "Prints packaging and catalogues", "unit": "thousand dollars", "free": True,
+        "periods": ["2023", "2024", "2025"], "study": "fin-statements",
+        "rows": [("rev", "Revenue", [61000, 59400, 57800]), ("cogs", "Cost of goods sold", [44500, 43700, 42900]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [5900, 5700, 5500]), ("admin", "Administration", [9300, 9200, 9100]), ("other", "Other income", [100, 100, 6400]),
+                 ("op", "Operating profit", "=gp-sell-admin+other"),
+                 ("int", "Interest", [420, 430, 430]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [250, 120, 1300]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [7600, 7400, 7200]), ("inv", "Goods in stock at year end", [4800, 4700, 4600]), ("ocf", "Cash from operations", [3100, 2600, 2700])],
+        "signal": "oneoff", "also": [], "key": ["other"],
+        "seen": "Profit jumped to nearly five million after two weak years.",
+        "worry": "Almost all of the profit comes from one line called other income. Take it away and the business made a small loss, on sales that fall every year. "
+                 "Something was sold, probably a building, and it can only be sold once.",
+        "ask": "What is in other income, was it a sale, and what do we pay now to use what we sold?",
+        "innocent": "A sale that was planned, with the cash already used to pay off debt or replace old machines.",
+    },
+    {
+        "id": "calm", "title": "Profit has halved", "company": "Linden Vale Dairies", "what": "Makes yoghurt and butter", "unit": "thousand dollars", "free": True,
+        "periods": ["2023", "2024", "2025"], "study": "fin-statements",
+        "rows": [("rev", "Revenue", [74000, 77700, 81600]), ("cogs", "Cost of goods sold", [48800, 51200, 53700]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [9600, 10000, 10500]), ("admin", "Administration", [8200, 8600, 9000]), ("oneoff", "Cost of closing one depot", [0, 0, 4100]),
+                 ("op", "Operating profit", "=gp-sell-admin-oneoff"),
+                 ("int", "Interest", [700, 700, 650]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [1700, 1800, 900]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [8100, 8500, 8900]), ("inv", "Goods in stock at year end", [4000, 4200, 4400]), ("ocf", "Cash from operations", [7300, 7700, 7900])],
+        "signal": "calm", "also": [], "key": ["oneoff"],
+        "seen": "Net profit fell by about half in a year.",
+        "worry": "Very little, and that is the point. The whole drop is the cost of closing one depot. Without it, operating profit grew again, the margin held, customers pay on time and "
+                 "cash is at a record. A director who panics here has read one line.",
+        "ask": "Is the closing finished, or will there be another one-time cost next year? And what do we save from it?",
+        "innocent": "It is innocent if it really happens once. The same line three years in a row would be a normal cost with a nice name.",
+    },
+    {
+        "id": "cover", "title": "The new factory", "company": "Tarn Hydraulics", "what": "Makes pumps for farm machines", "unit": "thousand dollars", "free": False,
+        "periods": ["2023", "2024", "2025"], "study": "cfo-risk",
+        "rows": [("rev", "Revenue", [52000, 54600, 57300]), ("cogs", "Cost of goods sold", [33800, 35500, 37300]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [5200, 5400, 5700]), ("admin", "Administration", [6500, 6900, 7300]), ("op", "Operating profit", "=gp-sell-admin"),
+                 ("int", "Interest", [900, 2600, 5000]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [1400, 1100, 500]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [6200, 6500, 6900]), ("inv", "Goods in stock at year end", [5600, 5900, 6200]), ("ocf", "Cash from operations", [5400, 5200, 3700]),
+                  ("debt", "Loans at year end", [15000, 41000, 63000])],
+        "signal": "cover", "also": [], "key": ["int", "debt"],
+        "seen": "Sales and operating profit both grow every year.",
+        "worry": "The business is fine and the loans are not. Operating profit now covers the interest only 1.4 times. If profit falls by a third, there is nothing left for the owners and very "
+                 "little patience at the bank.",
+        "ask": "What did we promise the bank, how close are we to the limit, and which loans must be renewed in the next two years?",
+        "innocent": "A factory that opens in spring with orders already signed. Then ask for the signed orders.",
+    },
+    {
+        "id": "stock", "title": "Ready for the season", "company": "Vantry Bicycles", "what": "Imports and sells bicycles", "unit": "thousand dollars", "free": False,
+        "periods": ["2023", "2024", "2025"], "study": "fin-cash",
+        "rows": [("rev", "Revenue", [38000, 38900, 39300]), ("cogs", "Cost of goods sold", [24700, 25300, 25500]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [5700, 5900, 6000]), ("admin", "Administration", [4400, 4500, 4600]), ("op", "Operating profit", "=gp-sell-admin"),
+                 ("int", "Interest", [350, 420, 640]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [710, 690, 640]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [3400, 3500, 3500]), ("inv", "Goods in stock at year end", [6100, 8600, 14300]), ("ocf", "Cash from operations", [2300, 300, -3100])],
+        "signal": "inventory", "also": ["cash"], "key": ["inv", "ocf"],
+        "seen": "Profit is stable in a flat market.",
+        "worry": "The warehouse is filling up while sales stand still. Stock now equals about 205 days of sales, up from 90. Bicycles go out of fashion, so some of that stock will be sold at a loss, "
+                 "and that loss is not in this statement yet.",
+        "ask": "How much of the stock is last year's model, and at what price would it leave the building this month?",
+        "innocent": "A container that arrived early for a signed order. Ask for the order, not the explanation.",
+    },
+    {
+        "id": "future", "title": "Discipline on costs", "company": "Oakhurst Instruments", "what": "Develops lab equipment", "unit": "thousand dollars", "free": False,
+        "periods": ["2023", "2024", "2025"], "study": "ceo-capital",
+        "rows": [("rev", "Revenue", [47000, 47500, 47200]), ("cogs", "Cost of goods sold", [23500, 23900, 23900]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("rd", "Product development", [7900, 6100, 4300]), ("sell", "Selling and marketing", [6100, 6200, 6300]), ("admin", "Administration", [5000, 5200, 5400]),
+                 ("op", "Operating profit", "=gp-rd-sell-admin"),
+                 ("int", "Interest", [300, 300, 300]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [1050, 1450, 1750]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [5800, 5900, 5800]), ("inv", "Goods in stock at year end", [3900, 4000, 4000]), ("ocf", "Cash from operations", [4200, 5400, 6600])],
+        "signal": "cutfuture", "also": [], "key": ["rd"],
+        "seen": "Profit went up by more than half without any growth.",
+        "worry": "Every extra dollar of profit comes from product development, which was cut by almost half. Sales are flat and the other costs went up. The company sells what it invented some years "
+                 "ago and has stopped inventing.",
+        "ask": "Which products did we stop, when is the next one due, and what share of sales comes from products younger than three years?",
+        "innocent": "One large project that ended with a finished product. Then sales should start to move next year.",
+    },
+    {
+        "id": "shops", "title": "Forty new shops", "company": "Mellow & Finch Coffee", "what": "Runs coffee shops", "unit": "thousand dollars", "free": False,
+        "periods": ["2023", "2024", "2025"], "study": "fin-unit",
+        "rows": [("rev", "Revenue", [36000, 41600, 46900]), ("cogs", "Coffee, food and staff in the shops", [23000, 26700, 30200]), ("gp", "Profit in the shops", "=rev-cogs"),
+                 ("rent", "Rent", [5400, 6300, 7200]), ("admin", "Head office", [3900, 4300, 4700]), ("op", "Operating profit", "=gp-rent-admin"),
+                 ("int", "Interest", [500, 700, 900]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [780, 880, 950]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("units", "Shops open, average over the year", [60, 78, 100]), ("inv", "Goods in stock at year end", [420, 490, 560]), ("ocf", "Cash from operations", [4300, 4700, 5100])],
+        "unit_name": "shop", "signal": "perunit", "also": [], "key": ["units", "rev"],
+        "seen": "Sales and profit grow every year.",
+        "worry": "The average shop sells 22% less than two years ago. New shops are weaker, or they take customers from the old ones. Growth by opening doors hides it until the openings stop, and the "
+                 "rents stay.",
+        "ask": "Show me the shops that were open in 2023: what do they sell today? And how many new ones earn back their fitting-out?",
+        "innocent": "Shops that opened late in the year or in a smaller format. The 2023 shops alone will tell you.",
+    },
+    {
+        "id": "software", "title": "Heavy investment", "company": "Quillon Software", "what": "Sells planning software to builders", "unit": "thousand dollars", "free": False,
+        "periods": ["2023", "2024", "2025"], "study": "fin-statements",
+        "rows": [("rev", "Revenue", [21000, 23500, 26100]), ("cogs", "Hosting and support", [5300, 5900, 6500]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("rd", "Product development charged to this year", [5200, 4900, 4500]), ("sell", "Selling and marketing", [5600, 6300, 7000]), ("admin", "Administration", [3100, 3500, 3900]),
+                 ("op", "Operating profit", "=gp-rd-sell-admin"),
+                 ("int", "Interest", [100, 150, 250]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [430, 680, 990]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [2600, 2900, 3200]), ("capdev", "Development put on the balance sheet instead", [900, 2700, 5300]),
+                  ("ocf", "Cash from operations", [2400, 3500, 4800])],
+        "signal": "capitalised", "also": [], "key": ["capdev"],
+        "seen": "Profit more than doubled in two years.",
+        "worry": "The company spends more on development than ever, but shows less of it. 5.3 million went to the balance sheet and will be charged to later years. Take it off and this year is a "
+                 "loss. The rules can allow this. The profit still isn't money you have.",
+        "ask": "Which projects did we put on the balance sheet, who judged that they will sell, and what would profit be if we charged it all this year?",
+        "innocent": "One large new product with paying test customers, and the same rule used every year.",
+    },
+    {
+        "id": "renewals", "title": "Steady subscription income", "company": "Brightlea Learning", "what": "Sells yearly subscriptions to schools", "unit": "thousand dollars", "free": False,
+        "periods": ["2023", "2024", "2025"], "study": "fin-unit",
+        "rows": [("rev", "Revenue", [18500, 20600, 22200]), ("cogs", "Content and support", [5500, 6100, 6600]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [5900, 6500, 7000]), ("admin", "Administration", [4100, 4500, 4800]), ("op", "Operating profit", "=gp-sell-admin"),
+                 ("int", "Interest", [100, 100, 100]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [700, 820, 890]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [1700, 1900, 2000]), ("deferred", "Paid by customers for next year", [9800, 10300, 7600]), ("ocf", "Cash from operations", [3100, 3300, 1500])],
+        "signal": "deferred", "also": [], "key": ["deferred"],
+        "seen": "Revenue is up again and so is profit.",
+        "worry": "Revenue here is last year's selling. What customers have already paid for next year fell by a quarter, so next year's revenue is falling now. The income statement will only show it "
+                 "in twelve months.",
+        "ask": "How many schools renewed this autumn compared with last autumn, and what did the others say?",
+        "innocent": "A change from yearly to monthly payment. Then the number of schools should be the same.",
+    },
+    {
+        "id": "single", "title": "The big contract", "company": "Stanmore Components", "what": "Makes metal parts for other factories", "unit": "thousand dollars", "free": False,
+        "periods": ["2023", "2024", "2025"], "study": "cfo-risk",
+        "rows": [("rev", "Revenue", [33000, 39800, 48600]), ("cogs", "Cost of goods sold", [21500, 25900, 31700]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [3300, 3600, 3900]), ("admin", "Administration", [4300, 4900, 5600]), ("op", "Operating profit", "=gp-sell-admin"),
+                 ("int", "Interest", [400, 500, 600]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [880, 1230, 1700]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [4100, 5000, 6200]), ("inv", "Goods in stock at year end", [2900, 3400, 4100]), ("ocf", "Cash from operations", [3300, 4000, 5000]),
+                  ("largest", "Of the revenue: our largest customer", [5300, 13900, 24800])],
+        "signal": "concentration", "also": [], "key": ["largest"],
+        "seen": "Strong growth, firm margins, good cash. Everything is right.",
+        "worry": "Half of the revenue now comes from one customer, up from a sixth. Without that customer, sales shrank. The next price talk is not a negotiation between equals.",
+        "ask": "When does that contract end, how much notice must they give, and what did we build only for them?",
+        "innocent": "Nothing makes it harmless, but a long contract with a long notice period buys time to find the others.",
+    },
+    {
+        "id": "volume", "title": "Prices hold", "company": "Castlemere Biscuits", "what": "Sells biscuits to supermarkets", "unit": "thousand dollars", "free": False,
+        "periods": ["2023", "2024", "2025"], "study": "cmo-pricing",
+        "rows": [("rev", "Revenue", [64000, 66900, 68700]), ("cogs", "Cost of goods sold", [41600, 43200, 44000]), ("gp", "Gross profit", "=rev-cogs"),
+                 ("sell", "Selling and marketing", [8300, 8600, 8700]), ("admin", "Administration", [7000, 7300, 7500]), ("op", "Operating profit", "=gp-sell-admin"),
+                 ("int", "Interest", [600, 600, 550]), ("pbt", "Profit before tax", "=op-int"), ("tax", "Tax", [1600, 1800, 2000]), ("net", "Net profit", "=pbt-tax")],
+        "below": [("rec", "Customers owe us at year end", [7000, 7300, 7500]), ("inv", "Goods in stock at year end", [3900, 4000, 4000]), ("volume", "Packs sold (thousands)", [40000, 36900, 33100]),
+                  ("ocf", "Cash from operations", [6500, 6900, 7300])],
+        "signal": "volume", "also": [], "key": ["volume"],
+        "seen": "Revenue and profit are both up, in a difficult market.",
+        "worry": "People buy 17% fewer packs than two years ago. Higher prices cover it for now. Shoppers who leave because of price seldom come back when it stops rising, and supermarkets give the "
+                 "shelf to whoever sells.",
+        "ask": "Are shoppers buying a cheaper brand, or fewer biscuits? And what happened in the shops where we did not raise the price?",
+        "innocent": "Fewer, larger packs. Then compare the weight sold, not the packs.",
+    },
+]

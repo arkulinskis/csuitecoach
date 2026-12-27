@@ -46,6 +46,7 @@ def my_moves(client_day=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def add_move(text, label="", link="", client_day=None):
     me = C.require_user()
     day = _day(client_day)
@@ -72,6 +73,7 @@ def _mine(move_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def close_move(move_id, outcome, note="", client_day=None):
     r = _mine(move_id)
     if r is None:

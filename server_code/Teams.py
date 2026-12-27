@@ -15,6 +15,7 @@ import secrets as _secrets
 
 import anvil.server
 from anvil.tables import app_tables
+import anvil.tables as tables
 
 from . import common as C
 from . import Curriculum as K
@@ -178,6 +179,7 @@ def get_team():
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def create_team(name, tracks=None):
     me = C.require_user()
     name = C.text(name, 80)
@@ -353,6 +355,7 @@ def get_invite(token):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def accept_invite(token):
     me = C.require_user()
     row = app_tables.team_members.get(token=token) if isinstance(token, str) and 8 <= len(token) <= 64 else None
