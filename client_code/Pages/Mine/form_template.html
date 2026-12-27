@@ -1,0 +1,66 @@
+<anvil-form layout="C_Suite_Coach.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="wk">
+      <div class="ui-wrap" anvil:name="list_part">
+        <header class="wk-top"><a class="wk-up" href="#work">Use it at work</a><h1>Bring your own case</h1>
+          <p class="lead">Something real is on your desk. Write it down as a case, let someone hostile question it, and decide.</p>
+          <a class="ui-btn primary" href="#mine/new">Write a case</a></header>
+        <div class="wk-two">
+          <div><anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+            <p class="muted" anvil:name="empty">You have no cases yet.</p></div>
+          <aside><h2>Who can read it</h2>
+            <p>You. Nobody else, unless you share one case with a coach you work with. Peer groups and team managers never see it.</p>
+            <p>Names, companies and contact details are replaced in your browser. The original text is never sent to us.</p>
+            <p>Delete a case and it is gone, with everything you wrote about it. We can't bring it back.</p></aside>
+        </div>
+      </div>
+
+      <div class="ui-wrap wk-narrow" anvil:name="write_part">
+        <header class="wk-top"><a class="wk-up" href="#mine">Your cases</a><h1 anvil:dom-node="w_title">Write your case</h1></header>
+        <p class="wk-warn"><b>Leave out what is confidential.</b> No inside information about a listed company, no trade secrets, no health or personal details of others. Write "about 20 million", not the figure from the report. If your employer forbids it, don't use this page.</p>
+        <label class="ui-field"><span>A short title</span><anvil-component type="TextBox" name="title_box" prop:placeholder="The supplier who wants out"></anvil-component></label>
+        <label class="ui-field"><span>What is it about?</span><anvil-component type="DropDown" name="kind_dd"></anvil-component></label>
+        <label class="ui-field"><span>What is going on? <em>(use names if it's easier, we replace them in the next step)</em></span><anvil-component type="TextArea" name="situation_box" prop:role='["ch-answer"]'></anvil-component></label>
+        <label class="ui-field"><span>What do you have to decide?</span><anvil-component type="TextArea" name="decision_box"></anvil-component></label>
+        <label class="ui-field"><span>By when?</span><anvil-component type="TextBox" name="by_box" prop:placeholder="Before the meeting on Thursday"></anvil-component></label>
+        <label class="ui-field"><span>Who is involved, and what does each of them want?</span><anvil-component type="TextArea" name="people_box"></anvil-component></label>
+        <label class="ui-field"><span>Which options do you see? <em>(one of them may be: do nothing)</em></span><anvil-component type="TextArea" name="options_box"></anvil-component></label>
+        <label class="ui-field"><span>What don't you know yet?</span><anvil-component type="TextArea" name="unknown_box"></anvil-component></label>
+        <label class="ui-field"><span>What you would do now <em>(you can leave this for later)</em></span><anvil-component type="TextArea" name="answer_box"></anvil-component></label>
+        <div class="ui-row"><anvil-component type="Button" name="find_button" prop:text="Find the names" prop:role='["btn", "btn-primary", "btn-lg", "ic-search"]'></anvil-component><span class="small muted">Nothing is saved yet. If you close this page now, the text is gone.</span></div>
+      </div>
+
+      <div class="ui-wrap wk-narrow" anvil:name="check_part">
+        <header class="wk-top"><h1>Check what we save</h1><p class="lead" anvil:dom-node="c_lead"></p></header>
+        <anvil-component type="RepeatingPanel" name="mask_panel" prop:item_template="C_Suite_Coach.Items.MaskRow" prop:role='["mk-list"]'></anvil-component>
+        <div class="ui-row mk-add"><anvil-component type="TextBox" name="more_box" prop:placeholder="Another word to replace"></anvil-component>
+          <anvil-component type="Button" name="more_button" prop:text="Replace it too" prop:role='["btn"]'></anvil-component></div>
+        <h2>This is the text we would save</h2>
+        <div class="mk-out" anvil:dom-node="out"></div>
+        <anvil-component type="CheckBox" name="sure_box" prop:text="I read it. No real name, company or secret is left in it." prop:role='["cs-check"]'></anvil-component>
+        <div class="ui-row"><anvil-component type="Button" name="save_button" prop:text="Save this version" prop:role='["btn", "btn-primary", "btn-lg", "ic-lock"]'></anvil-component>
+          <anvil-component type="Button" name="back_button" prop:text="Change my text" prop:role='["btn"]'></anvil-component></div>
+      </div>
+
+      <div class="ui-wrap" anvil:name="one_part">
+        <header class="wk-top"><a class="wk-up" href="#mine">Your cases</a><h1 anvil:dom-node="o_title"></h1><p class="muted" anvil:dom-node="o_sub"></p></header>
+        <div class="wk-two">
+          <div class="mn-body">
+            <anvil-component type="RepeatingPanel" name="parts_panel" prop:item_template="C_Suite_Coach.Items.Part"></anvil-component>
+            <div class="ui-row wk-acts"><a class="ui-btn primary" anvil:dom-node="defend">Defend it to a hostile director</a>
+              <anvil-component type="Button" name="edit_button" prop:text="Change it" prop:role='["btn", "ic-edit"]'></anvil-component>
+              <anvil-component type="Button" name="delete_button" prop:text="Delete for good" prop:role='["btn", "btn-ghost", "ic-trash"]'></anvil-component></div>
+          </div>
+          <aside><h2>Three honest questions</h2>
+            <anvil-component type="RepeatingPanel" name="ask_panel" prop:item_template="C_Suite_Coach.Items.AskCheck" prop:role='["br-points"]'></anvil-component>
+            <p class="small muted">Tick one when you have a real answer to it.</p>
+            <h2>Worth reading first</h2>
+            <anvil-component type="RepeatingPanel" name="help_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+            <div anvil:name="share_part"><h2>Show it to your coach</h2>
+              <p class="small muted">Your coach reads it as it is at that moment and after every change, until you switch this back.</p>
+              <anvil-component type="DropDown" name="share_dd"></anvil-component></div></aside>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

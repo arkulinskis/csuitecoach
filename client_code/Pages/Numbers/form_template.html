@@ -1,0 +1,23 @@
+<anvil-form layout="C_Suite_Coach.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="wk nup">
+      <div class="ui-wrap" anvil:name="list_part">
+        <header class="wk-top"><h1>Read the numbers</h1>
+          <p class="lead">Twelve income statements, one question each: what would worry you? You say it in your own words, then you see what the figures say.</p></header>
+        <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="C_Suite_Coach.Items.SheetRow" prop:role='["nu-list"]'></anvil-component>
+        <p class="small muted wk-foot">Every company and every figure is invented for practice. The sums are worked out from the statement you see. One line never proves anything: it tells you what to ask.</p>
+      </div>
+      <div class="ui-wrap" anvil:name="play_part">
+        <header class="wk-top"><a class="wk-up" href="#numbers">Read the numbers</a><h1 anvil:dom-node="title"></h1></header>
+        <anvil-component type="C_Suite_Coach.Components.NumbersDrill" name="drill"></anvil-component>
+      </div>
+      <div class="ui-wrap ui-narrow br-lock" anvil:name="locked_part">
+        <h1 anvil:dom-node="lk_title"></h1><p class="muted" anvil:dom-node="lk_text"></p>
+        <div class="ui-row">
+          <anvil-component type="Button" name="enrol_button" prop:text="Create a free account" prop:role='["btn", "btn-primary", "ic-user"]'></anvil-component>
+          <anvil-component type="Button" name="offer_button" prop:text="See lifetime access" prop:role='["btn", "btn-primary"]'></anvil-component>
+          <a class="ui-btn" href="#numbers">All statements</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

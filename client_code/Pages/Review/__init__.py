@@ -52,7 +52,7 @@ class Review(ReviewTemplate):
             state.focus(self.name_box)
             return
         self.send_button.enabled = False
-        r = state.call("submit_review", self._token, name, self.rubric.value(), self.comment_box.text or "")
+        r = state.call("submit_review", self._token, name, self.rubric.value(), self.comment_box.text or "", bool(self.show_box.checked))
         if not r:
             self.send_button.enabled = True
             return

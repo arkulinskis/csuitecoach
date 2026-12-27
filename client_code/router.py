@@ -27,6 +27,17 @@ PAGES = {
     "call": (None, "Boardroom Call"),
     "review": (None, "Second opinion"),
     "ninety": (None, "Your first 90 days"),
+    "hostile": (None, "Hostile director"),
+    "numbers": (None, "Read the numbers"),
+    "work": ("user", "Use it at work"),
+    "mine": ("user", "Your own case"),
+    "memo": ("user", "Board memo"),
+    "coach": ("user", "Your coaching desk"),
+    "invoices": ("user", "Invoices"),
+    "coaching": (None, "From your coach"),
+    "circle": (None, "Peer group"),
+    "record": (None, "Skill record"),
+    "brief": ("admin", "A letter to a reviewer"),
     "exam": ("user", "Final examination"),
     "credentials": ("user", "Credentials"),
     "certificate": (None, "Certificate"),
@@ -39,7 +50,7 @@ PAGES = {
 }
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("boardroom", "Boardroom", "briefcase"),
        ("study", "Review", "cards")]
-NAV_MORE = [("credentials", "Credentials", "award"), ("cases", "Casebook", "book"), ("ninety", "First 90 days", "calendar")]
+NAV_MORE = [("credentials", "Credentials", "award"), ("cases", "Casebook", "book"), ("work", "At work", "pen")]
 GUEST_NAV = [("boardroom", "Boardroom", "briefcase"), ("tracks", "Programs", "columns"), ("cases", "Casebook", "book"), ("team", "For teams", "users"), ("verify", "Verify", "shield")]
 APP_NAME = "C-Suite Coach"
 _r: dict = {"after": "", "listening": False}
@@ -71,6 +82,39 @@ def _form(name):
     if name == "boardroom":
         from .Pages.Boardroom import Boardroom
         return Boardroom
+    if name == "hostile":
+        from .Pages.Hostile import Hostile
+        return Hostile
+    if name == "numbers":
+        from .Pages.Numbers import Numbers
+        return Numbers
+    if name == "work":
+        from .Pages.Work import Work
+        return Work
+    if name == "mine":
+        from .Pages.Mine import Mine
+        return Mine
+    if name == "memo":
+        from .Pages.Memo import Memo
+        return Memo
+    if name == "coach":
+        from .Pages.Coach import Coach
+        return Coach
+    if name == "invoices":
+        from .Pages.Invoices import Invoices
+        return Invoices
+    if name == "coaching":
+        from .Pages.Coaching import Coaching
+        return Coaching
+    if name == "circle":
+        from .Pages.Circle import Circle
+        return Circle
+    if name == "record":
+        from .Pages.Record import Record
+        return Record
+    if name == "brief":
+        from .Pages.Brief import Brief
+        return Brief
     if name == "exam":
         from .Pages.Exam import Exam
         return Exam

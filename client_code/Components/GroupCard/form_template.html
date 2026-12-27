@@ -1,0 +1,8 @@
+<div class="gc">
+  <label class="ui-field"><span>Your name in the group <em>(a first name is fine)</em></span><anvil-component type="TextBox" name="name_box"></anvil-component></label>
+  <label class="ui-field"><span>Your industry</span><anvil-component type="DropDown" name="industry_dd"></anvil-component></label>
+  <label class="ui-field"><span>One line about your work <em>(optional, no employer name)</em></span><anvil-component type="TextBox" name="line_box"></anvil-component></label>
+  <h3>House rules</h3>
+  <anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="C_Suite_Coach.Items.Bullet" prop:role='["wk-bullets"]'></anvil-component>
+  <anvil-component type="CheckBox" name="rules_box" prop:text="I will keep these rules." prop:role='["cs-check"]'></anvil-component>
+</div>

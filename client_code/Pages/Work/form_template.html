@@ -1,0 +1,18 @@
+<anvil-form layout="C_Suite_Coach.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="wk"><div class="ui-wrap">
+      <header class="wk-top"><h1>Use it at work</h1><p class="lead">Practice is over when you use it on Monday. These are the tools for that day.</p></header>
+      <div class="wk-doors">
+        <a href="#mine"><h2>Bring your own case</h2><p>Turn a real situation into a case you can think about. Names are replaced before anything is saved.</p></a>
+        <a href="#memo"><h2>One-page board memo</h2><p>Decision, options, risk, ask. Ten stated rules check it, and it prints on one page.</p></a>
+        <a href="#ninety"><h2>First 90 days</h2><p>Thirteen weeks of steps, with the meetings, numbers and decisions of your role.</p></a>
+        <a href="#circle"><h2>Peer group</h2><p>Five people from five industries, one case a month. You bring them, or ask to be matched.</p></a>
+        <a href="#coach"><h2>For coaches</h2><p>Give a client a case and read the answer before you meet, once they release it. One client is free.</p></a>
+        <a href="#credentials"><h2>Your skill record</h2><p>What you did here, in plain words, on a page you open or close.</p></a>
+      </div>
+      <section class="wk-sec" anvil:name="coaching_part"><h2>From your coach</h2>
+        <anvil-component type="RepeatingPanel" name="tasks_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+        <a href="#coaching">Everything from your coach</a></section>
+    </div></div>
+  </anvil-block>
+</anvil-form>

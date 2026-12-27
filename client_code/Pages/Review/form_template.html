@@ -29,6 +29,8 @@
               <label class="ui-field"><span>A comment <em>(optional: what would make the answer stronger?)</em></span>
                 <anvil-component type="TextArea" name="comment_box" prop:placeholder="One or two things they did well, and one to improve."></anvil-component>
               </label>
+              <anvil-component type="CheckBox" name="show_box" prop:text="They may show my name, this mark and my comment on their skill record." prop:role='["cs-check"]'></anvil-component>
+              <p class="small muted">A skill record is a page the person can open to others. Leave the box empty and it only says that somebody marked an answer, without your name.</p>
               <div class="ui-row between">
                 <span class="small muted">You can send one verdict. The model answer appears after you send it.</span>
                 <anvil-component type="Button" name="send_button" prop:text="Send my verdict" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
@@ -48,7 +50,7 @@
               <a class="ui-btn" href="#landing">About C-Suite Coach</a>
             </div>
           </div>
-          <p class="fine-print">C-Suite Coach shows you only the first name of the person who asked, never their email. What you type here (your name, ticks and comment) goes only to them.</p>
+          <p class="fine-print">C-Suite Coach shows you only the first name of the person who asked, never their email. What you type here (your name, ticks and comment) goes only to them, unless you tick the box that lets them show it.</p>
         </div>
       </div>
     </div>

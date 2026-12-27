@@ -1,0 +1,67 @@
+<anvil-form layout="C_Suite_Coach.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="wk"><div class="ui-wrap">
+      <div anvil:name="start_part">
+        <header class="wk-top"><a class="wk-up" href="#work">Use it at work</a><h1>Your coaching desk</h1>
+          <p class="lead">Give a client a case on Monday. Read the answer before you meet on Thursday, if they release it.</p></header>
+        <div class="wk-two">
+          <div>
+            <label class="ui-field"><span>The name your clients know you by</span><anvil-component type="TextBox" name="name_box"></anvil-component></label>
+            <label class="ui-field"><span>Your practice <em>(optional)</em></span><anvil-component type="TextBox" name="practice_box"></anvil-component></label>
+            <anvil-component type="Button" name="start_button" prop:text="Open my desk" prop:role='["btn", "btn-primary", "btn-lg", "ic-briefcase"]'></anvil-component>
+          </div>
+          <aside><h2>How it works</h2>
+            <p>You make a link and send it yourself. We don't write to your clients.</p>
+            <p>You see an answer only after the client releases it, and they can take it back. When a client leaves, their answers go with them.</p>
+            <p>Your notes are yours. A client's page says that you may keep notes, and never shows them.</p>
+            <p anvil:dom-node="price_line"></p></aside>
+        </div>
+      </div>
+
+      <div anvil:name="home_part">
+        <header class="wk-top"><h1 anvil:dom-node="h_name"></h1><p class="muted" anvil:dom-node="h_sub"></p></header>
+        <div class="wk-two">
+          <div><h2>Clients</h2>
+            <anvil-component type="RepeatingPanel" name="clients_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+            <p class="muted" anvil:name="no_clients">Nobody yet. Make your first invitation.</p></div>
+          <aside><h2>Invite a client</h2>
+            <label class="ui-field"><span>Your name for them <em>(only you see it; initials will do)</em></span><anvil-component type="TextBox" name="label_box"></anvil-component></label>
+            <anvil-component type="Button" name="invite_button" prop:text="Make a link" prop:role='["btn", "btn-primary", "ic-link"]'></anvil-component>
+            <p class="small muted" anvil:dom-node="used"></p>
+            <h2>Desk</h2>
+            <p><a href="#invoices">Invoices</a></p>
+            <anvil-component type="Button" name="rename_button" prop:text="Change my name or practice" prop:role='["btn", "btn-sm"]'></anvil-component></aside>
+        </div>
+      </div>
+
+      <div anvil:name="client_part">
+        <header class="wk-top"><a class="wk-up" href="#coach">Your clients</a><h1 anvil:dom-node="c_name"></h1><p class="muted" anvil:dom-node="c_sub"></p></header>
+        <div class="wk-two">
+          <div>
+            <h2>Given to them</h2>
+            <anvil-component type="RepeatingPanel" name="tasks_panel" prop:item_template="C_Suite_Coach.Items.CoachTask"></anvil-component>
+            <p class="muted" anvil:name="no_tasks">Nothing yet.</p>
+            <div anvil:name="give_part" class="wk-form"><h2>Give something new</h2>
+              <label class="ui-field"><span>What</span><anvil-component type="DropDown" name="what_dd"></anvil-component></label>
+              <div anvil:name="own_part"><label class="ui-field"><span>Title</span><anvil-component type="TextBox" name="own_title_box"></anvil-component></label></div>
+              <label class="ui-field"><span anvil:dom-node="text_label"></span><anvil-component type="TextArea" name="own_text_box"></anvil-component></label>
+              <label class="ui-field wk-short"><span>Before our session on <em>(optional)</em></span><anvil-component type="TextBox" name="due_box"></anvil-component></label>
+              <anvil-component type="Button" name="give_button" prop:text="Give it to them" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+              <p class="small muted">They see it under "Use it at work". Tell them yourself: we send no messages.</p></div>
+            <div anvil:name="shared_part"><h2>Their own cases</h2><p class="small muted">Shared with you by the client. They can take them back.</p>
+              <anvil-component type="RepeatingPanel" name="shared_panel" prop:item_template="C_Suite_Coach.Items.SharedCase"></anvil-component></div>
+          </div>
+          <aside><h2>Private notes</h2>
+            <label class="ui-field"><span class="sr-only">Private notes about this client</span><anvil-component type="TextArea" name="notes_box" prop:role='["wk-notes"]'></anvil-component></label>
+            <div class="ui-row"><anvil-component type="Button" name="notes_button" prop:text="Save notes" prop:role='["btn", "ic-check"]'></anvil-component><span class="small muted" anvil:dom-node="notes_state"></span></div>
+            <p class="small muted">Only you can read these. Write nothing here you would not want read out: a client may ask you what you keep about them.</p>
+            <h2>Invoices</h2>
+            <anvil-component type="RepeatingPanel" name="inv_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+            <p><a anvil:dom-node="new_inv">New invoice</a></p>
+            <anvil-component type="Button" name="end_button" prop:text="Stop working together" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+            <anvil-component type="Button" name="forget_button" prop:text="Delete my notes and this name" prop:role='["btn", "btn-sm", "btn-ghost", "ic-trash"]'></anvil-component></aside>
+        </div>
+      </div>
+    </div></div>
+  </anvil-block>
+</anvil-form>

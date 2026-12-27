@@ -1,0 +1,14 @@
+<section class="xa"><h3 anvil:dom-node="n"></h3><p anvil:dom-node="s"></p>
+  <div class="mm-three"><label class="ui-field"><span>Name</span><anvil-component type="TextBox" name="name_box"></anvil-component></label>
+    <label class="ui-field"><span>Role</span><anvil-component type="TextBox" name="role_box"></anvil-component></label>
+    <label class="ui-field"><span>Link that shows who this is</span><anvil-component type="TextBox" name="link_box"></anvil-component></label></div>
+  <div class="ui-row"><anvil-component type="CheckBox" name="agreed_box" prop:text="This person agreed in writing to be shown with this name, role and comments" prop:role='["cs-check"]'></anvil-component></div>
+  <label class="ui-field wk-short"><span>Agreed on</span><anvil-component type="TextBox" name="day_box"></anvil-component></label>
+  <anvil-component type="CheckBox" name="live_box" prop:text="Show this person to visitors" prop:role='["cs-check"]'></anvil-component>
+  <div class="ui-row"><anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component><anvil-component type="Button" name="delete_button" prop:text="Delete with all comments" prop:role='["btn", "btn-ghost", "ic-trash"]'></anvil-component></div>
+  <div anvil:name="comments_part"><h4>Comments</h4><anvil-component type="RepeatingPanel" name="comments_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+    <label class="ui-field"><span>About</span><anvil-component type="DropDown" name="about_dd"></anvil-component></label>
+    <label class="ui-field"><span>Their own words</span><anvil-component type="TextArea" name="text_box"></anvil-component></label>
+    <label class="ui-field wk-short"><span>Written on</span><anvil-component type="TextBox" name="cday_box"></anvil-component></label>
+    <anvil-component type="Button" name="add_button" prop:text="Add this comment" prop:role='["btn", "ic-plus"]'></anvil-component></div>
+</section>

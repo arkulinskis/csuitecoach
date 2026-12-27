@@ -24,6 +24,7 @@
               <div class="mine" anvil:dom-node="mine"></div>
               <h3>The examiners&rsquo; model answer</h3>
               <p class="model" anvil:dom-node="model"></p>
+              <anvil-component type="RepeatingPanel" name="experts_panel" prop:item_template="C_Suite_Coach.Items.ExpertNote"></anvil-component>
               <h3>Tick what your answer covered</h3>
               <anvil-component type="C_Suite_Coach.Components.Rubric" name="rubric"></anvil-component>
               <div class="ui-row between ch-actions" anvil:name="score_actions">
@@ -43,6 +44,7 @@
                   <anvil-component type="Button" name="retry_button" prop:text="Try again" prop:role='["btn", "btn-primary", "ic-refresh"]'></anvil-component>
                 </div>
               </div>
+              <anvil-component type="C_Suite_Coach.Components.MondayChoice" name="choice"></anvil-component>
             </div>
           </div>
           <aside class="ui-stack">

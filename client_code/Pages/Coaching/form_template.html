@@ -1,0 +1,45 @@
+<anvil-form layout="C_Suite_Coach.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="wk"><div class="ui-wrap">
+      <div anvil:name="join_part" class="wk-narrow">
+        <header class="wk-top"><h1 anvil:dom-node="j_title"></h1><p class="lead" anvil:dom-node="j_sub"></p></header>
+        <div anvil:name="offer_part">
+          <ul class="wk-list"><li>Your coach can give you a case or a question before you meet.</li>
+            <li>They see an answer only when you release it. You can take it back.</li>
+            <li>They see your name as you typed it in your profile. Not your email address, and nothing else you do here.</li>
+            <li>They may keep private notes about your work together. Ask them what they keep.</li>
+            <li>You can leave whenever you like. Your answers stay with you.</li></ul>
+          <div class="ui-row"><anvil-component type="Button" name="join_button" prop:text="Work with this coach" prop:role='["btn", "btn-primary", "btn-lg", "ic-check"]'></anvil-component>
+            <a class="ui-btn" href="#landing" anvil:dom-node="j_what">What is C-Suite Coach?</a></div></div>
+      </div>
+
+      <div anvil:name="home_part">
+        <header class="wk-top"><a class="wk-up" href="#work">Use it at work</a><h1>From your coach</h1></header>
+        <div class="wk-two">
+          <div><anvil-component type="RepeatingPanel" name="tasks_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+            <p class="muted" anvil:name="no_tasks">Nothing here yet. When your coach gives you something, it appears on this page.</p></div>
+          <aside><h2>Who coaches you</h2>
+            <anvil-component type="RepeatingPanel" name="coaches_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+            <p class="muted" anvil:name="no_coaches">Nobody. A coach sends you a link, and you decide.</p></aside>
+        </div>
+      </div>
+
+      <div anvil:name="task_part">
+        <header class="wk-top"><a class="wk-up" href="#coaching">From your coach</a><h1 anvil:dom-node="t_title"></h1><p class="muted" anvil:dom-node="t_sub"></p></header>
+        <div class="wk-two">
+          <div>
+            <p class="br-ask" anvil:dom-node="t_text"></p>
+            <div anvil:name="draft_part"><label class="ui-field"><span>Your answer <em>(only you see it until you release it)</em></span><anvil-component type="TextArea" name="draft_box" prop:role='["ch-answer"]'></anvil-component></label>
+              <div class="ui-row"><anvil-component type="Button" name="draft_button" prop:text="Save my draft" prop:role='["btn", "ic-check"]'></anvil-component><span class="small muted" anvil:dom-node="d_state"></span></div></div>
+            <div anvil:name="case_part"><p anvil:dom-node="case_line"></p><a class="ui-btn primary" anvil:dom-node="case_link"></a></div>
+            <div anvil:name="latest_part"><h2 anvil:dom-node="l_head"></h2><p class="ct-answer" anvil:dom-node="l_text"></p><p class="small muted" anvil:dom-node="l_mark"></p></div>
+            <div anvil:name="reply_part"><h2 anvil:dom-node="r_head"></h2><p class="ct-answer" anvil:dom-node="r_text"></p></div>
+          </div>
+          <aside><h2 anvil:dom-node="s_head"></h2><p anvil:dom-node="s_text"></p>
+            <anvil-component type="Button" name="release_button" prop:text="Release my answer" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
+            <anvil-component type="Button" name="back_button" prop:text="Take it back" prop:role='["btn"]'></anvil-component></aside>
+        </div>
+      </div>
+    </div></div>
+  </anvil-block>
+</anvil-form>

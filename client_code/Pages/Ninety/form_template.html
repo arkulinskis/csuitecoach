@@ -35,6 +35,10 @@
           <h2 anvil:dom-node="plan_title"></h2>
           <p class="muted" anvil:dom-node="plan_sub"></p>
         </header>
+        <section class="nt-lists" anvil:name="lists_part"><p class="small muted nt-own">Three lists for your role. They are our own suggestions: strike what doesn't fit. <span anvil:dom-node="lists_note"></span></p>
+          <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="C_Suite_Coach.Items.PlanList" prop:role='["nt-listgrid"]'></anvil-component>
+          <div class="no-print"><anvil-component type="Button" name="calendar_button" prop:text="Put the meetings in my calendar" prop:role='["btn", "btn-sm", "ic-calendar"]'></anvil-component></div></section>
+        <h2 class="nt-weeksh">Week by week</h2>
         <p class="ui-error" anvil:name="error_box">The plan didn't load. Check your connection and try again.</p>
         <anvil-component type="RepeatingPanel" name="weeks_panel" prop:item_template="C_Suite_Coach.Items.PlanWeek" prop:role='["nt-weeks"]'></anvil-component>
         <p class="fine-print nt-foot">Built on Michael Watkins&rsquo;s STARS model (<em>The First 90 Days</em>; HBR, 2009) and research from IMD, McKinsey, Russell Reynolds Associates, BCG and Spencer Stuart. Every step lists its source. General guidance, not professional advice: adapt it with your boss, your board and your HR partner.</p>

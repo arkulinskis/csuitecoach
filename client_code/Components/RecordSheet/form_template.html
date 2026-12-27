@@ -1,0 +1,12 @@
+<article class="rs">
+  <header><h1 anvil:dom-node="name"></h1><p class="muted" anvil:dom-node="since"></p>
+    <p class="rs-say">This page was made by its owner on C-Suite Coach, a self-study website. Nobody checked who they are. Certificates come from the app's own Institute and are not accredited.</p></header>
+  <section anvil:name="certs_part"><h2>Programs</h2>
+    <anvil-component type="RepeatingPanel" name="certs_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+    <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component></section>
+  <section anvil:name="cases_part"><h2 anvil:dom-node="cases_head"></h2><p class="muted" anvil:dom-node="cases_line"></p>
+    <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component></section>
+  <section anvil:name="notes_part"><h2>Marked by other people</h2><p class="muted" anvil:dom-node="notes_line"></p>
+    <anvil-component type="RepeatingPanel" name="notes_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component></section>
+  <p class="muted" anvil:name="nothing">Nothing to show yet.</p>
+</article>

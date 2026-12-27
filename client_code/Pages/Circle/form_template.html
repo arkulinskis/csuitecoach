@@ -1,0 +1,59 @@
+<anvil-form layout="C_Suite_Coach.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="wk"><div class="ui-wrap">
+      <div anvil:name="home_part">
+        <header class="wk-top"><a class="wk-up" href="#work">Use it at work</a><h1>Peer group</h1>
+          <p class="lead">Five people from five industries read the same case once a month. You post what you would do, and only then you read the others.</p></header>
+        <div class="wk-two">
+          <div>
+            <div anvil:name="mine_part"><h2>Your groups</h2><anvil-component type="RepeatingPanel" name="groups_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component></div>
+            <h2>What do you want to do?</h2>
+            <div class="ui-seg wk-seg" role="group" aria-label="Start a group or be matched">
+              <anvil-component type="Button" name="tab_start" prop:text="Start one with people I know" prop:role='["seg", "on"]'></anvil-component>
+              <anvil-component type="Button" name="tab_match" prop:text="Be matched with people I don't know" prop:role='["seg"]'></anvil-component></div>
+            <div anvil:name="title_part"><label class="ui-field"><span>Name of the group</span><anvil-component type="TextBox" name="title_box" prop:placeholder="First Tuesday"></anvil-component></label></div>
+            <p class="wk-warn" anvil:name="match_note"><b>What four strangers will see:</b> the name you type here, your industry, your one line, and what you write in the group. They never see your email address, your answers elsewhere, or your certificates. We put a group together as soon as five people from five industries have asked. That can take a while, and we don't send a message: look here again.</p>
+            <anvil-component type="C_Suite_Coach.Components.GroupCard" name="card"></anvil-component>
+            <div anvil:name="seen_part"><anvil-component type="CheckBox" name="seen_box" prop:text="I know what the others will see." prop:role='["cs-check"]'></anvil-component></div>
+            <div class="ui-row"><anvil-component type="Button" name="go_button" prop:text="Start the group" prop:role='["btn", "btn-primary", "btn-lg", "ic-users"]'></anvil-component>
+              <anvil-component type="Button" name="unwish_button" prop:text="Take my name off the list" prop:role='["btn"]'></anvil-component></div>
+          </div>
+          <aside><h2>What this is not</h2><p>There are no private messages. Everything is said in front of the whole group.</p>
+            <p>Nobody here is made up. If a seat is empty, you see an empty seat.</p>
+            <p>When you leave, everything you wrote in the group leaves with you.</p></aside>
+        </div>
+      </div>
+      <div anvil:name="join_part" class="wk-narrow">
+        <header class="wk-top"><h1 anvil:dom-node="j_title"></h1><p class="lead" anvil:dom-node="j_sub"></p></header>
+        <div anvil:name="join_form"><p anvil:dom-node="j_taken" class="muted"></p>
+          <p class="wk-warn"><b>What the group will see:</b> the name you type here, your industry, your one line, and what you write in the group. Not your email address, and nothing else you do here.</p>
+          <anvil-component type="C_Suite_Coach.Components.GroupCard" name="join_card"></anvil-component></div>
+        <anvil-component type="Button" name="join_button" prop:text="Join the group" prop:role='["btn", "btn-primary", "btn-lg", "ic-check"]'></anvil-component>
+      </div>
+      <div anvil:name="group_part">
+        <header class="wk-top"><a class="wk-up" href="#circle">Peer groups</a><h1 anvil:dom-node="g_name"></h1></header>
+        <div class="wk-two">
+          <div>
+            <div class="ui-row cl-month"><anvil-component type="DropDown" name="month_dd"></anvil-component></div>
+            <h2 class="cl-case"><a anvil:dom-node="c_title"></a></h2><p class="muted" anvil:dom-node="c_sub"></p>
+            <p class="br-ask">You were in that seat. What would you have done, and what would you take from it to your own work?</p>
+            <div anvil:name="write_part"><label class="ui-field"><span>Your take</span><anvil-component type="TextArea" name="take_box" prop:role='["ch-answer"]'></anvil-component></label>
+              <div class="ui-row between"><span class="small muted" anvil:dom-node="waiting"></span><anvil-component type="Button" name="take_button" prop:text="Post it to the group" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component></div></div>
+            <p class="muted" anvil:name="past_note">You didn't post a take that month, so the others' takes stay closed.</p>
+            <div anvil:name="talk_part"><anvil-component type="RepeatingPanel" name="takes_panel" prop:item_template="C_Suite_Coach.Items.CirclePost"></anvil-component>
+              <p class="muted" anvil:name="alone">Nobody else has posted yet.</p>
+              <h2>Answer the group</h2><anvil-component type="RepeatingPanel" name="comments_panel" prop:item_template="C_Suite_Coach.Items.CirclePost"></anvil-component>
+              <div anvil:name="comment_part"><label class="ui-field"><span>To everybody in the group</span><anvil-component type="TextArea" name="comment_box"></anvil-component></label>
+                <anvil-component type="Button" name="comment_button" prop:text="Say it" prop:role='["btn", "btn-primary"]'></anvil-component></div></div>
+          </div>
+          <aside><h2>Who is here</h2><anvil-component type="RepeatingPanel" name="members_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+            <div anvil:name="invite_part"><anvil-component type="Button" name="copy_button" prop:text="Copy the invitation link" prop:role='["btn", "btn-primary", "ic-link"]'></anvil-component>
+              <anvil-component type="Button" name="newlink_button" prop:text="Make a new link" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+              <p class="small muted">Everybody comes from a different industry. Send the link yourself.</p></div>
+            <h2>House rules</h2><anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="C_Suite_Coach.Items.Bullet" prop:role='["wk-bullets"]'></anvil-component>
+            <anvil-component type="Button" name="leave_button" prop:text="Leave the group" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></aside>
+        </div>
+      </div>
+    </div></div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,16 @@
+<anvil-form layout="C_Suite_Coach.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="wk"><div class="ui-wrap">
+      <header class="wk-top no-print"><a class="wk-up" href="#admin/reviewer">Reviewer</a><h1>A letter to somebody you'd like to ask</h1><p class="lead">Print it, or take the Word file and change it. Write your offer in the last part before you send it.</p></header>
+      <div class="ui-row wk-acts no-print"><anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "btn-primary", "ic-print"]'></anvil-component>
+        <anvil-component type="Button" name="docx_button" prop:text="Word file" prop:role='["btn", "ic-download"]'></anvil-component></div>
+      <div class="mm-paper"><article class="ms bf">
+        <h2 class="ms-title" anvil:dom-node="title"></h2><p anvil:dom-node="intro"></p><p anvil:dom-node="why"></p>
+        <h3 anvil:dom-node="ask_t"></h3><anvil-component type="RepeatingPanel" name="asks_panel" prop:item_template="C_Suite_Coach.Items.Bullet" prop:role='["wk-bullets"]'></anvil-component>
+        <h3 anvil:dom-node="get_t"></h3><anvil-component type="RepeatingPanel" name="gets_panel" prop:item_template="C_Suite_Coach.Items.Bullet" prop:role='["wk-bullets"]'></anvil-component>
+        <h3>Six cases to start from</h3><p anvil:dom-node="cases"></p>
+        <p anvil:dom-node="pay"></p><p anvil:dom-node="yes"></p><p class="ms-head" anvil:dom-node="link"></p>
+      </article></div>
+    </div></div>
+  </anvil-block>
+</anvil-form>

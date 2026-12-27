@@ -1,0 +1,11 @@
+<div>
+<section class="mo" anvil:name="box"><h3 anvil:dom-node="h">Which of these is closest to what you decided?</h3>
+  <anvil-component type="RepeatingPanel" name="bars_panel" prop:item_template="C_Suite_Coach.Items.ChoiceBar" prop:role='["mo-bars"]'></anvil-component>
+  <p class="small muted" anvil:dom-node="line" role="status"></p>
+  <details class="wk-more"><summary>One case every Monday</summary>
+    <p>A new case opens each Monday and takes about five minutes. Put it in your own calendar, and you need no message from us.</p>
+    <anvil-component type="Button" name="calendar_button" prop:text="Calendar file, every Monday" prop:role='["btn", "btn-sm", "ic-calendar"]'></anvil-component>
+    <anvil-component type="CheckBox" name="optin_box" prop:text="If you ever send a Monday email, I'd like it." prop:role='["cs-check"]'></anvil-component>
+    <p class="small muted">We send no such email today. The tick only tells us you'd want it, and you can take it off here.</p></details>
+</section>
+</div>

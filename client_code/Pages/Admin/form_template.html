@@ -7,6 +7,9 @@
         <a href="#admin/credentials" anvil:name="tab_credentials"><i class="ic ic-award"></i>Credentials</a>
         <a href="#admin/feedback" anvil:name="tab_feedback"><i class="ic ic-inbox"></i>Feedback</a>
         <a href="#admin/users" anvil:name="tab_users"><i class="ic ic-users"></i>Users</a>
+        <a href="#admin/reviewer" anvil:name="tab_reviewer"><i class="ic ic-quote"></i>Reviewer</a>
+        <a href="#admin/monday" anvil:name="tab_monday"><i class="ic ic-calendar"></i>Monday</a>
+        <a href="#admin/groups" anvil:name="tab_groups"><i class="ic ic-alert"></i>Groups</a>
         <a href="#admin/demo" anvil:name="tab_demo"><i class="ic ic-database"></i>Demo data</a>
       </nav>
 
@@ -66,6 +69,26 @@
         </div>
         <div class="ad-table ad-users-head"><b>Name</b><b>Email</b><b>Joined</b><b>Admin</b><b>Active</b></div>
         <anvil-component type="RepeatingPanel" name="users_panel" prop:item_template="C_Suite_Coach.Items.UserRow"></anvil-component>
+      </div>
+
+      <div anvil:name="reviewer_part" class="wk wk-admin">
+        <h2>A named reviewer</h2>
+        <p>There is nobody yet, and the app says nothing about it. When a real person agrees, enter them here: their comments then stand next to a Casebook story, or next to a model answer once somebody has written their own.</p>
+        <p><a href="#brief">The one-page letter to send to somebody</a></p>
+        <anvil-component type="RepeatingPanel" name="experts_panel" prop:item_template="C_Suite_Coach.Items.ExpertAdmin"></anvil-component>
+      </div>
+
+      <div anvil:name="monday_part" class="wk wk-admin">
+        <h2>Monday decision</h2>
+        <p anvil:dom-node="mo_now"></p><p anvil:dom-node="mo_optin"></p>
+        <h2>What a Monday message would say</h2><p class="small muted">A preview. The app doesn't send it, and there is no code that could.</p>
+        <article class="mo-mail"><b anvil:dom-node="mo_subject"></b><anvil-component type="RepeatingPanel" name="mail_panel" prop:item_template="C_Suite_Coach.Items.Para"></anvil-component></article>
+      </div>
+
+      <div anvil:name="groups_part" class="wk wk-admin">
+        <h2>Reports from peer groups</h2><p class="muted" anvil:dom-node="gr_line"></p>
+        <anvil-component type="RepeatingPanel" name="reports_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
+        <p class="muted" anvil:name="no_reports">No reports.</p>
       </div>
 
       <div anvil:name="demo_part">

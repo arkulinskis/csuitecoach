@@ -331,9 +331,13 @@ def hostile_say(decision_id, text, at, texts=None):
 @tables.in_transaction
 def _say(me, did, text, at):
     from . import Learning
+    from . import OwnCases
     d, case = _decision(me, did)
     if d is None:
         return C.fail("That decision doesn't exist.")
+    left = OwnCases.contact_left([text]) if case is not None else ""
+    if left:
+        return C.fail("“%s” points at a real person or company. Replace it first." % left[:60])
     me["last_seen"] = C.now()      # a row that always exists: two first answers at the same moment can't both start a run
     run = _run(me, did, open_only=True)
     mine = clean_texts(run["texts"] if run else [])

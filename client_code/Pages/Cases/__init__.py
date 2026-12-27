@@ -79,6 +79,7 @@ class Cases(CasesTemplate):
         self.listen.source = lambda: self.dom_nodes["story_box"].querySelectorAll(".cs-para, .cs-lesson-text")
         self.story_panel.items = c["story"]
         cs.set_text(self.dom_nodes["lesson"], c["lesson"])
+        self.experts_panel.items = r.get("experts") or []
         self.mods_sec.visible = bool(c["modules"])
         self.mods_panel.items = c["modules"]
         self.sources_panel.items = c["sources"]

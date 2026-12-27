@@ -1,9 +1,9 @@
 from anvil import *
 
 from ._anvil_designer import AdminTemplate
-from ... import state
+from ... import cs, state
 
-TABS = ["overview", "credentials", "feedback", "users", "demo"]
+TABS = ["overview", "credentials", "feedback", "users", "reviewer", "monday", "groups", "demo"]
 
 
 class Admin(AdminTemplate):
@@ -16,9 +16,9 @@ class Admin(AdminTemplate):
         self.tab = args[0] if args and args[0] in TABS else "overview"
         self._filter = "new"
         parts = {"overview": self.overview_part, "credentials": self.credentials_part, "feedback": self.feedback_part,
-                 "users": self.users_part, "demo": self.demo_part}
+                 "users": self.users_part, "reviewer": self.reviewer_part, "monday": self.monday_part, "groups": self.groups_part, "demo": self.demo_part}
         tabs = {"overview": self.tab_overview, "credentials": self.tab_credentials, "feedback": self.tab_feedback,
-                "users": self.tab_users, "demo": self.tab_demo}
+                "users": self.tab_users, "reviewer": self.tab_reviewer, "monday": self.tab_monday, "groups": self.tab_groups, "demo": self.tab_demo}
         for name in TABS:
             parts[name].visible = name == self.tab
             tabs[name].classes["on"] = name == self.tab
@@ -26,6 +26,8 @@ class Admin(AdminTemplate):
         state.set_control_attr(self.search_box, "aria-label", "Search people")
         state.set_control_attr(self.cred_search_box, "aria-label", "Search credentials")
         self.feedback_panel.add_event_handler("x-changed", self._feedback_changed)
+        self.experts_panel.add_event_handler("x-changed", self._reviewer)
+        self.reports_panel.add_event_handler("x-act", self._report_act)
         getattr(self, "_" + self.tab)()
 
     # ---- overview
@@ -119,6 +121,41 @@ class Admin(AdminTemplate):
     @handle("search_button", "click")
     def search_button_click(self, **event_args):
         self._users(self.search_box.text)
+
+    # ---- a named reviewer (Experts.py), the Monday message (Monday.py), reports from peer groups (Circles.py)
+    def _reviewer(self, **event_args):
+        d = state.call("admin_experts")
+        if d:
+            empty = {"id": None, "name": "", "role": "", "link": "", "agreed": False, "agreed_on": None, "live": False, "shown": False, "comments": []}
+            self.experts_panel.items = [dict(x, refs=d["refs"]) for x in d["items"] + [empty]]
+
+    def _monday(self):
+        d = state.call("admin_monday", cs.today())
+        if not d:
+            return
+        n, now = self.dom_nodes, d["now"]
+        cs.set_text(n["mo_now"], "This week: %s. %s chose%s." % (now["title"], state.plural(now["n"], "person", "people"), (": " + "; ".join("%s: %d" % (o, c) for o, c in zip(now["options"], now["counts"]))) if now["counts"] else
+                    ", and the split is shown from %d on" % now["minimum"]))
+        cs.set_text(n["mo_optin"], "%s ticked that they would like a Monday message." % state.plural(d["optin"], "member"))
+        cs.set_text(n["mo_subject"], d["letter"]["subject"])
+        self.mail_panel.items = d["letter"]["lines"]
+
+    def _groups(self):
+        d = state.call("admin_circles")
+        if not d:
+            return
+        cs.set_text(self.dom_nodes["gr_line"], "%s, %s waiting to be matched. You read only what was reported." % (state.plural(d["groups"], "open group"), state.plural(d["waiting"], "person", "people")))
+        self.reports_panel.items = [{"id": r["id"], "title": r["reason"], "sub": "%s in “%s”, reported by %s %s" % (r["about"], r["group"], r["by"], state.ago(r["created"])), "note": r["text"],
+                                     "state": "" if r["status"] == "open" else r["status"][:1].upper() + r["status"][1:], "dim": r["status"] != "open",
+                                     "acts": [("fine", "Nothing wrong" if r["status"] == "open" else "Show it again", "")] * (not r["gone"] or r["status"] == "open") + ([("hide", "Hide it", ""), ("remove", "Remove the writer", "btn-ghost")] if not r["gone"] and r["status"] == "open" else [])}
+                                    for r in d["items"]]
+        self.no_reports.visible = not d["items"]
+
+    def _report_act(self, key="", item={}, **event_args):
+        if key == "remove" and not confirm("Remove this person from the group? What they wrote there is deleted.", title="Remove the writer", buttons=[("Cancel", False), ("Remove", True)]):
+            return
+        if state.call("admin_circle_report", item["id"], key):
+            self._groups()
 
     # ---- demo data
     def _demo(self):

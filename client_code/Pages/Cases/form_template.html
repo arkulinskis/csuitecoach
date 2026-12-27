@@ -16,6 +16,7 @@
           <anvil-component type="C_Suite_Coach.Components.Listen" name="listen"></anvil-component>
           <div anvil:dom-node="story_box"><anvil-component type="RepeatingPanel" name="story_panel" prop:item_template="C_Suite_Coach.Items.Para" prop:role='["cb-story"]'></anvil-component></div>
           <div class="cb-lesson"><h2>The lesson</h2><p anvil:dom-node="lesson"></p></div>
+          <anvil-component type="RepeatingPanel" name="experts_panel" prop:item_template="C_Suite_Coach.Items.ExpertNote"></anvil-component>
           <section anvil:name="mods_sec">
             <h2 class="cb-h">Studied in</h2>
             <anvil-component type="RepeatingPanel" name="mods_panel" prop:item_template="C_Suite_Coach.Items.ModuleLink" prop:role='["ui-list-panel"]'></anvil-component>

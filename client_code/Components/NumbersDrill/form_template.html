@@ -1,0 +1,30 @@
+<div class="nu" anvil:name="card">
+  <div class="nu-sheet">
+    <div class="nu-top"><p class="co" anvil:dom-node="company"></p><p class="what" anvil:dom-node="what"></p></div>
+    <div class="nu-row head" aria-hidden="true"><span class="l" anvil:dom-node="unit"></span><span class="v" anvil:dom-node="p0"></span><span class="v" anvil:dom-node="p1"></span><span class="v" anvil:dom-node="p2"></span></div>
+    <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="C_Suite_Coach.Items.NumRow" prop:role='["nu-rows"]'></anvil-component>
+  </div>
+  <div class="nu-side">
+    <div anvil:name="ask_part">
+      <p class="nu-q">What would worry you?</p>
+      <p class="small muted" anvil:dom-node="tip"></p>
+      <label class="ui-field"><span>Your worry in a sentence</span>
+        <anvil-component type="TextArea" name="worry_box" prop:role='["nu-box"]'></anvil-component></label>
+      <anvil-component type="Button" name="show_button" prop:text="Compare with the figures" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+    </div>
+    <div anvil:name="answer_part" class="nu-ans">
+      <p class="nu-q" anvil:dom-node="head" tabindex="-1"></p>
+      <p class="worry" anvil:dom-node="worry"></p>
+      <anvil-component type="RepeatingPanel" name="sums_panel" prop:item_template="C_Suite_Coach.Items.Para" prop:role='["nu-sums"]'></anvil-component>
+      <p><b>Ask the finance chief:</b> <span anvil:dom-node="ask"></span></p>
+      <p class="small muted"><b>It may be harmless if:</b> <span anvil:dom-node="innocent"></span></p>
+      <p class="small">You wrote: <span class="nu-mine" anvil:dom-node="mine"></span></p>
+      <div class="ui-row" anvil:name="rate_part"><span class="small">Did you see it?</span>
+        <anvil-component type="Button" name="saw_button" prop:text="Yes" prop:role='["btn", "btn-sm"]'></anvil-component>
+        <anvil-component type="Button" name="partly_button" prop:text="Partly" prop:role='["btn", "btn-sm"]'></anvil-component>
+        <anvil-component type="Button" name="missed_button" prop:text="No" prop:role='["btn", "btn-sm"]'></anvil-component></div>
+      <div class="ui-row nu-next"><a class="ui-btn primary" anvil:dom-node="next"></a><a class="ui-btn" anvil:dom-node="study"></a></div>
+    </div>
+    <p class="ui-error" anvil:name="error_box">The statement didn't load. Check your connection and try again.</p>
+  </div>
+</div>

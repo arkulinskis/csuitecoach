@@ -20,7 +20,8 @@ class Challenge(ChallengeTemplate):
     my_reviews, revoke_review). Visitors (no account, 2026-11-20): get_challenge_preview opens every program's first
     module challenge and this week's Boardroom Call (#call); others show "Enrol free". A visitor's score is worked out
     here, and the attempt waits in this browser (PENDING) until they create an account: back on this page signed in,
-    it is submitted for them (nothing to retype). No visitor data goes to the server before that."""
+    it is submitted for them (nothing to retype). No visitor data goes to the server before that.
+    After a member's score: Components/MondayChoice (what others chose)."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -96,6 +97,7 @@ class Challenge(ChallengeTemplate):
             self._reviews()
         state.set_control_attr(self.answer_box, "maxlength", "6000")
         self.answer_box.text = self.answer
+        self.choice.hide()
         self.write_part.visible, self.model_part.visible = True, False
 
     def _reviews(self):
@@ -131,6 +133,7 @@ class Challenge(ChallengeTemplate):
         cs.set_text(self.dom_nodes["mine"], self.answer)
         cs.set_text(self.dom_nodes["model"], self.revealed["model"])
         self.rubric.items = self.revealed["rubric"]
+        self.experts_panel.items = self.revealed.get("experts") or []
         self.write_part.visible, self.model_part.visible = False, True
         self.score_actions.visible, self.result_box.visible = True, False
         self.record_button.enabled = True
@@ -156,6 +159,7 @@ class Challenge(ChallengeTemplate):
         else:
             text = "You need %d%%. Study the model answer and try again." % self.d["pass_mark"]
         self._result(r["score"], r["passed"], "%s +%d XP" % (text, r["xp_gained"]))
+        self.choice.open(self.id)
         self._refresh_attempts()
 
     def _guest_score(self):

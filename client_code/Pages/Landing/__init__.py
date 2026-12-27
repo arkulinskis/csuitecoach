@@ -31,9 +31,10 @@ class Landing(LandingTemplate):
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
         self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
         self._example()
+        self.drill.open("growth")
         if lifetime.gate_on():
-            cs.set_text(self.dom_nodes["cost_text"], "The first module of every program, the first Boardroom decision, the whole Casebook, the weekly "
-                        "Boardroom Call and the 90-day plan are free. One payment of $%g opens every program, all four decisions, the examinations "
+            cs.set_text(self.dom_nodes["cost_text"], "The first module of every program, the first Boardroom decision, two hostile directors, four statements, the whole Casebook, the "
+                        "weekly case, the 90-day plan, board memos and peer groups are free. So is coaching one client. One payment of $%g opens every program, all four decisions, the examinations "
                         "and the certificates, for good. In a team, each person needs their own access. Accounts from before the sale keep "
                         "everything they had." % float(lifetime.status().get("price") or 0))
         cat = state.call("get_catalog")

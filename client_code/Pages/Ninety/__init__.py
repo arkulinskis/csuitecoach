@@ -1,3 +1,4 @@
+import anvil.media
 import anvil.server
 from anvil import *
 from anvil.js import window
@@ -69,7 +70,7 @@ class Ninety(NinetyTemplate):
         except Exception:
             r = None
         if not r or not r.get("ok"):
-            self.error_box.visible, self.weeks_panel.visible = True, False
+            self.error_box.visible, self.weeks_panel.visible, self.lists_part.visible = True, False, False
             return
         self.error_box.visible, self.weeks_panel.visible = False, True
         mine = self._is_mine()
@@ -81,6 +82,10 @@ class Ninety(NinetyTemplate):
             steps = [dict(s, tickable=mine, done=s["id"] in done, host=self) for s in w["steps"]]
             weeks.append(dict(w, steps=steps, now=w["n"] == now, tickable=mine))
         self.weeks_panel.items = weeks
+        self.lists_part.visible = True
+        self.lists_panel.items = [dict(x, mine=mine) for x in r["lists"]]
+        self.calendar_button.visible = mine
+        cs.set_text(self.dom_nodes["lists_note"], "Your ticks and notes are private." if mine else "Save the plan to tick them off and keep a private note next to each.")
         names = [self.role_dd.items, self.situation_dd.items, self.origin_dd.items]
         labels = [dict((v, k) for k, v in items).get(key, "") for items, key in zip(names, (role, situation, origin))]
         cs.set_text(self.dom_nodes["plan_title"], "Your first 90 days: " + labels[0])
@@ -156,6 +161,12 @@ class Ninety(NinetyTemplate):
         if state.call("stop_transition"):
             self.mine = None
             self._draw()
+
+    @handle("calendar_button", "click")
+    def calendar_button_click(self, **event_args):
+        r = state.call("transition_calendar")
+        if r:
+            anvil.media.download(r["file"])
 
     @handle("print_button", "click")
     def print_button_click(self, **event_args):
