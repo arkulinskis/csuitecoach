@@ -51,7 +51,10 @@ def paper(upright):
     if node is None:
         node = window.document.createElement("style")
         node.id = "cs-paper"
-        window.document.getElementsByTagName("head")[0].appendChild(node)
+        place = window.document.head
+        if place is None:
+            return
+        place.appendChild(node)
     node.textContent = "@media print { @page { size: A4 portrait; margin: 16mm 18mm; } }" if upright else ""
 
 
