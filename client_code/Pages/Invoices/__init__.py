@@ -134,7 +134,7 @@ class Invoices(InvoicesTemplate):
         cs.set_text(n["to"], b["client"])
         self.sheet_panel.items = b["lines"]
         self.sums_panel.items = [{"text": "Subtotal", "amount": b["subtotal"]}] * bool(b["taxes"]) + [{"text": "%s (%s%%)" % (t["name"], t["rate"]), "amount": t["amount"]} for t in b["taxes"]] + \
-                                [{"text": "Total", "qty": "", "price": i["currency"], "amount": i["total"]}]
+                                [{"text": "Total", "qty": "", "price": i["currency"], "amount": i["total"], "last": True}]
         self.pay_part.visible = bool(s["payment"])
         cs.set_text(n["pay"], s["payment"])
         cs.set_text(n["foot"], b["note"])

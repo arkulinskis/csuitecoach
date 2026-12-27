@@ -5,7 +5,7 @@ Links in templates are plain <a href="#home">; code calls router.go("module", id
 
     PAGES[name] = (who may open it, browser-tab title)   who: None = anyone, "guest" = signed out only, "user", "admin"
     NAV = the main menu for members (header + phone tab bar): (page, label, icon). At most 4 (the tab bar).
-    NAV_MORE = extra header links for members; GUEST_NAV = the header links for visitors.
+    NAV_MORE = extra header links for members ("At work" leads to the working tools); GUEST_NAV = the header links for visitors.
 New page: add it to PAGES, to _form() and (if it belongs in the menu) to NAV.
 """
 import anvil
@@ -13,7 +13,7 @@ import anvil.js
 import anvil.server
 from anvil.js import window
 
-from . import state
+from . import cs, state
 
 PAGES = {
     "landing": (None, "Executive certification"),
@@ -53,6 +53,7 @@ NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("boardroom"
 NAV_MORE = [("credentials", "Credentials", "award"), ("cases", "Casebook", "book"), ("work", "At work", "pen")]
 GUEST_NAV = [("boardroom", "Boardroom", "briefcase"), ("tracks", "Programs", "columns"), ("cases", "Casebook", "book"), ("team", "For teams", "users"), ("verify", "Verify", "shield")]
 APP_NAME = "C-Suite Coach"
+UPRIGHT = ("memo", "invoices", "brief", "record", "ninety")  # these print on an upright page
 _r: dict = {"after": "", "listening": False}
 
 
@@ -189,6 +190,7 @@ def show():
     shell = getattr(page, "layout", None)
     if shell is not None and hasattr(shell, "refresh"):
         shell.refresh(name)  # Anvil reuses the layout between pages: tell it who is signed in and which page is open
+    cs.paper(name in UPRIGHT)
     window.scrollTo(0, 0)
     window.UI_READY = True  # tests and screenshots wait for this
 

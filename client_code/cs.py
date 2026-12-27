@@ -44,6 +44,17 @@ def verify_url(code):
     return str(window.CS.verifyUrl(code))
 
 
+def paper(upright):
+    """Which way a printed page stands: the certificate lies on its side (app.css), the memo, invoice, letter, record and 90-day plan stand.
+    A rule in the page, because named @page rules don't reach every browser. router.show() calls it for every page."""
+    node = window.document.getElementById("cs-paper")
+    if node is None:
+        node = window.document.createElement("style")
+        node.id = "cs-paper"
+        window.document.getElementsByTagName("head")[0].appendChild(node)
+    node.textContent = "@media print { @page { size: A4 portrait; margin: 16mm 18mm; } }" if upright else ""
+
+
 def app_url(hash_part):
     """This app's full address for a page ('#call' -> 'https://csuitecoach.yourupskill.com/#call'), for links people share."""
     return "%s%s%s" % (window.location.origin, window.location.pathname, hash_part)

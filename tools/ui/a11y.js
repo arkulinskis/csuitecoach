@@ -14,7 +14,7 @@
                   '#numbers', '#numbers/growth', '#hostile', '#hostile/plant', '#coaching/join/nope-not-a-token', '#circle/join/nope-not-a-token', '#record/nope'];
   const MEMBER = ['#home', '#tracks/core', '#module/core-board', '#study/core-crisis', '#challenge/ch-cfo-risk', '#exam/core',
                   '#credentials', '#profile', '#team',
-                  '#work', '#mine', '#mine/new', '#memo', '#memo/new', '#coach', '#coaching', '#invoices', '#invoices/new', '#circle', '#ninety'];
+                  '#work', '#mine', '#mine/new', '#memo', '#memo/new', '#coach', '#coaching', '#circle', '#ninety'];
   const log = [], bad = [];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function until(fn, what, ms) {

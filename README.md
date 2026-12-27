@@ -85,9 +85,30 @@ Institute is the app's own authority: the certificates say so honestly. Built on
   invite again, cancel invites, remove members, rename or delete the team, and download a CSV. Members see
   "Assigned by <team>" on the dashboard and can leave from `#team`.
 
+**Defend it, read it (2026-12-27):**
+- **Hostile directors** (`#hostile`, `#hostile/<id>`): eight decisions at invented companies. You write what you recommend; a director quotes a
+  phrase of yours and asks about it, three times. A reply that dodges gets the same question again. At the end every question shows the rule behind it,
+  the words that answered it and one strong reply. A fixed list of rules, no AI, and the page says so. The first one works without an account.
+- **Read the numbers** (`#numbers`, `#numbers/<id>`): twelve invented income statements and one question: what would worry you? One of them is fine.
+  The first one is also on the landing page.
+
+**Use it at work** (`#work`, 2026-12-27):
+- **Your own case** (`#mine`): names, companies and contact details are found and replaced in the browser, you read the result and tick that it is clean, and
+  only that text is saved. Nobody else can read it, unless you share one case with your coach. Delete means gone.
+- **Board memo** (`#memo`): decision, options, risk, ask. Ten stated rules; prints on one page; Word and plain text.
+- **First 90 days** also has meetings, numbers and decisions per role, with ticks, private notes and a calendar file.
+- **Peer group** (`#circle`): up to five people from different industries, one case a month; you read the others after your own take. By invitation link, or
+  matched with strangers if you ask for it. House rules, leave, report. No private messages.
+- **For coaches** (`#coach`, `#invoices`): invite a client by link, give a case or a question, read the answer once the client releases it, keep private
+  notes, print an invoice with your own details and tax lines. Clients (`#coaching`) can take an answer back, or leave and keep everything.
+- **Skill record** (on `#credentials`, public page `#record/<token>`): what you did here, clearly self-made. Closed until you open it.
+- **Monday decision:** after your answer to the weekly case you pick the closest of three choices. The split is shown from 10 real people on.
+
 **For admins** (`#admin`; your admin email (App Secret `admin_emails`) becomes an admin on first sign-in):
 - **Overview:** members, learners, teams, modules completed, challenge attempts, examinations sat, credentials issued, feedback.
 - **Credentials:** search every certificate, revoke or reinstate (a revoked certificate shows a red REVOKED stamp).
+- **Reviewer:** enter a real executive who agreed in writing, and their comments per case; nothing is shown before both boxes are ticked. The letter to ask
+  somebody is at `#brief`. **Monday:** the split and a preview of a message that the app does not send. **Groups:** reports from peer groups.
 - **Feedback inbox**, **Users** (make admin, disable), **Demo data**: six fictional executives with progress and
   certificates (sample records), on the Honour Roll; remove or reload.
 

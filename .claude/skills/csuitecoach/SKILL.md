@@ -219,3 +219,19 @@ Sign-up keeps the tick box (`legal.consent_field()` in Pages/Auth). Feedback = P
   Lifetime gate: Curriculum.full_access/module_open/challenge_open/locked. C.name_of never builds a name from an email.
 - A new Boardroom scenario: copy the shape in content_boardroom.py (six seats, five rounds, six moves each: four sound, two traps;
   `back` entries name a move from an earlier round), give each person a look in LOOKS (cs-nd.js), run tools/testing/test_server.py.
+
+## Hostile directors, statements, the working pages (New Dawn round 2, 2026-12-27)
+- **Hostile.py + content_hostile.py:** everything is replayed from the saved texts (`play`), the browser never sends a verdict. A rule = what it looks for, how it
+  asks (quoting the member's words), how a reply answers it. New decision or rule: each ready reply must pass its own rule (tools/testing/test_server.py).
+- **Numbers.py + content_numbers.py:** the rows are worked out from few inputs, and a test proves that the sums add up and that the worry follows from the figures.
+- **OwnCases.py + client masking.py:** the text with real names never leaves the page. The server refuses mail addresses and phone numbers. `Hostile` runs on an own
+  case are deleted with it.
+- **Coach.py:** a client is a link row (coach, client, status). Every read goes through the link and checks who asks; the coach reads `released` only. Leaving clears
+  what the coach could see. FREE_CLIENTS 1, MAX_CLIENTS 40. Invoices count in cents, numbers are never reused, a wrong one is void.
+- **Circles.py:** peer groups: one industry once, five seats, others' takes only after your own. Matching only among members who asked.
+- **Monday.py:** MINIMUM = 10 people before a split is shown. Nothing sends mail; `users.monday_optin` only counts wishes.
+- **Experts.py:** a named reviewer: hidden until `agreed` and `live`. Never enter an invented person.
+- **Memos.py** (rules, .docx and .txt through Files.py), **Record.py** (public by token, closed by default), **content_ninety.py** (lists per role).
+- Client: `Items/Line` = a row with title, sub, state and up to three buttons (tells the page `x-act`). Styles in `cs-work.css`. `cs.paper` (called by router.show,
+  list UPRIGHT) turns the printed page upright; the certificate prints on its side. Print always uses the light colours.
+- Two people at once: every saving function is `@tables.in_transaction`; memos and notes also carry a `rev`, and an older one is kept as a copy or refused.

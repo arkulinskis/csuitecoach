@@ -97,7 +97,8 @@
     await field('The name your clients', 'Sam Rivera'); await field('Your practice', 'Rivera Coaching'); await press('Open my desk');
     await until(() => button('Make a link'), 'the desk');
     await field('Your name for them', 'J. from the clinic'); await press('Make a link');
-    await until(() => button('Copy link'), 'the invitation', 30000);
+    await until(() => button('Copy link'), 'the invitation', 30000); await sleep(1200);
+    if ($('.cs-linkbox')) await press('Close');   // a browser that refuses the clipboard shows the link instead
     await go('#invoices', () => shown($('.wk h1')), 'invoices');
     await field('Your name or business', 'Rivera Coaching'); await field('Address', '12 Example Street\nSampletown');
     await field('How to pay you', 'By bank transfer within 30 days.'); await press('Save my details'); await sleep(1500);

@@ -5,7 +5,7 @@
         <header class="wk-top"><a class="wk-up" href="#coach">Your coaching desk</a><h1>Invoices</h1>
           <p class="lead">Your details, your numbers, your tax lines. We only add up. Whether you charge tax, and how much, is a question for your accountant.</p></header>
         <div class="wk-two">
-          <div><div class="ui-row"><a class="ui-btn primary" href="#invoices/new">New invoice</a></div>
+          <div><div class="ui-row wk-acts first"><a class="ui-btn primary" href="#invoices/new">New invoice</a></div>
             <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="C_Suite_Coach.Items.Line"></anvil-component>
             <p class="muted" anvil:name="empty">No invoices yet.</p></div>
           <aside><h2>Printed on every invoice</h2>
@@ -13,7 +13,7 @@
             <label class="ui-field"><span>Address</span><anvil-component type="TextArea" name="address_box"></anvil-component></label>
             <label class="ui-field"><span>Tax or business numbers <em>(as you must show them)</em></span><anvil-component type="TextArea" name="tax_box"></anvil-component></label>
             <label class="ui-field"><span>How to pay you</span><anvil-component type="TextArea" name="payment_box"></anvil-component></label>
-            <div class="mm-three"><label class="ui-field"><span>Letters before the number</span><anvil-component type="TextBox" name="prefix_box"></anvil-component></label>
+            <div class="mm-three two"><label class="ui-field"><span>Prefix <em>(optional)</em></span><anvil-component type="TextBox" name="prefix_box"></anvil-component></label>
               <label class="ui-field"><span>Next number</span><anvil-component type="TextBox" name="next_box"></anvil-component></label></div>
             <anvil-component type="Button" name="details_button" prop:text="Save my details" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component></aside>
         </div>
@@ -42,7 +42,7 @@
         <div class="mm-paper"><article class="ms is" aria-label="Invoice">
           <div class="is-top"><div><p class="is-biz" anvil:dom-node="biz"></p><p class="pre" anvil:dom-node="addr"></p></div><div class="is-no"><h1 anvil:dom-node="no"></h1><p anvil:dom-node="dates" class="pre"></p></div></div>
           <h2>Bill to</h2><p class="pre" anvil:dom-node="to"></p>
-          <div class="is-row head"><span>For</span><span class="n">Quantity</span><span class="n">Price</span><span class="n">Amount</span></div>
+          <div class="is-row head"><span>For</span><span class="n">Qty</span><span class="n">Price</span><span class="n">Amount</span></div>
           <anvil-component type="RepeatingPanel" name="sheet_panel" prop:item_template="C_Suite_Coach.Items.InvoiceRow"></anvil-component>
           <div class="is-sums"><anvil-component type="RepeatingPanel" name="sums_panel" prop:item_template="C_Suite_Coach.Items.InvoiceRow"></anvil-component></div>
           <div anvil:name="pay_part"><h2>How to pay</h2><p class="pre" anvil:dom-node="pay"></p></div>
