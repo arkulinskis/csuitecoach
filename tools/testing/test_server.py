@@ -945,7 +945,7 @@ PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "lega
           "reveal_challenge", "get_review", "submit_review", "get_transition_options", "get_transition_plan", "lifetime_status", "lifetime_confirm",
           "boardroom_list", "boardroom_example", "boardroom_open", "boardroom_write", "boardroom_rate",
           "hostile_list", "hostile_open", "hostile_say", "numbers_list", "numbers_open", "numbers_check",
-          "coaching_invite", "circle_invite", "get_record"}
+          "coaching_invite", "circle_invite", "get_record", "recordings_page", "recordings_all", "recording_link",}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

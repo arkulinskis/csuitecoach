@@ -17,6 +17,7 @@ FREE = [
     "Coaching one client at a time",
 ]
 PAID = [
+    "212 recordings: the course read aloud, 9 hours",
     "Every module of all eleven programs",
     "All four Boardroom scenarios, eight hostile directors and twelve statements",
     "The final examinations",
