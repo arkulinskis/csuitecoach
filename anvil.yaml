@@ -1672,6 +1672,12 @@ db_schema:
         width: 200
       name: monday_optin
       type: bool
+    - admin_ui:
+        order: 20
+        width: 200
+      client_hidden: true
+      name: remembered_logins
+      type: simpleObject
     indexes: []
     server: full
     title: Users
