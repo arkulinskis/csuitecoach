@@ -43,6 +43,7 @@ PAGES = {
     "certificate": (None, "Certificate"),
     "verify": (None, "Verify a credential"),
     "cases": (None, "The Casebook"),
+    "principles": (None, "First principles"),
     "audio": (None, "Listen to the course"),
     "profile": ("user", "Your profile"),
     "team": (None, "Team plan"),
@@ -132,6 +133,9 @@ def _form(name):
     if name == "cases":
         from .Pages.Cases import Cases
         return Cases
+    if name == "principles":
+        from .Pages.Principles import Principles
+        return Principles
     if name == "audio":
         from .Pages.Audio import Audio
         return Audio
